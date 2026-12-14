@@ -1,0 +1,147 @@
+<section class="page-hero">
+ <div class="wrap">
+  <nav class="breadcrumb" aria-label="Breadcrumb"><a href="{{R}}index.html">Home</a> / Engineering / Dashboard</nav>
+  <p class="eyebrow">Engineering / design basis</p>
+  <h1>The calculations behind each coil</h1>
+  <p class="lead">Trace the design from material balance to heat demand and utility loads. Choose a process line and a calculation basis. Every plotted value links to its source and unit.</p>
+ </div>
+</section>
+
+<section class="section-tight">
+ <div class="wrap">
+  <div class="tabs" role="tablist" aria-label="Dashboard sections">
+   <button role="tab" id="t-basis" aria-controls="p-basis" aria-selected="true" data-hash="basis">Design basis</button>
+   <button role="tab" id="t-mass" aria-controls="p-mass" aria-selected="false" tabindex="-1" data-hash="mass">Mass balance</button>
+   <button role="tab" id="t-energy" aria-controls="p-energy" aria-selected="false" tabindex="-1" data-hash="energy">Energy</button>
+   <button role="tab" id="t-util" aria-controls="p-util" aria-selected="false" tabindex="-1" data-hash="utilities">Utilities</button>
+   <button role="tab" id="t-equip" aria-controls="p-equip" aria-selected="false" tabindex="-1" data-hash="equipment">Equipment</button>
+   <button role="tab" id="t-src" aria-controls="p-src" aria-selected="false" tabindex="-1" data-hash="sources">Sources &amp; notes</button>
+  </div>
+
+  <!-- DESIGN BASIS -->
+  <div role="tabpanel" id="p-basis" aria-labelledby="t-basis" tabindex="0">
+   <h2>Design basis</h2>
+   <p class="muted" style="max-width:70ch">One coil is the unit of calculation. Annual figures use {{v:kpi.hours.v|0}} design operating hours. The cycle time sets the line rate.</p>
+   <div class="stats" id="basisStats"></div>
+   <h3 style="margin-top:40px">Line boundaries</h3>
+   <div id="boundaryTable"></div>
+   <p class="small muted" style="margin-top:10px">The ECL outlet is 85 °C; the Q&amp;P energy balance assumes the coil enters at 30 °C after cooling between lines (heat to ambient is accounted separately, ENG EB_ECL!D66).</p>
+  </div>
+
+  <!-- MASS -->
+  <div role="tabpanel" id="p-mass" aria-labelledby="t-mass" tabindex="0" hidden>
+   <h2>Where does the mass change?</h2>
+   <div class="dash">
+    <figure class="chart-card">
+     <header class="panel-head"><div><h3>Steel mass from HRC coil to oiled product</h3><p>Waterfall of losses and additions on the main steel path.</p></div>
+      <div class="seg" role="group" aria-label="Mass unit"><button type="button" data-mu="coil" aria-pressed="true">kg/coil</button><button type="button" data-mu="h" aria-pressed="false">kg/h</button></div></header>
+     <div class="chart-box"><canvas id="massChart" role="img" aria-label="Waterfall chart: HRC 23,526 kg minus scale 94.1, scrap 434.2 and fines 11.5, plus oil 13.8, equals 23,000 kg per coil."></canvas></div>
+     <div id="massMeta"></div>
+     <details class="tbl"><summary>Show data table</summary><div id="massTable"></div></details>
+    </figure>
+    <aside class="side panel">
+     <p class="sel-label">Material yield</p>
+     <div class="sel-name">Dry steel</div><div class="sel-val" id="yDry"></div>
+     <div class="sel-name" style="font-size:1.1rem;margin-top:16px">Oiled shipment</div><div class="sel-val" id="yOil" style="font-size:1.6rem"></div>
+     <dl><dt>Basis</dt><dd>Both yields are on HRC entering the plant (S01).</dd><dt>Sources</dt><dd class="mono small">ENG · Data Asumsi!J12, B62</dd><dt>Status</dt><dd>{{chip:mass.dry_yield}}</dd></dl>
+     <p class="small muted" style="margin-top:14px" id="massNote"></p>
+    </aside>
+   </div>
+   <div class="grid-12" style="margin-top:32px">
+    <figure class="chart-card span-6">
+     <header><h3>Thickness reduction across the CTCM</h3><p>Strip thickness after each mill stand, mm.</p></header>
+     <div class="chart-box short"><canvas id="thkChart" role="img" aria-label="Bar chart: 2.00 mm at entry, 1.65 after stand 1, 1.40 after stand 2, 1.20 mm after stand 3."></canvas></div>
+     <div id="thkMeta"></div>
+     <details class="tbl"><summary>Show data table</summary><div id="thkTable"></div></details>
+    </figure>
+    <div class="span-6">
+     <h3>Main steel mass entering each line</h3>
+     <div id="stageMass"></div>
+     <p class="small muted" style="margin-top:10px">Plant-level closure: external inputs {{v:mass.plant_in.v|2}} kg/coil = external outputs {{v:mass.plant_out.v|2}} kg/coil ({{src:mass.plant_in}}).</p>
+    </div>
+   </div>
+  </div>
+
+  <!-- ENERGY -->
+  <div role="tabpanel" id="p-energy" aria-labelledby="t-energy" tabindex="0" hidden>
+   <h2>Which line uses the most power?</h2>
+   <div class="controls">
+    <label>Process line<select id="lineSel" aria-controls="energyPanel"><option value="all">All lines</option></select></label>
+    <div><span class="small muted" id="qtyLbl">Quantity</span><div class="seg" role="group" aria-labelledby="qtyLbl" id="qtySeg">
+     <button type="button" data-q="kw" aria-pressed="true">Electrical load (kW)</button>
+     <button type="button" data-q="kwh_coil" aria-pressed="false">Electricity (kWh/coil)</button>
+     <button type="button" data-q="thermal_kw" aria-pressed="false">Thermal power (kW)</button>
+     <button type="button" data-q="cooling_kw" aria-pressed="false">Cooling duty (kW)</button></div></div>
+   </div>
+   <div class="dash">
+    <figure class="chart-card">
+     <header><h3 id="eTitle">Process electrical load</h3><p id="eSub">All lines, sorted by load. Select a bar for details.</p></header>
+     <div class="chart-box"><canvas id="energyChart" role="img" aria-label="Horizontal bar chart of energy by process line."></canvas></div>
+     <div id="energyMeta"></div>
+     <details class="tbl" open><summary>Show data table</summary><div id="energyTable"></div></details>
+    </figure>
+    <aside class="side panel" id="energyPanel" aria-live="polite"></aside>
+   </div>
+   <div class="stats" style="margin-top:28px" id="energyTotals"></div>
+   <div class="note"><strong>Two energy bases.</strong> <span id="basisNote"></span></div>
+   <div class="note warn"><strong>Model approximation.</strong> <span id="assumpNote"></span></div>
+  </div>
+
+  <!-- UTILITIES -->
+  <div role="tabpanel" id="p-util" aria-labelledby="t-util" tabindex="0" hidden>
+   <h2>Utility requirements</h2>
+   <p class="muted" style="max-width:70ch">Operating loads and design capacities are listed separately. Different units (kg/h, m³/h, Nm³/h) are never stacked.</p>
+   <div class="stats" id="utilStats"></div>
+   <div class="grid-12" style="margin-top:28px">
+    <figure class="chart-card span-6">
+     <header><h3>Electrical load by consumer</h3><p>Operating load, kW. Includes utility auxiliaries.</p></header>
+     <div class="chart-box"><canvas id="elecChart" role="img" aria-label="Bar chart of operating electrical load by consumer."></canvas></div>
+     <div id="elecMeta"></div><details class="tbl"><summary>Show data table</summary><div id="elecTable"></div></details>
+    </figure>
+    <figure class="chart-card span-6">
+     <header><h3>Cooling-water circulation by user</h3><p>m³/h circulating; make-up shown separately.</p></header>
+     <div class="chart-box"><canvas id="cwChart" role="img" aria-label="Bar chart of cooling-water circulation by user."></canvas></div>
+     <div id="cwMeta"></div><details class="tbl"><summary>Show data table</summary><div id="cwTable"></div></details>
+    </figure>
+    <figure class="chart-card span-6">
+     <header><h3>Low-pressure steam by user</h3><p>kg/h, raised by on-site boilers BLR-101/102.</p></header>
+     <div class="chart-box short"><canvas id="steamChart" role="img" aria-label="Bar chart of steam demand by user."></canvas></div>
+     <div id="steamMeta"></div><details class="tbl"><summary>Show data table</summary><div id="steamTable"></div></details>
+    </figure>
+    <div class="span-6">
+     <h3>Water and gases</h3>
+     <div id="waterTable"></div>
+     <div id="gasTable" style="margin-top:16px"></div>
+    </div>
+   </div>
+  </div>
+
+  <!-- EQUIPMENT -->
+  <div role="tabpanel" id="p-equip" aria-labelledby="t-equip" tabindex="0" hidden>
+   <h2>Equipment</h2>
+   <h3>Utility and transfer equipment census</h3>
+   <div id="eqSummary"></div>
+   <div class="note warn"><strong>Two power scopes.</strong> The equipment census (1,015.29 kW) counts pumps, fans, tower fans, the compressor and conveyors. The plant utility-auxiliary load used in the economic and environmental case is 387.74 kW (ENG UTILITY LIST!D8). Overlap with process-line loads must be reconciled before combining them with the plant total.</div>
+   <h3 style="margin-top:36px">Process equipment register</h3>
+   <div class="controls">
+    <label>Area<select id="eqArea"><option value="">All areas</option></select></label>
+    <label>Search tag or name<input type="search" id="eqSearch" placeholder="e.g. Q-401 or furnace"></label>
+    <span class="small muted" id="eqCount" aria-live="polite"></span>
+   </div>
+   <div id="eqRegister"></div>
+   <p class="small muted" style="margin-top:10px">Tags from the PFD legend. Stable IDs carry area and function because some printed tags repeat (ST-101, HE-105). Coordinates and dimensions await a scaled layout.</p>
+  </div>
+
+  <!-- SOURCES -->
+  <div role="tabpanel" id="p-src" aria-labelledby="t-src" tabindex="0" hidden>
+   <h2>Sources and reconciliation notes</h2>
+   <p class="muted" style="max-width:72ch">The design team's documents do not always agree. These are the editorial decisions applied on this website, with the superseded values kept for reviewers.</p>
+   <div id="reconTable"></div>
+   <div class="grid-12" style="margin-top:36px">
+    <div class="span-6"><h3>Data status labels</h3><div id="clsLegend"></div></div>
+    <div class="span-6"><h3>Source documents</h3><div id="srcDocs"></div>
+     <p class="small muted" style="margin-top:12px">Locators use the form <span class="mono">CODE · Sheet!Cell</span>. The internal master dataset and original workbooks are kept by the team for reviewers and are not published here.</p></div>
+   </div>
+  </div>
+ </div>
+</section>

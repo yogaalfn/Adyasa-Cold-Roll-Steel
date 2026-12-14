@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 600" role="img" aria-labelledby="t d">
+<title id="t">Concept illustration of a cold-rolling and heat-treatment line</title>
+<desc id="d">A hot-rolled coil unwinds into a three-stand cold mill, passes through a heat-treatment furnace and is recoiled as a QP980 product coil.</desc>
+<defs>
+ <linearGradient id="g-floor" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#EDF2F4" stop-opacity="0"/><stop offset="1" stop-color="#C5D0D9" stop-opacity=".55"/></linearGradient>
+ <linearGradient id="g-steel" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#E9EEF2"/><stop offset=".5" stop-color="#AEBBC6"/><stop offset="1" stop-color="#6E8497"/></linearGradient>
+ <linearGradient id="g-face" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F7F9FB"/><stop offset="1" stop-color="#B9C6D1"/></linearGradient>
+ <linearGradient id="g-heat" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#B81925" stop-opacity="0"/><stop offset=".5" stop-color="#E0663A" stop-opacity=".85"/><stop offset="1" stop-color="#B81925" stop-opacity="0"/></linearGradient>
+ <linearGradient id="g-house" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0D3B6B"/><stop offset="1" stop-color="#082D54"/></linearGradient>
+ <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M40 0H0V40" fill="none" stroke="#536878" stroke-opacity=".12"/></pattern>
+</defs>
+<rect width="820" height="600" fill="url(#grid)"/>
+<path d="M0 430 L820 360 L820 600 L0 600Z" fill="url(#g-floor)"/>
+<!-- strip path -->
+<path d="M150 380 L760 318" stroke="#536878" stroke-width="10" stroke-linecap="round" opacity=".35"/>
+<path d="M150 376 L760 314" stroke="url(#g-steel)" stroke-width="6"/>
+<!-- entry coil -->
+<g transform="translate(120 330)">
+ <ellipse cx="0" cy="0" rx="92" ry="104" fill="url(#g-steel)"/>
+ <ellipse cx="-14" cy="0" rx="92" ry="104" fill="url(#g-face)" stroke="#8496A6" stroke-width="1.2"/>
+ <g fill="none" stroke="#7C93A6" stroke-width=".9" opacity=".8">
+  <ellipse cx="-14" cy="0" rx="80" ry="91"/><ellipse cx="-14" cy="0" rx="68" ry="77"/><ellipse cx="-14" cy="0" rx="56" ry="64"/><ellipse cx="-14" cy="0" rx="44" ry="50"/>
+ </g>
+ <ellipse cx="-14" cy="0" rx="30" ry="34" fill="#536878"/><ellipse cx="-17" cy="0" rx="24" ry="28" fill="#2B4157"/>
+</g>
+<!-- mill stands -->
+<g>
+ <g transform="translate(300 250)"><rect x="0" y="0" width="54" height="170" rx="3" fill="url(#g-house)"/><rect x="62" y="0" width="54" height="170" rx="3" fill="url(#g-house)" opacity=".92"/><circle cx="58" cy="94" r="17" fill="#C5D0D9" stroke="#082D54" stroke-width="3"/><circle cx="58" cy="140" r="17" fill="#C5D0D9" stroke="#082D54" stroke-width="3"/><circle cx="58" cy="54" r="24" fill="#7C93A6"/><circle cx="58" cy="182" r="24" fill="#7C93A6" opacity=".7"/><text x="58" y="-10" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="13" fill="#082D54">M-201</text></g>
+ <g transform="translate(410 240)" opacity=".96"><rect x="0" y="0" width="48" height="160" rx="3" fill="url(#g-house)"/><rect x="56" y="0" width="48" height="160" rx="3" fill="url(#g-house)" opacity=".92"/><circle cx="52" cy="90" r="15" fill="#C5D0D9" stroke="#082D54" stroke-width="3"/><circle cx="52" cy="131" r="15" fill="#C5D0D9" stroke="#082D54" stroke-width="3"/><text x="52" y="-10" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="13" fill="#082D54">M-202</text></g>
+ <g transform="translate(510 232)" opacity=".92"><rect x="0" y="0" width="44" height="150" rx="3" fill="url(#g-house)"/><rect x="50" y="0" width="44" height="150" rx="3" fill="url(#g-house)" opacity=".92"/><circle cx="47" cy="85" r="13" fill="#C5D0D9" stroke="#082D54" stroke-width="3"/><circle cx="47" cy="121" r="13" fill="#C5D0D9" stroke="#082D54" stroke-width="3"/><text x="47" y="-10" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="13" fill="#082D54">M-203</text></g>
+</g>
+<!-- furnace -->
+<g transform="translate(600 210)">
+ <path d="M0 40 L150 26 L150 118 L0 132Z" fill="#F4F7F9" stroke="#536878" stroke-width="1.5"/>
+ <path d="M0 40 L20 22 L170 8 L150 26Z" fill="#DCE4EA" stroke="#536878" stroke-width="1.5"/>
+ <path d="M150 26 L170 8 L170 100 L150 118Z" fill="#B9C6D1" stroke="#536878" stroke-width="1.5"/>
+ <path d="M8 92 L142 79" stroke="url(#g-heat)" stroke-width="10" stroke-linecap="round"/>
+ <text x="75" y="64" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="13" fill="#082D54">Q&amp;P · 835 °C</text>
+</g>
+<!-- exit coil -->
+<g transform="translate(770 300)"><ellipse cx="0" cy="0" rx="30" ry="34" fill="url(#g-steel)"/><ellipse cx="-5" cy="0" rx="30" ry="34" fill="url(#g-face)" stroke="#8496A6"/><ellipse cx="-5" cy="0" rx="10" ry="12" fill="#2B4157"/></g>
+<!-- labels -->
+<g font-family="IBM Plex Mono, monospace" font-size="13" fill="#536878">
+ <text x="58" y="470">HRC · 2.00 mm</text>
+ <text x="378" y="470">CTCM · 1.20 mm</text>
+ <text x="668" y="380">QP980</text>
+</g>
+<path d="M50 485 L760 485" stroke="#B81925" stroke-width="2" stroke-dasharray="2 8" stroke-linecap="round" opacity=".7"/>
+</svg>

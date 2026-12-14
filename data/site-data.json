@@ -1,0 +1,2468 @@
+{
+ "meta": {
+  "version": "2026-12-14.phase1",
+  "company": "PT Adyasa Cold Roll Steel",
+  "type": "Academic conceptual industrial plant design",
+  "disclaimer": "PT Adyasa Cold Roll Steel is a conceptual industrial plant design prepared for an academic project at Institut Teknologi Sepuluh Nopember (ITS). It is not an operating or commercial manufacturing company. All figures are design targets, assumptions or model estimates; no plant measurements exist.",
+  "institution": "Institut Teknologi Sepuluh Nopember (ITS)",
+  "department": "Department of Materials and Metallurgical Engineering",
+  "course": "Industrial Process Design (Desain Proses Industri)",
+  "site": "JIIPE, Manyar, Gresik, East Java, Indonesia",
+  "product": "Cold-rolled QP980 coil",
+  "sources": {
+   "ENG": "Engineering workbook — process, mass, energy, utility and environment sheets (final, Dec 2026)",
+   "ECO": "Economic analysis & cost of production workbook (revision 14 Dec 2026)",
+   "PFD": "Process flow diagram, one sheet, 4 stream-table blocks",
+   "REP": "Group design report (DPI Kelompok 4)"
+  },
+  "data_classes": {
+   "design_target": "Design target — performance or production objective",
+   "design_basis": "Design basis — selected engineering calculation basis",
+   "design_assumption": "Design assumption — provisional input",
+   "model_estimate": "Model estimate — calculated or modelled design value",
+   "scenario_assumption": "Scenario assumption — economic reference-case input",
+   "benchmark": "Benchmark — reference price or comparable basis recorded by the team",
+   "derived_design_estimate": "Derived estimate — computed from stated inputs for this website",
+   "planned_test_method": "Planned test method — proposed verification; no measured data",
+   "conditional_design_route": "Conditional route — proposed destination pending confirmation",
+   "design_proposal": "Design proposal — planned mitigation or monitoring",
+   "regional_context": "Regional context — third-party observation with its own date and place",
+   "pending": "Pending — awaiting team decision"
+  },
+  "actual_measurements": null
+ },
+ "kpi": {
+  "capacity": {
+   "v": 400000.0,
+   "unit": "t/year",
+   "cls": "design_target",
+   "src": "ENG · Data Asumsi!B19",
+   "label": "Design output"
+  },
+  "hours": {
+   "v": 8000.0,
+   "unit": "h/year",
+   "cls": "design_target",
+   "src": "ENG · Data Asumsi!B20",
+   "label": "Operating basis"
+  },
+  "coil_mass": {
+   "v": 23000.0,
+   "unit": "kg/coil",
+   "cls": "design_target",
+   "src": "ENG · Data Asumsi!B26",
+   "label": "Oiled product coil"
+  },
+  "hrc_mass": {
+   "v": 23526.0,
+   "unit": "kg/coil",
+   "cls": "design_assumption",
+   "src": "ENG · Data Asumsi!B3",
+   "label": "HRC feed coil"
+  },
+  "cycle": {
+   "v": 0.46,
+   "unit": "h/coil",
+   "cls": "design_basis",
+   "src": "ENG · Data Asumsi!L5",
+   "label": "Cycle time per coil"
+  },
+  "line_rate": {
+   "v": 50000.0,
+   "unit": "kg/h",
+   "cls": "design_basis",
+   "src": "ENG · Data Asumsi!L4",
+   "label": "Line capacity (oiled product)"
+  },
+  "uts": {
+   "v": 980,
+   "unit": "MPa (minimum)",
+   "cls": "design_target",
+   "src": "REP · Table 2.3",
+   "label": "Tensile strength target"
+  },
+  "lines": {
+   "v": 5,
+   "unit": "process lines",
+   "cls": "design_basis",
+   "src": "PFD p.1; ENG EB_ALUR_MB_EB",
+   "label": "Process lines"
+  },
+  "hrc_annual": {
+   "v": 409147.8261,
+   "unit": "t/year",
+   "cls": "model_estimate",
+   "src": "ENG · Data Asumsi!J13",
+   "label": "HRC requirement"
+  },
+  "coils_year": {
+   "v": 17391.30435,
+   "unit": "coil/year",
+   "cls": "design_basis",
+   "src": "ECO · Input_Basis!C7",
+   "label": "Coils per year"
+  }
+ },
+ "mass": {
+  "waterfall": [
+   {
+    "v": 23526,
+    "unit": "kg/coil",
+    "cls": "model_estimate",
+    "src": "ENG · MB_Finishing!F93",
+    "label": "HRC feed (S01)",
+    "kind": "start"
+   },
+   {
+    "v": 94.104,
+    "unit": "kg/coil",
+    "cls": "model_estimate",
+    "src": "ENG · MB_Finishing!F94",
+    "label": "Initial mill scale",
+    "kind": "minus"
+   },
+   {
+    "v": 434.1888714,
+    "unit": "kg/coil",
+    "cls": "model_estimate",
+    "src": "ENG · MB_Finishing!F95",
+    "label": "Edge-trim scrap (S25)",
+    "kind": "minus"
+   },
+   {
+    "v": 11.49885356,
+    "unit": "kg/coil",
+    "cls": "model_estimate",
+    "src": "ENG · MB_Finishing!F96",
+    "label": "CTCM fines",
+    "kind": "minus"
+   },
+   {
+    "v": 13.79172497,
+    "unit": "kg/coil",
+    "cls": "model_estimate",
+    "src": "ENG · MB_Finishing!F98",
+    "label": "Protective oil",
+    "kind": "plus"
+   },
+   {
+    "v": 23000,
+    "unit": "kg/coil",
+    "cls": "model_estimate",
+    "src": "ENG · MB_Finishing!F99",
+    "label": "Oiled coil (S116)",
+    "kind": "end"
+   }
+  ],
+  "dry_steel": {
+   "v": 22986.20828,
+   "unit": "kg/coil",
+   "cls": "model_estimate",
+   "src": "ENG · MB_Finishing!F97",
+   "label": "Dry steel (S112)"
+  },
+  "closure": {
+   "v": 0,
+   "unit": "kg/coil",
+   "cls": "model_estimate",
+   "src": "ENG · MB_Finishing!F100",
+   "label": "Closure residual"
+  },
+  "dry_yield": {
+   "v": 0.9770555247,
+   "unit": "fraction",
+   "cls": "model_estimate",
+   "src": "ENG · Data Asumsi!J12",
+   "label": "Dry-steel yield on HRC feed"
+  },
+  "oiled_yield": {
+   "v": 0.9776417581,
+   "unit": "fraction",
+   "cls": "model_estimate",
+   "src": "ENG · Data Asumsi!B62",
+   "label": "Oiled-shipment yield on HRC feed"
+  },
+  "stage_mass": [
+   {
+    "line": "CPL",
+    "mass_in": 23526,
+    "t_in": 30,
+    "t_out": 80,
+    "src": "ENG · EB_ALUR_MB_EB!A6:K6"
+   },
+   {
+    "line": "CTCM",
+    "mass_in": 22997.70713,
+    "t_in": 80,
+    "t_out": 80,
+    "src": "ENG · EB_ALUR_MB_EB!A7:K7"
+   },
+   {
+    "line": "ECL",
+    "mass_in": 22986.20828,
+    "t_in": 80,
+    "t_out": 85,
+    "src": "ENG · EB_ALUR_MB_EB!A8:K8"
+   },
+   {
+    "line": "Q&P",
+    "mass_in": 22986.20828,
+    "t_in": 30,
+    "t_out": 40,
+    "src": "ENG · EB_ALUR_MB_EB!A9:K9"
+   },
+   {
+    "line": "Finishing",
+    "mass_in": 23000,
+    "t_in": 40,
+    "t_out": 35,
+    "src": "ENG · EB_ALUR_MB_EB!A10:K10"
+   }
+  ],
+  "plant_in": {
+   "v": 57366.74292,
+   "unit": "kg/coil",
+   "cls": "model_estimate",
+   "src": "ENG · MB_Finishing!F105",
+   "label": "External inputs (all materials)"
+  },
+  "plant_out": {
+   "v": 57366.74292,
+   "unit": "kg/coil",
+   "cls": "model_estimate",
+   "src": "ENG · MB_Finishing!F106",
+   "label": "External outputs (all materials)"
+  },
+  "note": "Initial scale (94.104 kg/coil) is the total oxide on the HRC; only the 20% released at the scale breaker leaves as dry scale (18.82 kg/coil, sold). The rest dissolves in the pickling acid. Recycle and internal transfer streams are not summed."
+ },
+ "thickness": [
+  {
+   "v": 2.0,
+   "unit": "mm",
+   "cls": "design_basis",
+   "src": "ENG · Data Asumsi!J16",
+   "label": "HRC entry"
+  },
+  {
+   "v": 1.65,
+   "unit": "mm",
+   "cls": "design_basis",
+   "src": "ENG · Data Asumsi!J17",
+   "label": "After stand 1 (M-201)"
+  },
+  {
+   "v": 1.4,
+   "unit": "mm",
+   "cls": "design_basis",
+   "src": "ENG · Data Asumsi!J18",
+   "label": "After stand 2 (M-202)"
+  },
+  {
+   "v": 1.2,
+   "unit": "mm",
+   "cls": "design_basis",
+   "src": "ENG · Data Asumsi!J19",
+   "label": "After stand 3 (M-203)"
+  }
+ ],
+ "energy": {
+  "by_line": [
+   {
+    "line": "CPL",
+    "kwh_coil": 117.15948,
+    "kw": 254.6945217,
+    "thermal_kw": 1039.069589,
+    "cooling_kw": 15.93787396,
+    "thermal_kj_coil": 1720699.24,
+    "src_kwh": "ENG · EB_REKAP!C5",
+    "src_kw": "ENG · EB_REKAP!F5",
+    "src_th": "ENG · EB_REKAP!E5",
+    "src_cool": "ENG · EB_REKAP!G5",
+    "function": "Pickling heater, rinse and strip dryer"
+   },
+   {
+    "line": "CTCM",
+    "kwh_coil": 2069.793642,
+    "kw": 4499.551395,
+    "thermal_kw": 0.0,
+    "cooling_kw": 3823.574358,
+    "thermal_kj_coil": 0.0,
+    "src_kwh": "ENG · EB_REKAP!C6",
+    "src_kw": "ENG · EB_REKAP!F6",
+    "src_th": "ENG · EB_REKAP!E6",
+    "src_cool": "ENG · EB_REKAP!G6",
+    "function": "Rolling motors and drives; heat removed by emulsion cooling"
+   },
+   {
+    "line": "ECL",
+    "kwh_coil": 229.8620828,
+    "kw": 499.7001799,
+    "thermal_kw": 595.2908852,
+    "cooling_kw": 114.3162558,
+    "thermal_kj_coil": 985801.7059,
+    "src_kwh": "ENG · EB_REKAP!C7",
+    "src_kw": "ENG · EB_REKAP!F7",
+    "src_th": "ENG · EB_REKAP!E7",
+    "src_cool": "ENG · EB_REKAP!G7",
+    "function": "Cleaning bath, rinse and dryer"
+   },
+   {
+    "line": "Q&P",
+    "kwh_coil": 5192.753806,
+    "kw": 11288.59523,
+    "thermal_kw": 0.0,
+    "cooling_kw": 9323.18546,
+    "thermal_kj_coil": 0.0,
+    "src_kwh": "ENG · EB_REKAP!C8",
+    "src_kw": "ENG · EB_REKAP!F8",
+    "src_th": "ENG · EB_REKAP!E8",
+    "src_cool": "ENG · EB_REKAP!G8",
+    "function": "Electric heating, induction reheat and gas quench/cooling"
+   },
+   {
+    "line": "Finishing",
+    "kwh_coil": 345,
+    "kw": 750,
+    "thermal_kw": 0.0,
+    "cooling_kw": 33.92533671,
+    "thermal_kj_coil": 0.0,
+    "src_kwh": "ENG · EB_REKAP!C9",
+    "src_kw": "ENG · EB_REKAP!F9",
+    "src_th": "ENG · EB_REKAP!E9",
+    "src_cool": "ENG · EB_REKAP!G9",
+    "function": "Temper pass, leveller, oiler and recoiler"
+   }
+  ],
+  "total_kw": {
+   "v": 17292.54133,
+   "unit": "kW",
+   "cls": "model_estimate",
+   "src": "ENG · EB_REKAP!B20",
+   "label": "Total process electrical load"
+  },
+  "total_thermal_kw": {
+   "v": 1634.360474,
+   "unit": "kW",
+   "cls": "model_estimate",
+   "src": "ENG · EB_REKAP!B19",
+   "label": "Total thermal power"
+  },
+  "total_cooling_kw": {
+   "v": 13310.93928,
+   "unit": "kW",
+   "cls": "model_estimate",
+   "src": "ENG · EB_REKAP!B21",
+   "label": "Total cooling duty"
+  },
+  "annual_kwh": {
+   "v": 138340330.6,
+   "unit": "kWh/year",
+   "cls": "model_estimate",
+   "src": "ENG · EB_REKAP!B24",
+   "label": "Annual process electricity"
+  },
+  "specific_purchased": {
+   "v": 378.538036,
+   "unit": "kWh/t product",
+   "cls": "model_estimate",
+   "src": "ENG · EB_REKAP!B18",
+   "label": "Specific energy — purchased-steam basis"
+  },
+  "specific_boiler": {
+   "v": 392.0611396,
+   "unit": "kWh/t",
+   "cls": "model_estimate",
+   "src": "ENG · EB_REKAP!D53",
+   "label": "Specific final energy — on-site boiler basis"
+  },
+  "steam_kg_h": {
+   "v": 2801.760813,
+   "unit": "kg/h",
+   "cls": "model_estimate",
+   "src": "ENG · EB_REKAP!B23",
+   "label": "Process steam equivalent"
+  },
+  "basis_note": "Purchased-steam basis = process electricity + purchased steam thermal equivalent (excludes utility auxiliaries). On-site boiler basis = process + utility electricity + boiler fuel LHV; steam is not added a second time. The economic case uses the on-site boiler.",
+  "assumption_note": "Holding losses and phase-transformation enthalpies in Q&P are set to zero as an approximation (ENG EB_BASIS!B78:B81). Furnace loads may change once insulation and residence-time data are available."
+ },
+ "qp": {
+  "zones": [
+   {
+    "id": "qp.entry",
+    "zone": "Entry (after ECL, ambient)",
+    "tag": "U-401 / EL-401",
+    "v": 30.0,
+    "unit": "°C",
+    "cls": "design_basis",
+    "src": "ENG · EB_BASIS!B49"
+   },
+   {
+    "id": "qp.austenitize",
+    "zone": "Heating & soaking",
+    "tag": "F-401 / F-402",
+    "v": 835.0,
+    "unit": "°C",
+    "cls": "design_basis",
+    "src": "ENG · EB_BASIS!B50"
+   },
+   {
+    "id": "qp.partial-quench",
+    "zone": "Partial quench",
+    "tag": "Q-401",
+    "v": 230.0,
+    "unit": "°C",
+    "cls": "design_basis",
+    "src": "ENG · EB_BASIS!B51"
+   },
+   {
+    "id": "qp.partition",
+    "zone": "Reheat & partitioning",
+    "tag": "IH-401 / F-403",
+    "v": 415.0,
+    "unit": "°C",
+    "cls": "design_basis",
+    "src": "ENG · EB_BASIS!B52"
+   },
+   {
+    "id": "qp.final-cool",
+    "zone": "Final cooling",
+    "tag": "Q-402",
+    "v": 40.0,
+    "unit": "°C",
+    "cls": "design_basis",
+    "src": "ENG · EB_BASIS!B53"
+   }
+  ],
+  "loads": [
+   {
+    "v": 8758.099557,
+    "unit": "kW",
+    "cls": "model_estimate",
+    "src": "ENG · EB_QP!B18",
+    "label": "Heating 30→835 °C (F-401)",
+    "kind": "electric"
+   },
+   {
+    "v": 1.709643032,
+    "unit": "kW",
+    "cls": "model_estimate",
+    "src": "ENG · EB_QP!B29",
+    "label": "Soaking (F-402)",
+    "kind": "electric"
+   },
+   {
+    "v": 1778.606876,
+    "unit": "kW",
+    "cls": "model_estimate",
+    "src": "ENG · EB_QP!B54",
+    "label": "Induction reheat 230→415 °C (IH-401)",
+    "kind": "electric"
+   },
+   {
+    "v": 0.6288854596,
+    "unit": "kW",
+    "cls": "model_estimate",
+    "src": "ENG · EB_QP!B65",
+    "label": "Partitioning hold (F-403)",
+    "kind": "electric"
+   },
+   {
+    "v": 6475.670647,
+    "unit": "kW",
+    "cls": "model_estimate",
+    "src": "ENG · EB_QP!B41",
+    "label": "Partial quench gas cooling (Q-401)",
+    "kind": "cooling"
+   },
+   {
+    "v": 2847.514813,
+    "unit": "kW",
+    "cls": "model_estimate",
+    "src": "ENG · EB_QP!B75",
+    "label": "Final cooling 415→40 °C (Q-402)",
+    "kind": "cooling"
+   }
+  ],
+  "total_kw": {
+   "v": 11288.59523,
+   "unit": "kW",
+   "cls": "model_estimate",
+   "src": "ENG · EB_QP!B84",
+   "label": "Total Q&P electrical power"
+  },
+  "atmosphere": {
+   "v": "95% N2 + 5% H2",
+   "unit": "",
+   "cls": "design_basis",
+   "src": "ENG · Data Asumsi!L7",
+   "label": "Hot-zone protective gas"
+  },
+  "quench_gas": {
+   "v": "50% N2 + 50% H2",
+   "unit": "",
+   "cls": "design_basis",
+   "src": "ENG · Data Asumsi!L14",
+   "label": "Fast-cooling gas"
+  },
+  "note": "Category axis by zone. No time axis or cooling rate is drawn: line residence times and quench rates are not yet fixed. 835 °C is the EB_BASIS setpoint; exact phase fractions are held for team reconciliation."
+ },
+ "utilities": {
+  "electric": [
+   {
+    "v": 254.6945217,
+    "unit": "kW",
+    "cls": "model_estimate",
+    "src": "ENG · UTILITY LIST!D3",
+    "label": "CPL"
+   },
+   {
+    "v": 4499.551395,
+    "unit": "kW",
+    "cls": "model_estimate",
+    "src": "ENG · UTILITY LIST!D4",
+    "label": "CTCM"
+   },
+   {
+    "v": 499.7001799,
+    "unit": "kW",
+    "cls": "model_estimate",
+    "src": "ENG · UTILITY LIST!D5",
+    "label": "ECL"
+   },
+   {
+    "v": 11288.59523,
+    "unit": "kW",
+    "cls": "model_estimate",
+    "src": "ENG · UTILITY LIST!D6",
+    "label": "Q&P"
+   },
+   {
+    "v": 750,
+    "unit": "kW",
+    "cls": "model_estimate",
+    "src": "ENG · UTILITY LIST!D7",
+    "label": "Finishing"
+   },
+   {
+    "v": 387.7386231,
+    "unit": "kW",
+    "cls": "model_estimate",
+    "src": "ENG · UTILITY LIST!D8",
+    "label": "Utility auxiliaries"
+   }
+  ],
+  "electric_total": {
+   "v": 17680.27995,
+   "unit": "kW",
+   "cls": "model_estimate",
+   "src": "ENG · UTILITY LIST!D9",
+   "label": "Total operating load"
+  },
+  "electric_design": {
+   "v": 19448.30795,
+   "unit": "kW",
+   "cls": "model_estimate",
+   "src": "ENG · UTILITY LIST!D10",
+   "label": "Recommended design capacity (+10%)"
+  },
+  "steam": [
+   {
+    "v": 582.4069325,
+    "unit": "kg/h",
+    "cls": "model_estimate",
+    "src": "ENG · UTILITY LIST!D11",
+    "label": "CPL pickling heater"
+   },
+   {
+    "v": 1198.85522,
+    "unit": "kg/h",
+    "cls": "model_estimate",
+    "src": "ENG · UTILITY LIST!D12",
+    "label": "CPL dryer"
+   },
+   {
+    "v": 77.85134231,
+    "unit": "kg/h",
+    "cls": "model_estimate",
+    "src": "ENG · UTILITY LIST!D13",
+    "label": "ECL alkali heater HE-104"
+   },
+   {
+    "v": 942.6473181,
+    "unit": "kg/h",
+    "cls": "model_estimate",
+    "src": "ENG · UTILITY LIST!D14",
+    "label": "ECL dryer HE-105"
+   }
+  ],
+  "steam_total": {
+   "v": 2801.760813,
+   "unit": "kg/h",
+   "cls": "model_estimate",
+   "src": "ENG · UTILITY LIST!D15",
+   "label": "Total process steam"
+  },
+  "steam_design": {
+   "v": 3362.112976,
+   "unit": "kg/h",
+   "cls": "model_estimate",
+   "src": "ENG · UTILITY LIST!D16",
+   "label": "Boiler design capacity"
+  },
+  "cooling": [
+   {
+    "v": 1.372639863,
+    "unit": "m3/h",
+    "cls": "model_estimate",
+    "src": "ENG · UTILITY LIST!D17",
+    "label": "CPL rinse cooler"
+   },
+   {
+    "v": 329.3030548,
+    "unit": "m3/h",
+    "cls": "model_estimate",
+    "src": "ENG · UTILITY LIST!D18",
+    "label": "CTCM roll/emulsion cooler"
+   },
+   {
+    "v": 9.845419157,
+    "unit": "m3/h",
+    "cls": "model_estimate",
+    "src": "ENG · UTILITY LIST!D19",
+    "label": "ECL rinse cooler"
+   },
+   {
+    "v": 557.7132614,
+    "unit": "m3/h",
+    "cls": "model_estimate",
+    "src": "ENG · UTILITY LIST!D20",
+    "label": "Q&P partial-quench gas cooler"
+   },
+   {
+    "v": 245.2405102,
+    "unit": "m3/h",
+    "cls": "model_estimate",
+    "src": "ENG · UTILITY LIST!D21",
+    "label": "Q&P final-cooling gas cooler"
+   },
+   {
+    "v": 2.921799334,
+    "unit": "m3/h",
+    "cls": "model_estimate",
+    "src": "ENG · UTILITY LIST!D22",
+    "label": "Finishing cooling"
+   }
+  ],
+  "cooling_total": {
+   "v": 1146.396685,
+   "unit": "m3/h",
+   "cls": "model_estimate",
+   "src": "ENG · UTILITY LIST!D23",
+   "label": "Total circulation"
+  },
+  "cooling_makeup": {
+   "v": 26.62187857,
+   "unit": "m3/h",
+   "cls": "model_estimate",
+   "src": "ENG · UTILITY LIST!D24",
+   "label": "Cooling-tower make-up"
+  },
+  "water": [
+   {
+    "v": 2.173913043,
+    "unit": "m3/h",
+    "cls": "model_estimate",
+    "src": "ENG · UTILITY LIST!D25",
+    "label": "Treated water — CPL rinse"
+   },
+   {
+    "v": 0.5434782609,
+    "unit": "m3/h",
+    "cls": "model_estimate",
+    "src": "ENG · UTILITY LIST!D26",
+    "label": "Treated water — ECL rinse/brush"
+   },
+   {
+    "v": 0.5434782609,
+    "unit": "m3/h",
+    "cls": "model_estimate",
+    "src": "ENG · UTILITY LIST!D27",
+    "label": "DI water — ECL final rinse"
+   },
+   {
+    "v": 0.5192837945,
+    "unit": "m3/h",
+    "cls": "model_estimate",
+    "src": "ENG · UTILITY LIST!D28",
+    "label": "DI water — boiler make-up"
+   }
+  ],
+  "fresh_water_total": {
+   "v": 31.16194056,
+   "unit": "m³/h",
+   "cls": "model_estimate",
+   "src": "ENG · DATA UTILITY!L30",
+   "label": "Total fresh utility water (excl. domestic)"
+  },
+  "gases": [
+   {
+    "v": 3946.617283,
+    "unit": "Nm3/h",
+    "cls": "model_estimate",
+    "src": "ENG · UTILITY LIST!D35",
+    "label": "Nitrogen make-up (Q&P)"
+   },
+   {
+    "v": 2028.931644,
+    "unit": "Nm3/h",
+    "cls": "model_estimate",
+    "src": "ENG · UTILITY LIST!D36",
+    "label": "Hydrogen make-up (Q&P)"
+   },
+   {
+    "v": 193.35188,
+    "unit": "Nm3/h",
+    "cls": "model_estimate",
+    "src": "ENG · UTILITY LIST!D37",
+    "label": "Natural gas — on-site boiler"
+   },
+   {
+    "v": 16814.30609,
+    "unit": "Nm3/h",
+    "cls": "model_estimate",
+    "src": "ENG · UTILITY LIST!D30",
+    "label": "Process air — CPL dryer"
+   },
+   {
+    "v": 13220.91298,
+    "unit": "Nm3/h",
+    "cls": "model_estimate",
+    "src": "ENG · UTILITY LIST!D31",
+    "label": "Process air — ECL dryer"
+   },
+   {
+    "v": 32,
+    "unit": "Nm3/min",
+    "cls": "model_estimate",
+    "src": "ENG · UTILITY LIST!D33",
+    "label": "Compressed air — instrument + service"
+   },
+   {
+    "v": 35.2,
+    "unit": "Nm3/min",
+    "cls": "model_estimate",
+    "src": "ENG · UTILITY LIST!D34",
+    "label": "Compressor capacity (recommended)"
+   }
+  ],
+  "note": "Operating loads and design capacities are listed separately. Values in kg/h, m³/h and Nm³/h are never stacked."
+ },
+ "equipment_summary": [
+  {
+   "group": "Pumps",
+   "operating": 14,
+   "standby": 0.0,
+   "kw": 208.3567194,
+   "motor_op_kw": 323.38,
+   "motor_inst_kw": 323.38,
+   "src": "ENG · Utility Calculation!A5:F5"
+  },
+  {
+   "group": "Fans and blowers",
+   "operating": 8,
+   "standby": 0.0,
+   "kw": 547.1675144,
+   "motor_op_kw": 762.1,
+   "motor_inst_kw": 762.1,
+   "src": "ENG · Utility Calculation!A6:F6"
+  },
+  {
+   "group": "Cooling-tower fans",
+   "operating": 3,
+   "standby": 0.0,
+   "kw": 45.29027306,
+   "motor_op_kw": 56,
+   "motor_inst_kw": 56,
+   "src": "ENG · Utility Calculation!A7:F7"
+  },
+  {
+   "group": "Compressors",
+   "operating": 1,
+   "standby": 1,
+   "kw": 208,
+   "motor_op_kw": 250,
+   "motor_inst_kw": 500,
+   "src": "ENG · Utility Calculation!A8:F8"
+  },
+  {
+   "group": "Conveyors",
+   "operating": 35,
+   "standby": 0.0,
+   "kw": 6.471888722,
+   "motor_op_kw": 31.61,
+   "motor_inst_kw": 31.61,
+   "src": "ENG · Utility Calculation!A9:F9"
+  },
+  {
+   "group": "Total",
+   "operating": 61,
+   "standby": 1,
+   "kw": 1015.286396,
+   "motor_op_kw": 1423.09,
+   "motor_inst_kw": 1673.09,
+   "src": "ENG · Utility Calculation!A10:F10"
+  }
+ ],
+ "environment": {
+  "solids": [
+   {
+    "source_tag": "SB-101 · S04",
+    "kg_coil": 18.8208,
+    "kg_h": 40.91478261,
+    "t_y": 327.3182609,
+    "src": "ENG · ENVIRONMENT ANALYSIS!A7:G7",
+    "cls": "model_estimate",
+    "output": "Dry mill scale",
+    "handling": "Collect in B-101; characterise before reuse."
+   },
+   {
+    "source_tag": "Side trimmer · S25",
+    "kg_coil": 434.1888714,
+    "kg_h": 943.8888509,
+    "t_y": 7551.110807,
+    "src": "ENG · ENVIRONMENT ANALYSIS!A8:G8",
+    "cls": "model_estimate",
+    "output": "Steel edge-trim scrap",
+    "handling": "Segregate in B-102 for steel recycling."
+   },
+   {
+    "source_tag": "CTCM · LF-101",
+    "kg_coil": 11.48735471,
+    "kg_h": 24.97251024,
+    "t_y": 199.7800819,
+    "src": "ENG · ENVIRONMENT ANALYSIS!A9:G9",
+    "cls": "model_estimate",
+    "output": "Emulsion filter cake",
+    "handling": "Store oily residue in closed containers."
+   },
+   {
+    "source_tag": "ECL · LF-102",
+    "kg_coil": 1.8,
+    "kg_h": 3.913043478,
+    "t_y": 31.30434783,
+    "src": "ENG · ENVIRONMENT ANALYSIS!A10:G10",
+    "cls": "model_estimate",
+    "output": "Alkali filter cake",
+    "handling": "Keep apart from clean scrap; manage by characteristics."
+   },
+   {
+    "source_tag": "ECL · LF-103",
+    "kg_coil": 3,
+    "kg_h": 6.52173913,
+    "t_y": 52.17391304,
+    "src": "ENG · ENVIRONMENT ANALYSIS!A11:G11",
+    "cls": "model_estimate",
+    "output": "Electrolyte filter cake",
+    "handling": "Store and hand over according to residue classification."
+   }
+  ],
+  "solids_total": {
+   "t_y": 8161.687411,
+   "kg_h": 1020.210926,
+   "kg_coil": 469.2970261,
+   "src": "ENG · ENVIRONMENT ANALYSIS!F12",
+   "cls": "model_estimate"
+  },
+  "liquids": [
+   {
+    "source_tag": "T-101 · S08",
+    "kg_coil": 578.3510151,
+    "kg_h": 1257.284816,
+    "t_y": 10058.27852,
+    "src": "ENG · ENVIRONMENT ANALYSIS!A15:G15",
+    "cls": "model_estimate",
+    "output": "Spent pickling acid",
+    "handling": "TT-102 → TR-101 → licensed vendor; store separately.",
+    "dest": "vendor"
+   },
+   {
+    "source_tag": "T-102 · S17",
+    "kg_coil": 900,
+    "kg_h": 1956.521739,
+    "t_y": 15652.17391,
+    "src": "ENG · ENVIRONMENT ANALYSIS!A16:G16",
+    "cls": "model_estimate",
+    "output": "CPL acid rinse water",
+    "handling": "TT-104 → TR-101 → vendor; weigh and log per batch.",
+    "dest": "vendor"
+   },
+   {
+    "source_tag": "SC-101",
+    "kg_coil": 50.17935794,
+    "kg_h": 109.0855607,
+    "t_y": 872.6844859,
+    "src": "ENG · ENVIRONMENT ANALYSIS!A17:G17",
+    "cls": "model_estimate",
+    "output": "Scrubber purge",
+    "handling": "Separate bleed storage → vendor*.",
+    "dest": "vendor"
+   },
+   {
+    "source_tag": "CTCM · S50",
+    "kg_coil": 102.6335844,
+    "kg_h": 223.1164877,
+    "t_y": 1784.931902,
+    "src": "ENG · ENVIRONMENT ANALYSIS!A18:G18",
+    "cls": "model_estimate",
+    "output": "Spent rolling emulsion",
+    "handling": "TT-108 → TR-102 → emulsion treatment vendor.",
+    "dest": "vendor"
+   },
+   {
+    "source_tag": "AC-301 · S61",
+    "kg_coil": 307.2,
+    "kg_h": 667.826087,
+    "t_y": 5342.608696,
+    "src": "ENG · ENVIRONMENT ANALYSIS!A19:G19",
+    "cls": "model_estimate",
+    "output": "Spent alkaline solution",
+    "handling": "TT-111 → TR-103 → vendor; keep alkali apart from acid.",
+    "dest": "vendor"
+   },
+   {
+    "source_tag": "BS-301 · S63",
+    "kg_coil": 3,
+    "kg_h": 6.52173913,
+    "t_y": 52.17391304,
+    "src": "ENG · ENVIRONMENT ANALYSIS!A20:G20",
+    "cls": "model_estimate",
+    "output": "Brush-scrubber oil residue",
+    "handling": "TT-112 → TR-104 → oil-residue vendor.",
+    "dest": "vendor"
+   },
+   {
+    "source_tag": "RT-301 · S72",
+    "kg_coil": 245,
+    "kg_h": 532.6086957,
+    "t_y": 4260.869565,
+    "src": "ENG · ENVIRONMENT ANALYSIS!A21:G21",
+    "cls": "model_estimate",
+    "output": "ECL rinse water",
+    "handling": "TT-114 → pre-treatment → estate WWTP handover point*.",
+    "dest": "estate"
+   },
+   {
+    "source_tag": "FR-301 · S75",
+    "kg_coil": 250,
+    "kg_h": 543.4782609,
+    "t_y": 4347.826087,
+    "src": "ENG · ENVIRONMENT ANALYSIS!A22:G22",
+    "cls": "model_estimate",
+    "output": "ECL final rinse water",
+    "handling": "TT-114 → same route as S72 to estate WWTP*.",
+    "dest": "estate"
+   },
+   {
+    "source_tag": "ECL · TT-113",
+    "kg_coil": 195.6545442,
+    "kg_h": 425.3359656,
+    "t_y": 3402.687725,
+    "src": "ENG · ENVIRONMENT ANALYSIS!A23:G23",
+    "cls": "model_estimate",
+    "output": "Electrolyte purge",
+    "handling": "Store electrolyte purge → vendor*.",
+    "dest": "vendor"
+   },
+   {
+    "source_tag": "Oiler · S117",
+    "kg_coil": 1.532413885,
+    "kg_h": 3.331334533,
+    "t_y": 26.65067626,
+    "src": "ENG · ENVIRONMENT ANALYSIS!A24:G24",
+    "cls": "model_estimate",
+    "output": "Excess protective oil",
+    "handling": "TT-116 → TR-105 → oil management vendor.",
+    "dest": "vendor"
+   },
+   {
+    "source_tag": "BLR-101 / BLR-102",
+    "kg_coil": 67.8321039,
+    "kg_h": 147.4610954,
+    "t_y": 1179.688764,
+    "src": "ENG · ENVIRONMENT ANALYSIS!A25:G25",
+    "cls": "model_estimate",
+    "output": "Boiler blowdown (CPL + ECL)",
+    "handling": "Hold; check temperature and quality before treatment.",
+    "dest": "hold"
+   },
+   {
+    "source_tag": "Cooling tower",
+    "kg_coil": 2956.04754,
+    "kg_h": 6426.190305,
+    "t_y": 51409.52244,
+    "src": "ENG · ENVIRONMENT ANALYSIS!A26:G26",
+    "cls": "model_estimate",
+    "output": "Cooling-water blowdown",
+    "handling": "Separate from rainwater; check quality before discharge.",
+    "dest": "hold"
+   }
+  ],
+  "liquids_total": {
+   "t_y": 98390.09669,
+   "kg_h": 12298.76209,
+   "kg_coil": 5657.43056,
+   "src": "ENG · ENVIRONMENT ANALYSIS!D27",
+   "cls": "model_estimate"
+  },
+  "destinations": [
+   {
+    "route": "Chemical + CPL rinse liquids → licensed vendor*",
+    "kg_h": 4649.023729,
+    "cls": "conditional_design_route",
+    "src": "ENG · ENVIRONMENT ANALYSIS!A48:D48"
+   },
+   {
+    "route": "ECL rinse → estate WWTP handover point*",
+    "kg_h": 1076.086957,
+    "cls": "conditional_design_route",
+    "src": "ENG · ENVIRONMENT ANALYSIS!A49:D49"
+   },
+   {
+    "route": "Boiler + cooling-tower blowdown → hold and characterise*",
+    "kg_h": 6573.6514,
+    "cls": "conditional_design_route",
+    "src": "ENG · ENVIRONMENT ANALYSIS!A50:D50"
+   }
+  ],
+  "gases": [
+   {
+    "source_tag": "SC-101 · S07",
+    "kg_coil": 10580.00181,
+    "kg_h": 23000.00394,
+    "t_y": 184000.0315,
+    "src": "ENG · ENVIRONMENT ANALYSIS!A30:G30",
+    "cls": "model_estimate",
+    "output": "Gas after scrubber",
+    "handling": "F-101 → ES-101; contains residual HCl."
+   },
+   {
+    "source_tag": "D-101 · S23",
+    "kg_coil": 10300.82924,
+    "kg_h": 22393.10704,
+    "t_y": 179144.8563,
+    "src": "ENG · ENVIRONMENT ANALYSIS!A31:G31",
+    "cls": "model_estimate",
+    "output": "Humid air, CPL dryer",
+    "handling": "F-102 → ES-102; mass includes carrier air."
+   },
+   {
+    "source_tag": "D-301 · S81",
+    "kg_coil": 8025.805315,
+    "kg_h": 17447.40286,
+    "t_y": 139579.2229,
+    "src": "ENG · ENVIRONMENT ANALYSIS!A32:G32",
+    "cls": "model_estimate",
+    "output": "Humid air, ECL dryer",
+    "handling": "F-103 → ES-103; mass includes carrier air."
+   },
+   {
+    "source_tag": "Q&P · all zones",
+    "kg_coil": 2352.913162,
+    "kg_h": 5115.028613,
+    "t_y": 40920.2289,
+    "src": "ENG · ENVIRONMENT ANALYSIS!A33:G33",
+    "cls": "model_estimate",
+    "output": "N₂/H₂ purge gas (all zones)",
+    "handling": "To purge handling system*; basis before final treatment."
+   }
+  ],
+  "hcl": {
+   "v": 0.03150776253,
+   "kg_h": 0.003938470316,
+   "unit": "t/year",
+   "cls": "model_estimate",
+   "src": "ENG · ENVIRONMENT ANALYSIS!F35",
+   "basis": "0.2% of HCl feed to hood (Data Asumsi!B28) and 99% scrubber capture (B29). Local pollutant, not a GHG."
+  },
+  "scope1": {
+   "v": 3106.59239,
+   "unit": "t CO₂/year",
+   "cls": "model_estimate",
+   "src": "ENG · ENVIRONMENT ANALYSIS!F36",
+   "basis": "Boiler natural-gas combustion, emission factor 56.1 t CO₂/TJ (IPCC 2006, Vol. 2, Ch. 2). Factor-based method; differs from the ideal-CH₄ species balance in EB_CPL/EB_ECL."
+  },
+  "scope2": {
+   "v": 123054.74845199999,
+   "unit": "t CO₂e/year",
+   "cls": "derived_design_estimate",
+   "src": "Derived: ENG UTILITY LIST!D9 × Data Asumsi!B20 × ENVIRONMENT ANALYSIS!A75",
+   "inputs": {
+    "kw": 17680.27995,
+    "hours": 8000.0,
+    "factor": 0.87
+   },
+   "basis": "Purchased electricity at full design output (process + utility auxiliaries) × grid factor 0.87 kg CO₂e/kWh as cited in the workbook. Excludes upstream HRC, transport and Scope 3."
+  },
+  "mitigation": [
+   {
+    "activity": "Plant construction",
+    "impact": "Land clearing, erosion, sedimentation, dust, construction noise",
+    "mitigation": "Temporary drainage, sediment traps, dust suppression, restricted working hours, housekeeping",
+    "monitoring": "Runoff TSS, PM₁₀/PM₂.₅, dBA, drainage inspection",
+    "cls": "design_proposal",
+    "src": "ENG · ENVIRONMENT ANALYSIS!A63"
+   },
+   {
+    "activity": "CPL pickling",
+    "impact": "HCl acid mist, acid spills, spent pickling liquor",
+    "mitigation": "Enclosed hood, scrubber, secondary containment, segregation and licensed handling of spent liquor",
+    "monitoring": "Stack HCl (mg/Nm³), scrubber pH, scrubber blowdown flow, leak inspection",
+    "cls": "design_proposal",
+    "src": "ENG · ENVIRONMENT ANALYSIS!A64"
+   },
+   {
+    "activity": "Tandem cold rolling (CTCM)",
+    "impact": "Spent emulsion, oily sludge, oil mist, noise",
+    "mitigation": "Emulsion circulation and filtration, bunding, oil separation, enclosures and machine maintenance",
+    "monitoring": "Oil & grease, COD, TSS in wastewater; dBA at work area and boundary",
+    "cls": "design_proposal",
+    "src": "ENG · ENVIRONMENT ANALYSIS!A65"
+   },
+   {
+    "activity": "Electrolytic cleaning (ECL)",
+    "impact": "Alkali/electrolyte waste, rinse water, H₂ and O₂ generation",
+    "mitigation": "Alkali/electrolyte segregation, neutralisation by characteristics, forced ventilation, gas detectors",
+    "monitoring": "pH, COD, TSS, oil & grease; H₂/LEL and ventilation status",
+    "cls": "design_proposal",
+    "src": "ENG · ENVIRONMENT ANALYSIS!A66"
+   },
+   {
+    "activity": "Q&P line",
+    "impact": "N₂/H₂ purge gas, process heat, flammable/asphyxiant atmosphere risk, noise",
+    "mitigation": "Purge/vent stack per vendor design, gas detection, interlocks, ventilation, hot-area isolation",
+    "monitoring": "Purge rate, H₂ (%vol/LEL), workplace O₂, surface temperature, dBA",
+    "cls": "design_proposal",
+    "src": "ENG · ENVIRONMENT ANALYSIS!A67"
+   },
+   {
+    "activity": "Boiler",
+    "impact": "Combustion emissions and Scope 1 greenhouse gas",
+    "mitigation": "Air-fuel ratio optimisation, burner tuning, maintenance, stack to technical standard",
+    "monitoring": "NOx, CO, particulates, SO₂ as fuel requires; gas consumption and CO₂ inventory",
+    "cls": "design_proposal",
+    "src": "ENG · ENVIRONMENT ANALYSIS!A68"
+   },
+   {
+    "activity": "Cooling tower and blowdown",
+    "impact": "Higher TDS, temperature, cooling chemicals, blowdown flow",
+    "mitigation": "Cycles-of-concentration control, stream segregation, characterisation and treatment before discharge",
+    "monitoring": "pH, TSS, TDS, temperature, residual chlorine (if used), flow",
+    "cls": "design_proposal",
+    "src": "ENG · ENVIRONMENT ANALYSIS!A69"
+   },
+   {
+    "activity": "Waste storage and handling",
+    "impact": "Spills, leaks, soil/water contamination, mixing of incompatible wastes",
+    "mitigation": "Impermeable floors, secondary containment, labelling and segregation, tank inspection, spill kits, manifests",
+    "monitoring": "Leak inspection, tank/bund condition, waste volume and manifests, incident log",
+    "cls": "design_proposal",
+    "src": "ENG · ENVIRONMENT ANALYSIS!A70"
+   },
+   {
+    "activity": "Estate WWTP handover point",
+    "impact": "Pollutant load to the estate WWTP and receiving water",
+    "mitigation": "Pre-treatment to estate operator requirements; separate acid, alkali, oil and blowdown streams",
+    "monitoring": "pH, COD, BOD (if required), TSS, oil & grease, flow and temperature",
+    "cls": "design_proposal",
+    "src": "ENG · ENVIRONMENT ANALYSIS!A71"
+   },
+   {
+    "activity": "Plant operation and workforce",
+    "impact": "Employment, noise, chemical exposure, community complaints",
+    "mitigation": "Local recruitment priority, OHS training, PPE, exposure monitoring, grievance mechanism",
+    "monitoring": "Local workforce count, OHS training hours, exposure/dBA results, complaint log",
+    "cls": "design_proposal",
+    "src": "ENG · ENVIRONMENT ANALYSIS!A72"
+   },
+   {
+    "activity": "Electricity use (Scope 2)",
+    "impact": "Indirect GHG emissions from purchased electricity",
+    "mitigation": "Efficient motors/drives, furnace optimisation, specific-energy tracking, low-carbon power evaluation",
+    "monitoring": "kWh/t product, MWh/year, t CO₂e/year (East Java–Jamali grid factor)",
+    "cls": "design_proposal",
+    "src": "ENG · ENVIRONMENT ANALYSIS!A73"
+   }
+  ],
+  "context": [
+   {
+    "topic": "Industrial estate and port",
+    "context": "JIIPE industrial and port estate, Manyar, Gresik.",
+    "design": "Separate waste loading from coil traffic; monitor gate, site boundary and nearest sensitive receptors on the actual route.",
+    "cls": "regional_context",
+    "src": "ENG · ENVIRONMENT ANALYSIS!A41:F46"
+   },
+   {
+    "topic": "Regional wind",
+    "context": "BMKG Tanjung Perak, September 2025: winds over East Java waters predominantly from the south-east.",
+    "design": "Test HCl at ES-101; pair background and downwind boundary monitoring by wind direction at sampling; use multi-season data for dispersion studies.",
+    "cls": "regional_context",
+    "src": "ENG · ENVIRONMENT ANALYSIS!A41:F46"
+   },
+   {
+    "topic": "Rainfall and runoff",
+    "context": "Low-lying Manyar; regional rainfall reached 732.7 mm/month in January 2021 (wet-season indicator).",
+    "design": "Keep filter cake in closed containers and scrap on paved areas; separate clean drainage; inspect bins, floors and drains after rain.",
+    "cls": "regional_context",
+    "src": "ENG · ENVIRONMENT ANALYSIS!A41:F46"
+   },
+   {
+    "topic": "Manyar River",
+    "context": "Regional sample, 10 Dec 2025: BOD 6.6, COD 60, DO 2.0 mg/L — baseline already affected by regional activity.",
+    "design": "Focus control on loading floors, spill containment and site drainage outlets; define downstream point from the estate drainage map.",
+    "cls": "regional_context",
+    "src": "ENG · ENVIRONMENT ANALYSIS!A41:F46"
+   },
+   {
+    "topic": "Coast and fish ponds",
+    "context": "Kali Mireng coast and Manyar tambak: five-station study, Apr–May 2021, turbidity 3.37–5.17 NTU.",
+    "design": "Where connected, pair upstream–downstream points and record tide state; log water-user complaints during incidents.",
+    "cls": "regional_context",
+    "src": "ENG · ENVIRONMENT ANALYSIS!A41:F46"
+   },
+   {
+    "topic": "Chemical liquid handover",
+    "context": "Chemical liquids are stored and handed over to licensed vendors*.",
+    "design": "Segregate by compatibility on impermeable, bunded floors; reconcile outgoing mass with receipts, vendor licences and transport documents.",
+    "cls": "regional_context",
+    "src": "ENG · ENVIRONMENT ANALYSIS!A41:F46"
+   }
+  ]
+ },
+ "economics": {
+  "scenario_key": "optimistic_reference_2026_12_14",
+  "scenario_label": "Optimistic reference case, workbook revision 14 Dec 2026",
+  "price_basis": [
+   {
+    "v": 475.0,
+    "unit": "USD/t",
+    "cls": "benchmark",
+    "src": "ECO · Input_Basis!C28",
+    "label": "HRC benchmark, FOB China"
+   },
+   {
+    "v": 30.0,
+    "unit": "USD/t",
+    "cls": "scenario_assumption",
+    "src": "ECO · Input_Basis!C29",
+    "label": "Freight, insurance & port handling (assumed)"
+   },
+   {
+    "v": 505,
+    "unit": "USD/t",
+    "cls": "model_estimate",
+    "src": "ECO · Input_Basis!C30",
+    "label": "HRC delivered to plant"
+   },
+   {
+    "v": 580.0,
+    "unit": "USD/t",
+    "cls": "benchmark",
+    "src": "ECO · Input_Basis!C31",
+    "label": "Regional CRC DC01 CFR Thailand (comparator)"
+   },
+   {
+    "v": 260.0,
+    "unit": "USD/t",
+    "cls": "scenario_assumption",
+    "src": "ECO · Input_Basis!C32",
+    "label": "QP980 premium (upper-bound assumption)"
+   },
+   {
+    "v": 840,
+    "unit": "USD/t",
+    "cls": "model_estimate",
+    "src": "ECO · Input_Basis!C33",
+    "label": "QP980 selling price (model)"
+   }
+  ],
+  "price_note": "The QP980 price is not a quotation. The HRC comparator (SAE1006) is not chemistry-matched to QP980 feed.",
+  "capex": [
+   {
+    "v": 204.0051122,
+    "unit": "USD million",
+    "cls": "model_estimate",
+    "src": "ECO · Capital_Cost!C20",
+    "label": "ISBL"
+   },
+   {
+    "v": 81.60204489,
+    "unit": "USD million",
+    "cls": "model_estimate",
+    "src": "ECO · Capital_Cost!C21",
+    "label": "OSBL"
+   },
+   {
+    "v": 28.56071571,
+    "unit": "USD million",
+    "cls": "model_estimate",
+    "src": "ECO · Capital_Cost!C22",
+    "label": "Engineering"
+   },
+   {
+    "v": 28.56071571,
+    "unit": "USD million",
+    "cls": "model_estimate",
+    "src": "ECO · Capital_Cost!C23",
+    "label": "Contingency"
+   },
+   {
+    "v": 342.7285885,
+    "unit": "USD million",
+    "cls": "model_estimate",
+    "src": "ECO · Capital_Cost!C24",
+    "label": "Fixed capital"
+   },
+   {
+    "v": 42.84107357,
+    "unit": "USD million",
+    "cls": "model_estimate",
+    "src": "ECO · Capital_Cost!C25",
+    "label": "Working capital"
+   },
+   {
+    "v": 385.5696621,
+    "unit": "USD million",
+    "cls": "model_estimate",
+    "src": "ECO · Capital_Cost!C26",
+    "label": "Fixed + working capital"
+   },
+   {
+    "v": 5.0,
+    "unit": "USD million",
+    "cls": "scenario_assumption",
+    "src": "ECO · Input_Basis!C74",
+    "label": "Q&P technology licence (lump sum, year 2)"
+   },
+   {
+    "v": 390.5696621,
+    "unit": "USD million",
+    "cls": "model_estimate",
+    "src": "ECO · Economic Analysis!C71",
+    "label": "Total project investment incl. licence"
+   }
+  ],
+  "capex_note": "Economic Analysis!C71 adds the USD 5 m licence although its row label reads FC + WC. ISBL by step count escalated to 2026; OSBL 0.4×ISBL; engineering and contingency 0.1×(ISBL+OSBL) each; working capital 0.15×(ISBL+OSBL).",
+  "isbl_by_line": [
+   {
+    "v": 30.60076683,
+    "unit": "USD million",
+    "cls": "model_estimate",
+    "src": "ECO · Capital_Cost!D30",
+    "label": "CPL"
+   },
+   {
+    "v": 71.40178928,
+    "unit": "USD million",
+    "cls": "model_estimate",
+    "src": "ECO · Capital_Cost!D31",
+    "label": "CTCM"
+   },
+   {
+    "v": 14.28035786,
+    "unit": "USD million",
+    "cls": "model_estimate",
+    "src": "ECO · Capital_Cost!D32",
+    "label": "ECL"
+   },
+   {
+    "v": 67.32168704,
+    "unit": "USD million",
+    "cls": "model_estimate",
+    "src": "ECO · Capital_Cost!D33",
+    "label": "Q&P line"
+   },
+   {
+    "v": 20.40051122,
+    "unit": "USD million",
+    "cls": "model_estimate",
+    "src": "ECO · Capital_Cost!D34",
+    "label": "Finishing"
+   }
+  ],
+  "specific_capex": {
+   "v": 856.8214714,
+   "unit": "USD/t",
+   "cls": "model_estimate",
+   "src": "ECO · Capital_Cost!C27",
+   "label": "Specific fixed capital"
+  },
+  "cop": {
+   "rows": [
+    {
+     "v": 516.5491304,
+     "unit": "USD/t product",
+     "cls": "model_estimate",
+     "src": "ECO · Cost of Production!N44",
+     "label": "Raw material — HRC"
+    },
+    {
+     "v": 27.14143323,
+     "unit": "USD/t product",
+     "cls": "model_estimate",
+     "src": "ECO · Cost of Production!N69",
+     "label": "Consumables"
+    },
+    {
+     "v": 50.99848465,
+     "unit": "USD/t product",
+     "cls": "model_estimate",
+     "src": "ECO · Cost of Production!N83",
+     "label": "Utilities"
+    },
+    {
+     "v": -6.26240043491,
+     "unit": "USD/t product",
+     "cls": "model_estimate",
+     "label": "By-product credit (scrap + scale)",
+     "src": "ECO · Cost of Production!N32+N33"
+    },
+    {
+     "v": 93.85124903,
+     "unit": "USD/t product",
+     "cls": "model_estimate",
+     "src": "ECO · Cost of Production!N104",
+     "label": "Fixed cost of production (FCOP)"
+    },
+    {
+     "v": 152.6120995,
+     "unit": "USD/t product",
+     "cls": "model_estimate",
+     "src": "ECO · Cost of Production!N118",
+     "label": "Annualised capital charges"
+    }
+   ],
+   "vcop": {
+    "v": 588.4266479,
+    "unit": "USD/t product",
+    "cls": "model_estimate",
+    "src": "ECO · Cost of Production!N122",
+    "label": "VCOP"
+   },
+   "fcop": {
+    "v": 93.85124903,
+    "unit": "USD/t product",
+    "cls": "model_estimate",
+    "src": "ECO · Cost of Production!N123",
+    "label": "FCOP"
+   },
+   "ccop": {
+    "v": 682.2778969,
+    "unit": "USD/t product",
+    "cls": "model_estimate",
+    "src": "ECO · Cost of Production!N124",
+    "label": "Cash cost of production (CCOP)"
+   },
+   "tcop": {
+    "v": 834.8899965,
+    "unit": "USD/t product",
+    "cls": "model_estimate",
+    "src": "ECO · Cost of Production!N128",
+    "label": "Total cost of production (TCOP)"
+   },
+   "gross_profit": {
+    "v": 157.7221031,
+    "unit": "USD/t product",
+    "cls": "model_estimate",
+    "src": "ECO · Cost of Production!N126",
+    "label": "Gross profit"
+   },
+   "vcop_y": {
+    "v": 235.3706592,
+    "unit": "USD million/year",
+    "cls": "model_estimate",
+    "src": "ECO · Cost of Production!L122",
+    "label": "VCOP"
+   },
+   "fcop_y": {
+    "v": 37.54049961,
+    "unit": "USD million/year",
+    "cls": "model_estimate",
+    "src": "ECO · Cost of Production!L123",
+    "label": "FCOP"
+   },
+   "ccop_y": {
+    "v": 272.9111588,
+    "unit": "USD million/year",
+    "cls": "model_estimate",
+    "src": "ECO · Cost of Production!L124",
+    "label": "CCOP"
+   },
+   "tcop_y": {
+    "v": 333.9559986,
+    "unit": "USD million/year",
+    "cls": "model_estimate",
+    "src": "ECO · Cost of Production!L128",
+    "label": "TCOP"
+   },
+   "acc_y": {
+    "v": 61.04483982,
+    "unit": "USD million/year",
+    "cls": "model_estimate",
+    "src": "ECO · Cost of Production!L118",
+    "label": "Annualised capital charges"
+   },
+   "gp_y": {
+    "v": 63.08884124,
+    "unit": "USD million/year",
+    "cls": "model_estimate",
+    "src": "ECO · Cost of Production!L126",
+    "label": "Gross profit"
+   },
+   "utilities_detail": [
+    {
+     "v": 19.13113205,
+     "unit": "USD/t product",
+     "cls": "model_estimate",
+     "src": "ECO · Cost of Production!N74",
+     "label": "Electricity (PLN I-4/TT)"
+    },
+    {
+     "v": 30.100239,
+     "unit": "USD/t product",
+     "cls": "model_estimate",
+     "src": "ECO · Cost of Production!N80",
+     "label": "N₂ + H₂ make-up for Q&P"
+    },
+    {
+     "v": 1.259671816,
+     "unit": "USD/t product",
+     "cls": "model_estimate",
+     "src": "ECO · Cost of Production!N82",
+     "label": "Boiler natural gas"
+    },
+    {
+     "v": 0.5074417847,
+     "unit": "USD/t product",
+     "cls": "model_estimate",
+     "src": "ECO · Cost of Production!N79",
+     "label": "Raw/make-up water"
+    }
+   ],
+   "note": "Costing-template view: CCOP = VCOP + FCOP and includes working-capital interest (memo) per the template; TCOP adds annualised capital charges (15% interest, 15-year ACCR). These are NOT the project cash-flow OPEX below."
+  },
+  "opex": {
+   "rows": [
+    {
+     "v": 336,
+     "unit": "USD million/year",
+     "cls": "model_estimate",
+     "src": "ECO · Economic Analysis!C14",
+     "label": "Main product revenue"
+    },
+    {
+     "v": 2.504960174,
+     "unit": "USD million/year",
+     "cls": "model_estimate",
+     "src": "ECO · Economic Analysis!C15",
+     "label": "By-product revenue"
+    },
+    {
+     "v": 206.6196522,
+     "unit": "USD million/year",
+     "cls": "model_estimate",
+     "src": "ECO · Economic Analysis!C16",
+     "label": "Raw materials"
+    },
+    {
+     "v": 20.39939386,
+     "unit": "USD million/year",
+     "cls": "model_estimate",
+     "src": "ECO · Economic Analysis!C17",
+     "label": "Utilities"
+    },
+    {
+     "v": 10.85657329,
+     "unit": "USD million/year",
+     "cls": "model_estimate",
+     "src": "ECO · Economic Analysis!C18",
+     "label": "Consumables"
+    },
+    {
+     "v": 241.4327498,
+     "unit": "USD million/year",
+     "cls": "model_estimate",
+     "src": "ECO · Economic Analysis!C19",
+     "label": "VCOP (net of by-product credit)"
+    },
+    {
+     "v": 17.34085465,
+     "unit": "USD million/year",
+     "cls": "model_estimate",
+     "src": "ECO · Economic Analysis!C20",
+     "label": "Salaries and overheads"
+    },
+    {
+     "v": 10.28185766,
+     "unit": "USD million/year",
+     "cls": "model_estimate",
+     "src": "ECO · Economic Analysis!C21",
+     "label": "Maintenance"
+    },
+    {
+     "v": 27.62271231,
+     "unit": "USD million/year",
+     "cls": "model_estimate",
+     "src": "ECO · Economic Analysis!C24",
+     "label": "FCOP"
+    }
+   ],
+   "cash_opex": {
+    "v": 269.05546211,
+    "unit": "USD million/year",
+    "cls": "model_estimate",
+    "label": "Project cash OPEX",
+    "src": "ECO · Economic Analysis!C19+C24"
+   },
+   "note": "Project FCFF view at full capacity: interest is excluded (reflected in WACC), licence amortisation is non-cash, and by-product credits reduce variable cost."
+  },
+  "assumptions": [
+   {
+    "v": 0.22,
+    "unit": "-",
+    "cls": "scenario_assumption",
+    "src": "ECO · Input_Basis!C97",
+    "label": "Corporate income tax"
+   },
+   {
+    "v": 0.6,
+    "unit": "-",
+    "cls": "scenario_assumption",
+    "src": "ECO · Input_Basis!C98",
+    "label": "Debt ratio"
+   },
+   {
+    "v": 0.09,
+    "unit": "-",
+    "cls": "scenario_assumption",
+    "src": "ECO · Input_Basis!C99",
+    "label": "Cost of debt"
+   },
+   {
+    "v": 0.14,
+    "unit": "-",
+    "cls": "scenario_assumption",
+    "src": "ECO · Input_Basis!C100",
+    "label": "Cost of equity"
+   },
+   {
+    "v": 10.0,
+    "unit": "tahun",
+    "cls": "scenario_assumption",
+    "src": "ECO · Input_Basis!C101",
+    "label": "Straight-line depreciation period"
+   },
+   {
+    "v": 3.0,
+    "unit": "tahun ke-",
+    "cls": "scenario_assumption",
+    "src": "ECO · Input_Basis!C102",
+    "label": "First production year"
+   },
+   {
+    "v": "30% / 70%",
+    "unit": "",
+    "cls": "scenario_assumption",
+    "src": "ECO · Economic Analysis!J14:M21",
+    "label": "Construction spend, years 1 / 2"
+   },
+   {
+    "v": "60% / 90% / 100%",
+    "unit": "",
+    "cls": "scenario_assumption",
+    "src": "ECO · Economic Analysis!J14:M21",
+    "label": "Utilisation, years 3 / 4 / 5+"
+   },
+   {
+    "v": "Recovered in year 20",
+    "unit": "",
+    "cls": "scenario_assumption",
+    "src": "ECO · Economic Analysis!C55",
+    "label": "Working capital"
+   }
+  ],
+  "indicators": {
+   "npv20": {
+    "v": 48.27094546,
+    "unit": "USD million",
+    "cls": "model_estimate",
+    "src": "ECO · Economic Analysis!C82",
+    "label": "NPV, 20 years @ WACC"
+   },
+   "irr20": {
+    "v": 0.1184698697,
+    "unit": "fraction",
+    "cls": "model_estimate",
+    "src": "ECO · Economic Analysis!C83",
+    "label": "IRR, 20 years (project)"
+   },
+   "wacc": {
+    "v": 0.09812,
+    "unit": "fraction",
+    "cls": "model_estimate",
+    "src": "ECO · Economic Analysis!C84",
+    "label": "Discount rate (WACC)"
+   },
+   "npv10": {
+    "v": -90.32216475,
+    "unit": "USD million",
+    "cls": "model_estimate",
+    "src": "ECO · Economic Analysis!H59",
+    "label": "NPV, 10 years"
+   },
+   "npv15": {
+    "v": -7.170575849,
+    "unit": "USD million",
+    "cls": "model_estimate",
+    "src": "ECO · Economic Analysis!H60",
+    "label": "NPV, 15 years"
+   },
+   "irr10": {
+    "v": 0.02529019527,
+    "unit": "fraction",
+    "cls": "model_estimate",
+    "src": "ECO · Economic Analysis!M59",
+    "label": "IRR, 10 years"
+   },
+   "irr15": {
+    "v": 0.09422393526,
+    "unit": "fraction",
+    "cls": "model_estimate",
+    "src": "ECO · Economic Analysis!M60",
+    "label": "IRR, 15 years"
+   },
+   "roi10": {
+    "v": 0.04275550961,
+    "unit": "fraction",
+    "cls": "model_estimate",
+    "src": "ECO · Economic Analysis!C61",
+    "label": "ROI, 10 years"
+   },
+   "roi15": {
+    "v": 0.06394217193,
+    "unit": "fraction",
+    "cls": "model_estimate",
+    "src": "ECO · Economic Analysis!C62",
+    "label": "ROI, 15 years"
+   },
+   "roe": {
+    "v": 0.1433773062,
+    "unit": "fraction",
+    "cls": "model_estimate",
+    "src": "ECO · Economic Analysis!C81",
+    "label": "ROE (indicative, constant-debt assumption)"
+   },
+   "bep_cap": {
+    "v": 0.2920959662,
+    "unit": "fraction",
+    "cls": "model_estimate",
+    "src": "ECO · Economic Analysis!C75",
+    "label": "Cash break-even capacity"
+   },
+   "bep_price": {
+    "v": 672.6386553,
+    "unit": "USD/t",
+    "cls": "model_estimate",
+    "src": "ECO · Economic Analysis!C76",
+    "label": "Cash break-even price"
+   },
+   "bep_price_dep": {
+    "v": 758.3208025,
+    "unit": "USD/t",
+    "cls": "model_estimate",
+    "src": "ECO · Economic Analysis!C77",
+    "label": "Break-even price incl. depreciation"
+   },
+   "pb_simple": {
+    "v": 6.944931343,
+    "unit": "years",
+    "cls": "model_estimate",
+    "src": "ECO · Economic Analysis!C72",
+    "label": "Simple payback (steady-state equivalent)"
+   },
+   "pb_cum": {
+    "v": 9.153179473,
+    "unit": "years",
+    "cls": "model_estimate",
+    "src": "ECO · Economic Analysis!C73",
+    "label": "Payback, cumulative cash (project year)"
+   },
+   "pb_disc": {
+    "v": 15.61396145,
+    "unit": "years",
+    "cls": "model_estimate",
+    "src": "ECO · Economic Analysis!C74",
+    "label": "Payback, discounted (project year)"
+   },
+   "ebitda_margin": {
+    "v": 0.199239696,
+    "unit": "fraction",
+    "cls": "model_estimate",
+    "src": "ECO · Economic Analysis!C78",
+    "label": "EBITDA margin"
+   }
+  },
+  "indicator_notes": [
+   "NPV and IRR describe the optimistic reference case only. They are not a guarantee of investment feasibility.",
+   "Economic Analysis!C59 is captioned years 5–20, but its formula averages years 5–19 (J40:J54). The original result is kept.",
+   "Break-even prices are not the same quantity as the total cost of production.",
+   "Payback is reported three ways: simple (steady-state equivalent), cumulative cash (project year), discounted (project year). Project year 3 is the first production year."
+  ],
+  "cash_flow": [
+   {
+    "year": 1,
+    "capex": 102.8185766,
+    "revenue": 0,
+    "ccop": 0,
+    "gross_profit": 0,
+    "depreciation": 0,
+    "taxable": 0,
+    "tax": 0,
+    "cf": -102.8185766,
+    "pv": -93.63145791,
+    "npv_cum": -93.63145791
+   },
+   {
+    "year": 2,
+    "capex": 244.910012,
+    "revenue": 0,
+    "ccop": 0,
+    "gross_profit": 0,
+    "depreciation": 0,
+    "taxable": 0,
+    "tax": 0,
+    "cf": -244.910012,
+    "pv": -203.0986033,
+    "npv_cum": -296.7300612
+   },
+   {
+    "year": 3,
+    "capex": 42.84107357,
+    "revenue": 201.6,
+    "ccop": 172.4823622,
+    "gross_profit": 29.11763779,
+    "depreciation": 34.27285885,
+    "taxable": -5.155221062,
+    "tax": 0,
+    "cf": -13.72343578,
+    "pv": -10.363667,
+    "npv_cum": -307.0937282
+   },
+   {
+    "year": 4,
+    "capex": 0,
+    "revenue": 302.4,
+    "ccop": 244.9121872,
+    "gross_profit": 57.48781284,
+    "depreciation": 34.27285885,
+    "taxable": 23.21495399,
+    "tax": 3.973141244,
+    "cf": 53.5146716,
+    "pv": 36.80218965,
+    "npv_cum": -270.2915385
+   },
+   {
+    "year": 5,
+    "capex": 0,
+    "revenue": 336,
+    "ccop": 269.0554621,
+    "gross_profit": 66.94453786,
+    "depreciation": 34.27285885,
+    "taxable": 32.67167901,
+    "tax": 7.187769381,
+    "cf": 59.75676848,
+    "pv": 37.42295667,
+    "npv_cum": -232.8685819
+   },
+   {
+    "year": 6,
+    "capex": 0,
+    "revenue": 336,
+    "ccop": 269.0554621,
+    "gross_profit": 66.94453786,
+    "depreciation": 34.27285885,
+    "taxable": 32.67167901,
+    "tax": 7.187769381,
+    "cf": 59.75676848,
+    "pv": 34.079114,
+    "npv_cum": -198.7894679
+   },
+   {
+    "year": 7,
+    "capex": 0.0,
+    "revenue": 336,
+    "ccop": 269.0554621,
+    "gross_profit": 66.94453786,
+    "depreciation": 34.27285885,
+    "taxable": 32.67167901,
+    "tax": 7.187769381,
+    "cf": 59.75676848,
+    "pv": 31.03405275,
+    "npv_cum": -167.7554151
+   },
+   {
+    "year": 8,
+    "capex": 0.0,
+    "revenue": 336,
+    "ccop": 269.0554621,
+    "gross_profit": 66.94453786,
+    "depreciation": 34.27285885,
+    "taxable": 32.67167901,
+    "tax": 7.187769381,
+    "cf": 59.75676848,
+    "pv": 28.26107597,
+    "npv_cum": -139.4943392
+   },
+   {
+    "year": 9,
+    "capex": 0.0,
+    "revenue": 336,
+    "ccop": 269.0554621,
+    "gross_profit": 66.94453786,
+    "depreciation": 34.27285885,
+    "taxable": 32.67167901,
+    "tax": 7.187769381,
+    "cf": 59.75676848,
+    "pv": 25.73587219,
+    "npv_cum": -113.758467
+   },
+   {
+    "year": 10,
+    "capex": 0.0,
+    "revenue": 336,
+    "ccop": 269.0554621,
+    "gross_profit": 66.94453786,
+    "depreciation": 34.27285885,
+    "taxable": 32.67167901,
+    "tax": 7.187769381,
+    "cf": 59.75676848,
+    "pv": 23.43630222,
+    "npv_cum": -90.32216475
+   },
+   {
+    "year": 11,
+    "capex": 0.0,
+    "revenue": 336,
+    "ccop": 269.0554621,
+    "gross_profit": 66.94453786,
+    "depreciation": 34.27285885,
+    "taxable": 32.67167901,
+    "tax": 7.187769381,
+    "cf": 59.75676848,
+    "pv": 21.34220506,
+    "npv_cum": -68.97995969
+   },
+   {
+    "year": 12,
+    "capex": 0.0,
+    "revenue": 336,
+    "ccop": 269.0554621,
+    "gross_profit": 66.94453786,
+    "depreciation": 34.27285885,
+    "taxable": 32.67167901,
+    "tax": 7.187769381,
+    "cf": 59.75676848,
+    "pv": 19.43522116,
+    "npv_cum": -49.54473854
+   },
+   {
+    "year": 13,
+    "capex": 0.0,
+    "revenue": 336,
+    "ccop": 269.0554621,
+    "gross_profit": 66.94453786,
+    "depreciation": 0,
+    "taxable": 66.94453786,
+    "tax": 14.72779833,
+    "cf": 52.21673953,
+    "pv": 15.46544185,
+    "npv_cum": -34.07929669
+   },
+   {
+    "year": 14,
+    "capex": 0.0,
+    "revenue": 336,
+    "ccop": 269.0554621,
+    "gross_profit": 66.94453786,
+    "depreciation": 0,
+    "taxable": 66.94453786,
+    "tax": 14.72779833,
+    "cf": 52.21673953,
+    "pv": 14.08356268,
+    "npv_cum": -19.99573401
+   },
+   {
+    "year": 15,
+    "capex": 0.0,
+    "revenue": 336,
+    "ccop": 269.0554621,
+    "gross_profit": 66.94453786,
+    "depreciation": 0,
+    "taxable": 66.94453786,
+    "tax": 14.72779833,
+    "cf": 52.21673953,
+    "pv": 12.82515816,
+    "npv_cum": -7.170575849
+   },
+   {
+    "year": 16,
+    "capex": 0.0,
+    "revenue": 336,
+    "ccop": 269.0554621,
+    "gross_profit": 66.94453786,
+    "depreciation": 0,
+    "taxable": 66.94453786,
+    "tax": 14.72779833,
+    "cf": 52.21673953,
+    "pv": 11.6791955,
+    "npv_cum": 4.508619649
+   },
+   {
+    "year": 17,
+    "capex": 0.0,
+    "revenue": 336,
+    "ccop": 269.0554621,
+    "gross_profit": 66.94453786,
+    "depreciation": 0,
+    "taxable": 66.94453786,
+    "tax": 14.72779833,
+    "cf": 52.21673953,
+    "pv": 10.63562771,
+    "npv_cum": 15.14424736
+   },
+   {
+    "year": 18,
+    "capex": 0.0,
+    "revenue": 336,
+    "ccop": 269.0554621,
+    "gross_profit": 66.94453786,
+    "depreciation": 0,
+    "taxable": 66.94453786,
+    "tax": 14.72779833,
+    "cf": 52.21673953,
+    "pv": 9.685305529,
+    "npv_cum": 24.82955289
+   },
+   {
+    "year": 19,
+    "capex": 0.0,
+    "revenue": 336,
+    "ccop": 269.0554621,
+    "gross_profit": 66.94453786,
+    "depreciation": 0,
+    "taxable": 66.94453786,
+    "tax": 14.72779833,
+    "cf": 52.21673953,
+    "pv": 8.819897214,
+    "npv_cum": 33.6494501
+   },
+   {
+    "year": 20,
+    "capex": -42.84107357,
+    "revenue": 336,
+    "ccop": 269.0554621,
+    "gross_profit": 66.94453786,
+    "depreciation": 0,
+    "taxable": 66.94453786,
+    "tax": 14.72779833,
+    "cf": 95.0578131,
+    "pv": 14.62149536,
+    "npv_cum": 48.27094546
+   }
+  ],
+  "cash_flow_cum": [
+   -102.8185766,
+   -347.7285885,
+   -361.4520243,
+   -307.9373527,
+   -248.1805842,
+   -188.4238158,
+   -128.6670473,
+   -68.91027881,
+   -9.153510327,
+   50.60325815,
+   110.3600266,
+   170.1167951,
+   222.3335346,
+   274.5502742,
+   326.7670137,
+   378.9837532,
+   431.2004928,
+   483.4172323,
+   535.6339718,
+   630.6917849
+  ],
+  "cash_flow_src": "ECO · Economic Analysis!B36:L55; NPV calc!B6:F25",
+  "discount_curve": [
+   {
+    "rate": 0.0,
+    "npv": 630.6917849
+   },
+   {
+    "rate": 0.02,
+    "npv": 435.1551677
+   },
+   {
+    "rate": 0.04,
+    "npv": 291.2949489
+   },
+   {
+    "rate": 0.06,
+    "npv": 184.3293251
+   },
+   {
+    "rate": 0.08,
+    "npv": 104.0309
+   },
+   {
+    "rate": 0.1,
+    "npv": 43.23732836
+   },
+   {
+    "rate": 0.12,
+    "npv": -3.126824901
+   },
+   {
+    "rate": 0.14,
+    "npv": -38.699774
+   },
+   {
+    "rate": 0.16,
+    "npv": -66.11883129
+   },
+   {
+    "rate": 0.18,
+    "npv": -87.31661488
+   },
+   {
+    "rate": 0.2,
+    "npv": -103.7242761
+   },
+   {
+    "rate": 0.25,
+    "npv": -130.1853046
+   }
+  ],
+  "discount_src": "ECO · NPV calc!H6:I17",
+  "sensitivity": [
+   {
+    "id": "s0",
+    "name": "Optimistic reference case (QP premium USD 260/t)",
+    "f_price": 1.0,
+    "f_hrc": 1.0,
+    "f_fc": 1.0,
+    "f_tax": 1.0,
+    "npv": 48.27094546,
+    "irr": 0.1184698697,
+    "payback": 6.944931343,
+    "dnpv": 0,
+    "src": "ECO · Sensitivity!B4:J4"
+   },
+   {
+    "id": "s1",
+    "name": "QP980 price −10%",
+    "f_price": 0.9,
+    "f_hrc": 1.0,
+    "f_fc": 1.0,
+    "f_tax": 1.0,
+    "npv": -125.8196828,
+    "irr": 0.03810509134,
+    "payback": 12.80371047,
+    "dnpv": -174.0906283,
+    "src": "ECO · Sensitivity!B5:J5"
+   },
+   {
+    "id": "s2",
+    "name": "QP980 price +10%",
+    "f_price": 1.1,
+    "f_hrc": 1.0,
+    "f_fc": 1.0,
+    "f_tax": 1.0,
+    "npv": 219.0452538,
+    "irr": 0.1828300299,
+    "payback": 4.737273413,
+    "dnpv": 170.7743083,
+    "src": "ECO · Sensitivity!B6:J6"
+   },
+   {
+    "id": "s3",
+    "name": "HRC price +10%",
+    "f_price": 1.0,
+    "f_hrc": 1.1,
+    "f_fc": 1.0,
+    "f_tax": 1.0,
+    "npv": -57.06809543,
+    "irr": 0.07221031418,
+    "payback": 9.688803899,
+    "dnpv": -105.3390409,
+    "src": "ECO · Sensitivity!B7:J7"
+   },
+   {
+    "id": "s4",
+    "name": "HRC price −10%",
+    "f_price": 1.0,
+    "f_hrc": 0.9,
+    "f_fc": 1.0,
+    "f_tax": 1.0,
+    "npv": 153.3162716,
+    "irr": 0.1591873902,
+    "payback": 5.398006864,
+    "dnpv": 105.0453262,
+    "src": "ECO · Sensitivity!B8:J8"
+   },
+   {
+    "id": "s5",
+    "name": "Fixed capital +30%",
+    "f_price": 1.0,
+    "f_hrc": 1.0,
+    "f_fc": 1.3,
+    "f_tax": 1.0,
+    "npv": -44.7626322,
+    "irr": 0.08224011583,
+    "payback": 8.943743089,
+    "dnpv": -93.03357766,
+    "src": "ECO · Sensitivity!B9:J9"
+   },
+   {
+    "id": "s6",
+    "name": "Fixed capital −30%",
+    "f_price": 1.0,
+    "f_hrc": 1.0,
+    "f_fc": 0.7,
+    "f_tax": 1.0,
+    "npv": 141.0653797,
+    "irr": 0.1731406421,
+    "payback": 5.009800085,
+    "dnpv": 92.79443426,
+    "src": "ECO · Sensitivity!B10:J10"
+   },
+   {
+    "id": "s7",
+    "name": "QP980 at USD 950/t (upside; not a quotation)",
+    "f_price": 1.130952381,
+    "f_hrc": 1.0,
+    "f_fc": 1.0,
+    "f_tax": 1.0,
+    "npv": 271.8802806,
+    "irr": 0.2010670442,
+    "payback": 4.312918586,
+    "dnpv": 223.6093351,
+    "src": "ECO · Sensitivity!B11:J11"
+   },
+   {
+    "id": "s8",
+    "name": "SEZ tax holiday (income tax 0%)",
+    "f_price": 1.0,
+    "f_hrc": 1.0,
+    "f_fc": 1.0,
+    "f_tax": 0.0,
+    "npv": 103.2859545,
+    "irr": 0.1387318475,
+    "payback": 5.834227475,
+    "dnpv": 55.01500905,
+    "src": "ECO · Sensitivity!B12:J12"
+   }
+  ],
+  "sensitivity_src": "ECO · Sensitivity!B4:J12",
+  "sensitivity_note": "Workbook model at 14 December 2026. For interactive use select precomputed rows. Factors apply to the workbook base. IRR as fraction. Payback in Sensitivity is the simple steady-state equivalent. No interpolation."
+ },
+ "product": {
+  "uts": {
+   "v": "≥ 980",
+   "unit": "MPa",
+   "cls": "design_target",
+   "src": "REP · Table 2.3; §7.6 (Rm)",
+   "label": "Ultimate tensile strength (Rm), minimum"
+  },
+  "chemistry": [
+   {
+    "element": "Carbon (C)",
+    "range": "0.18–0.22",
+    "unit": "wt%",
+    "role": "Sets martensite fraction and the carbon source for partitioning into austenite",
+    "cls": "design_target",
+    "src": "REP · Table 2.2"
+   },
+   {
+    "element": "Manganese (Mn)",
+    "range": "1.50–2.50",
+    "unit": "wt%",
+    "role": "Austenite stabiliser; lowers Ms/Mf; raises hardenability",
+    "cls": "design_target",
+    "src": "REP · Table 2.2"
+   },
+   {
+    "element": "Silicon (Si)",
+    "range": "1.00–1.60",
+    "unit": "wt%",
+    "role": "Suppresses cementite precipitation during partitioning",
+    "cls": "design_target",
+    "src": "REP · Table 2.2"
+   },
+   {
+    "element": "Aluminium (Al)",
+    "range": "0.3–1.0 (optional)",
+    "unit": "wt%",
+    "role": "Optional alternative/additional carbide suppressor",
+    "cls": "design_target",
+    "src": "REP · Table 2.2"
+   },
+   {
+    "element": "Chromium (Cr)",
+    "range": "0.0–0.5",
+    "unit": "wt%",
+    "role": "Raises hardenability and helps stabilise retained austenite",
+    "cls": "design_target",
+    "src": "REP · Table 2.2"
+   },
+   {
+    "element": "Phosphorus (P), max.",
+    "range": "0.020",
+    "unit": "wt%",
+    "role": "Residual; limited to avoid grain-boundary segregation",
+    "cls": "design_target",
+    "src": "REP · Table 2.2"
+   },
+   {
+    "element": "Sulphur (S), max.",
+    "range": "0.010",
+    "unit": "wt%",
+    "role": "Residual; limited to avoid excess MnS inclusions",
+    "cls": "design_target",
+    "src": "REP · Table 2.2"
+   }
+  ],
+  "dimensions": [
+   {
+    "param": "Strip thickness",
+    "value": "0.7–2.0 mm",
+    "cls": "design_target",
+    "src": "REP · Table 2.4"
+   },
+   {
+    "param": "Strip width",
+    "value": "900–1,550 mm",
+    "cls": "design_target",
+    "src": "REP · Table 2.4"
+   },
+   {
+    "param": "Coil inner diameter (ID)",
+    "value": "508 mm",
+    "cls": "design_target",
+    "src": "REP · Table 2.4"
+   },
+   {
+    "param": "Coil outer diameter (OD), max.",
+    "value": "2,000 mm",
+    "cls": "design_target",
+    "src": "REP · Table 2.4"
+   },
+   {
+    "param": "Coil mass, max.",
+    "value": "23 t",
+    "cls": "design_target",
+    "src": "REP · Table 2.4"
+   }
+  ],
+  "tests": [
+   {
+    "method": "XRD (Rietveld)",
+    "purpose": "Retained-austenite volume fraction and its carbon content",
+    "cls": "planned_test_method",
+    "src": "REP · §7.6, target/method table"
+   },
+   {
+    "method": "EBSD / FE-SEM",
+    "purpose": "Phase distribution maps, grain morphology, tempered structure",
+    "cls": "planned_test_method",
+    "src": "REP · §7.6, target/method table"
+   },
+   {
+    "method": "Tensile test, ISO 6892-1",
+    "purpose": "Validate TRIP effect and n-value",
+    "cls": "planned_test_method",
+    "src": "REP · §7.6, target/method table"
+   }
+  ],
+  "held": [
+   {
+    "param": "Yield strength",
+    "status": "Held — two report values disagree (YS vs Rp0.2 definitions)"
+   },
+   {
+    "param": "Total elongation",
+    "status": "Held — gauge length differs between report sections (A50 vs A80)"
+   },
+   {
+    "param": "Retained austenite fraction",
+    "status": "Held — two target ranges in the report"
+   },
+   {
+    "param": "Exact phase fractions and line quench rate",
+    "status": "Held — inconsistent with 835 °C setpoint; coupon simulation only"
+   }
+  ],
+  "held_count_check": 6,
+  "microstructure": "Tempered martensite carries strength. Carbon-enriched, metastable retained austenite can transform during deformation (TRIP effect) and supports formability. Phase proportions are under review.",
+  "applications": [
+   "A/B-pillar reinforcement",
+   "Side-impact door beams",
+   "Bumper reinforcement",
+   "EV battery enclosure structures"
+  ],
+  "application_basis": "Candidate applications (REP §2.1, §2.5). Component-level qualification is not yet available.",
+  "comparison": "Conventional cold-rolled sheet is a reference for surface finish and dimensional control. The QP980 design adds a thermal cycle to target strength and retain austenite for forming. A numerical comparison requires a named grade and a common test basis.",
+  "standards": "Design references named in the report: VDA 239-100, SAE J2340, JIS G 3141, ASTM A1008/A1008M, EN 10130/10131, SNI 07-3567 (REP §2.4). Conformity has not been tested."
+ },
+ "reconciliation": [
+  {
+   "topic": "HRC mass and annual output",
+   "evidence": "Report §4 block table: 24.5 t/coil; §5.1.2: 23,527.5 kg; ENG Rill Mass Balance!B3: 24,500 kg; Report Table 6.16: 400,240 t/year.",
+   "decision": "Use 23,526 kg/coil, 0.46 h/coil and 400,000 t/year from the linked MB_* sheets (ENG Data Asumsi!B3, L5; EB_REKAP!B25)."
+  },
+  {
+   "topic": "Rolling configuration",
+   "evidence": "Report Ch. 4 block table: 5-stand mill, HRC 2.70 mm. Ch. 3 and the PFD show three stands.",
+   "decision": "Three stands, 2.00 mm entry basis (ENG Data Asumsi!J16:J19). Roll-stack type awaits equipment specification."
+  },
+  {
+   "topic": "Finishing stream numbering",
+   "evidence": "PFD block 4: S115 fresh oil, S117/S119 drains, S118 oiled strip, S120 product coil. ENVIRONMENT ANALYSIS!A24 also uses S117.",
+   "decision": "Register follows ENG MB_Finishing!A133:H136 (S113 supply, S114 excess oil, S115 oiled strip, S116 coil). Printed aliases and routes are kept."
+  },
+  {
+   "topic": "Product properties",
+   "evidence": "Report Table 2.3: YS ≥550 MPa, A50 ≥14%, RA ≈8–12 vol%. Report §7.5–7.6: Rp0.2 ≥600 MPa, A80 ≥14%, RA 10–15 vol%.",
+   "decision": "Show UTS ≥980 MPa as the shared target. Hold yield strength, gauge length and RA until one datasheet is approved; state the test method."
+  },
+  {
+   "topic": "Phase fractions and quench rate",
+   "evidence": "Report §7.4.1 estimates Ac3 ≈ 826 °C; the α/γ target at soaking is not consistent with 835 °C. §7.3.1: ≈820 °C/s initial rate in a coupon simulation.",
+   "decision": "Keep 835 °C as the EB_BASIS!B50 setpoint. Hold exact phase fractions and line quench rate."
+  },
+  {
+   "topic": "Steam and energy",
+   "evidence": "Report Table 6.16: 1,734.82 kg steam/h; 366.029 kWh/t. Report §8.4: N₂/H₂ make-up 104.5/32.5 Nm³/h.",
+   "decision": "Use ENG EB_REKAP!B23, B18: 2,801.76 kg/h; 378.538 kWh/t (purchased-steam basis). UTILITY LIST!D35:D36: 3,946.62 / 2,028.93 Nm³/h."
+  },
+  {
+   "topic": "Waste and combustion",
+   "evidence": "Report Table 9.2: spent acid 59,124.8 t/year; HCl 0.76 t/year; furnace CO₂ 23,854.8 t/year; includes a treated-water reuse scenario.",
+   "decision": "Use ENG ENVIRONMENT ANALYSIS!F15, F35:F36: 10,058.28; 0.03151; 3,106.59 t/year. The modelled CO₂ source is the boiler; liquid routes follow D48:D50."
+  },
+  {
+   "topic": "Location and identity",
+   "evidence": "Report §1.4.4 names Cilegon port for export. The cover reads “Desain Produk Industri”; displayed member names need checking against the cover.",
+   "decision": "Use JIIPE, Manyar, Gresik (REP §1.6; ECO Economic Analysis!C9) and the course name in the brief. Credits to be confirmed by the team."
+  }
+ ]
+}

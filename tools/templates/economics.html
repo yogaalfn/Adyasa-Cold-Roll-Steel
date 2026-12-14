@@ -1,0 +1,130 @@
+<section class="page-hero">
+ <div class="wrap">
+  <nav class="breadcrumb" aria-label="Breadcrumb"><a href="{{R}}index.html">Home</a> / Engineering / Economics</nav>
+  <p class="eyebrow">Preliminary feasibility</p>
+  <h1>What makes the project viable?</h1>
+  <p class="lead">Explore a preliminary feasibility study built around product price, feedstock cost and investment. Compare the optimistic reference case with a lower selling price, then follow the effect on project cash flow and net present value.</p>
+  <div class="btn-row"><a class="btn btn-primary" href="#scenarios">Compare scenarios <span aria-hidden="true">→</span></a></div>
+ </div>
+</section>
+
+<section class="section-tight" aria-labelledby="case-title">
+ <div class="wrap">
+  <div class="note hold"><strong>Optimistic reference case.</strong> All results below use the workbook revision of 14 December 2026 with a QP980 selling price of USD 840/t, which includes an upper-bound premium assumption. NPV and IRR describe this case only and are not a guarantee of investment feasibility. A 10% lower selling price turns the 20-year NPV from +{{v:economics.indicators.npv20.v|2}} to {{v:economics.sensitivity.1.npv|2}} USD million.</div>
+  <h2 id="case-title" style="margin-top:32px">Headline indicators</h2>
+  <div class="stats" id="kpiStats"></div>
+ </div>
+</section>
+
+<section class="section section-field" aria-labelledby="price-title">
+ <div class="wrap two-col">
+  <div>
+   <p class="eyebrow">Price basis</p>
+   <h2 id="price-title">The QP980 premium carries the case</h2>
+   <p>Feedstock is priced from an HRC benchmark plus assumed freight. The product price is a regional cold-rolled benchmark plus an assumed advanced high-strength steel premium.</p>
+   <p class="small muted" id="priceNote"></p>
+  </div>
+  <div id="priceTable"></div>
+ </div>
+</section>
+
+<section class="section" aria-labelledby="capex-title">
+ <div class="wrap">
+  <div class="section-head"><p class="eyebrow">Investment</p><h2 id="capex-title">Why does total investment differ?</h2><p>Fixed capital builds up from ISBL, then working capital and the Q&amp;P technology licence are added.</p></div>
+  <div class="grid-12">
+   <figure class="chart-card span-8">
+    <header><h3>Capital investment build-up</h3><p>USD million, 2026 basis.</p></header>
+    <div class="chart-box"><canvas id="capexChart" role="img" aria-label="Waterfall chart of capital investment from ISBL to total project investment."></canvas></div>
+    <div id="capexMeta"></div>
+    <details class="tbl"><summary>Show data table</summary><div id="capexTable"></div></details>
+   </figure>
+   <figure class="chart-card span-4">
+    <header><h3>ISBL by process line</h3><p>USD million.</p></header>
+    <div class="chart-box"><canvas id="isblChart" role="img" aria-label="Bar chart of ISBL capital by process line."></canvas></div>
+    <div id="isblMeta"></div>
+   </figure>
+  </div>
+  <p class="small muted" style="margin-top:14px" id="capexNote"></p>
+ </div>
+</section>
+
+<section class="section section-field" aria-labelledby="cop-title">
+ <div class="wrap">
+  <div class="section-head"><p class="eyebrow">Cost of production</p><h2 id="cop-title">From cash cost to total cost per tonne</h2>
+   <p>CCOP and TCOP follow the costing template. TCOP adds annualised capital charges and is a different quantity from the project cash OPEX used in the cash flow.</p></div>
+  <div class="dash">
+   <figure class="chart-card">
+    <header><h3>Cost build-up per tonne of QP980</h3><p>USD/t product, full capacity. Dashed line: model selling price.</p></header>
+    <div class="chart-box tall"><canvas id="copChart" role="img" aria-label="Waterfall chart: HRC, consumables, utilities, by-product credit to VCOP; plus fixed cost to CCOP; plus annualised capital charges to TCOP, compared with the 840 USD/t selling price."></canvas></div>
+    <div id="copMeta"></div>
+    <details class="tbl"><summary>Show data table</summary><div id="copTable"></div></details>
+   </figure>
+   <aside class="side panel" id="copSide"></aside>
+  </div>
+ </div>
+</section>
+
+<section class="section" aria-labelledby="opex-title">
+ <div class="wrap two-col">
+  <div>
+   <p class="eyebrow">OPEX, revenue and profit</p>
+   <h2 id="opex-title">Project cash view at full capacity</h2>
+   <p id="opexNote"></p>
+   <div class="stats" id="opexStats" style="margin-top:20px"></div>
+  </div>
+  <div id="opexTable"></div>
+ </div>
+</section>
+
+<section class="section section-field" aria-labelledby="cf-title">
+ <div class="wrap">
+  <div class="section-head"><p class="eyebrow">Cash flow</p><h2 id="cf-title">When does cash flow recover?</h2>
+   <p>Years 1–2 are construction (30% / 70% of fixed capital). Production starts in project year 3 at 60% utilisation, 90% in year 4 and 100% from year 5. Working capital returns in year 20.</p></div>
+  <figure class="chart-card">
+   <header><h3>Annual and cumulative project cash flow</h3><p>USD million per project year, optimistic reference case.</p></header>
+   <div class="legend" aria-hidden="true"><span><i style="background:#7C93A6"></i>Annual cash flow</span><span><i class="line" style="background:#008C84"></i>Cumulative cash flow</span><span><i class="dash" style="border-color:#C47A10"></i>Cumulative discounted cash flow (NPV)</span></div>
+   <div class="chart-box tall"><canvas id="cfChart" role="img" aria-label="Combined chart of annual cash flow bars and cumulative cash and discounted cash lines over 20 project years. Cumulative cash crosses zero between years 9 and 10; discounted between years 15 and 16."></canvas></div>
+   <div id="cfMeta"></div>
+   <details class="tbl"><summary>Show data table</summary><div id="cfTable"></div></details>
+  </figure>
+  <div class="grid-12" style="margin-top:24px;align-items:start">
+   <figure class="chart-card span-6">
+    <header><h3>NPV at different discount rates</h3><p>20-year NPV, USD million. IRR is where the curve crosses zero.</p></header>
+    <div class="chart-box short"><canvas id="dcChart" role="img" aria-label="Line chart of 20-year NPV against discount rate from 0 to 25 percent."></canvas></div>
+    <div id="dcMeta"></div>
+   </figure>
+   <div class="span-6">
+    <h3>Horizon and payback</h3>
+    <div id="horizonTable"></div>
+    <ul class="small muted" id="indNotes" style="margin-top:14px;padding-left:18px"></ul>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="section" id="scenarios" aria-labelledby="sc-title">
+ <div class="wrap">
+  <div class="section-head"><p class="eyebrow">Sensitivity</p><h2 id="sc-title">What changes feasibility?</h2>
+   <p>Nine scenarios precomputed in the workbook. Select one to compare it with the optimistic reference case. Values are read directly from the workbook; no interpolation or new formula is applied.</p></div>
+  <div class="dash">
+   <figure class="chart-card">
+    <header><h3>Change in 20-year NPV versus the reference case</h3><p>USD million. Bars right of zero improve NPV.</p></header>
+    <div class="chart-box tall"><canvas id="scChart" role="img" aria-label="Deviation bar chart of NPV change by scenario."></canvas></div>
+    <div id="scMeta"></div>
+    <details class="tbl"><summary>Show data table</summary><div id="scTable"></div></details>
+   </figure>
+   <aside class="side panel">
+    <fieldset style="border:0;padding:0;margin:0"><legend class="sel-label" style="margin-bottom:10px">Select a scenario</legend><div class="scenario-list" id="scList"></div></fieldset>
+   </aside>
+  </div>
+  <div class="panel" style="margin-top:24px" id="scDetail" aria-live="polite"></div>
+  <p class="small muted" style="margin-top:12px" id="scNote"></p>
+ </div>
+</section>
+
+<section class="section-tight section-field" aria-labelledby="asm-title">
+ <div class="wrap">
+  <h2 id="asm-title">Model assumptions</h2>
+  <div id="asmTable"></div>
+ </div>
+</section>

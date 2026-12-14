@@ -1,0 +1,105 @@
+<section class="page-hero">
+ <div class="wrap">
+  <nav class="breadcrumb" aria-label="Breadcrumb"><a href="{{R}}index.html">Home</a> / Engineering / Sustainability</nav>
+  <p class="eyebrow">Sustainability</p>
+  <h1>Where materials, water and emissions go</h1>
+  <p class="lead">Trace estimated waste streams to their proposed treatment or handover points. See how the design separates steel scrap, chemical residues and rinse water, and how electricity and boiler fuel enter the emissions inventory.</p>
+  <div class="btn-row"><a class="btn btn-primary" href="#liquids">Trace the waste streams <span aria-hidden="true">→</span></a></div>
+ </div>
+</section>
+
+<section class="section-tight" aria-labelledby="sum-title">
+ <div class="wrap">
+  <h2 id="sum-title" class="sr-only">Summary</h2>
+  <div class="stats">
+   <div class="stat"><span class="k">Solids and wet filter cake</span><span class="v">{{v:environment.solids_total.t_y|0}}<small>t/year</small></span><span class="m">{{chip:environment.solids_total}}{{src:environment.solids_total}}</span></div>
+   <div class="stat"><span class="k">Liquids at point of generation</span><span class="v">{{v:environment.liquids_total.kg_h|0}}<small>kg/h</small></span><span class="m">{{chip:environment.liquids_total}}{{src:environment.liquids_total}}</span></div>
+   <div class="stat"><span class="k">Scope 1 — boiler CO₂</span><span class="v">{{v:environment.scope1.v|0}}<small>t CO₂/year</small></span><span class="m">{{chip:environment.scope1}}{{src:environment.scope1}}</span></div>
+   <div class="stat"><span class="k">Scope 2 — purchased electricity</span><span class="v">{{v:environment.scope2.v|0}}<small>t CO₂e/year</small></span><span class="m">{{chip:environment.scope2}}<span class="src">Derived from ENG UTILITY LIST!D9</span></span></div>
+  </div>
+  <p class="small muted" style="margin-top:12px">All quantities are design-stage estimates at full output ({{v:kpi.capacity.v|0}} t/year, {{v:kpi.hours.v|0}} h/year). No emissions or effluent have been measured.</p>
+ </div>
+</section>
+
+<section class="section section-field" aria-labelledby="ctx-title">
+ <div class="wrap">
+  <div class="section-head"><p class="eyebrow">Site context</p><h2 id="ctx-title">The Manyar setting</h2>
+   <p>Port traffic, rainfall and runoff, the Manyar River and coastal fish ponds shape where controls and monitoring points go. Regional observations carry their own place and date; mitigation and monitoring are design plans.</p></div>
+  <div id="ctxTable"></div>
+ </div>
+</section>
+
+<section class="section" aria-labelledby="sol-title">
+ <div class="wrap">
+  <div class="section-head"><p class="eyebrow">Solids</p><h2 id="sol-title">Solid waste inventory</h2><p>Edge-trim scrap dominates and is recycled as steel. Filter cakes are kept apart from clean scrap and handled according to their classification.</p></div>
+  <div class="dash">
+   <figure class="chart-card">
+    <header><h3>Solid outputs by source</h3><p>t/year at full design output.</p></header>
+    <div class="chart-box short"><canvas id="solidChart" role="img" aria-label="Horizontal bar chart of solid waste in tonnes per year by source."></canvas></div>
+    <div id="solidMeta"></div>
+   </figure>
+   <aside class="side panel"><p class="sel-label">Total solids and wet cake</p><div class="sel-val">{{v:environment.solids_total.t_y|2}}<small> t/year</small></div>
+    <dl><dt>Includes</dt><dd>Edge-trim scrap {{v:environment.solids.1.t_y|2}} t/year, sold for steel recycling, and dry scale {{v:environment.solids.0.t_y|2}} t/year.</dd><dt>Source</dt><dd class="mono small">ENG · ENVIRONMENT ANALYSIS!F7:F12</dd></dl></aside>
+  </div>
+  <div id="solidTable" style="margin-top:20px"></div>
+ </div>
+</section>
+
+<section class="section section-field" id="liquids" aria-labelledby="liq-title">
+ <div class="wrap">
+  <div class="section-head"><p class="eyebrow">Liquids</p><h2 id="liq-title">Where do the liquids go?</h2>
+   <p>Liquids at the point of generation total {{v:environment.liquids_total.kg_h|2}} kg/h. They are planned for three separate routes. This total is not an effluent discharge to a river.</p></div>
+  <figure class="chart-card">
+   <header><h3>Liquid waste by proposed destination</h3><p>kg/h at full design output. Routes marked * are conditional and await confirmation.</p></header>
+   <div id="sankey" style="overflow-x:auto"></div>
+   <div id="sankeyMeta"></div>
+   <details class="tbl"><summary>Show data table</summary><div id="destTable"></div></details>
+  </figure>
+  <h3 style="margin-top:40px">Liquid streams and handling</h3>
+  <div id="liqTable"></div>
+ </div>
+</section>
+
+<section class="section" aria-labelledby="air-title">
+ <div class="wrap">
+  <div class="section-head"><p class="eyebrow">Air</p><h2 id="air-title">Air emissions and greenhouse gases</h2>
+   <p>Stack and vent masses include carrier air, so they are listed as flows rather than pollutant loads. HCl is the priority local pollutant; CO₂ is reported in two separate scopes that are not added together.</p></div>
+  <div class="grid-12">
+   <div class="span-4 panel"><p class="sel-label">Local pollutant</p><h3>HCl after scrubber</h3><div class="sel-val">{{v:environment.hcl.v|4}}<small> t/year</small></div><p class="small" id="hclBasis" style="margin-top:10px"></p><p>{{chip:environment.hcl}}</p>{{src:environment.hcl}}</div>
+   <div class="span-4 panel"><p class="sel-label">Scope 1</p><h3>Boiler combustion CO₂</h3><div class="sel-val">{{v:environment.scope1.v|2}}<small> t CO₂/year</small></div><p class="small" id="s1Basis" style="margin-top:10px"></p><p>{{chip:environment.scope1}}</p>{{src:environment.scope1}}</div>
+   <div class="span-4 panel"><p class="sel-label">Scope 2</p><h3>Purchased electricity</h3><div class="sel-val">{{v:environment.scope2.v|0}}<small> t CO₂e/year</small></div><p class="small mono" id="s2Formula" style="margin-top:10px"></p><p class="small" id="s2Basis"></p><p>{{chip:environment.scope2}}</p></div>
+  </div>
+  <h3 style="margin-top:36px">Gas and vapour streams</h3>
+  <div id="gasTable"></div>
+ </div>
+</section>
+
+<section class="section section-field" aria-labelledby="flow-title">
+ <div class="wrap">
+  <div class="section-head"><p class="eyebrow">Waste management flow</p><h2 id="flow-title">From the point of generation to handover</h2></div>
+  <figure class="figure-svg">
+   <svg viewBox="0 0 1000 300" role="img" aria-labelledby="wf-t wf-d"><title id="wf-t">Waste management flow</title>
+    <desc id="wf-d">Four steps: generate at the process line; segregate by compatibility; store in dedicated tanks, bins or closed containers with containment; hand over to steel recycling, licensed vendors, the estate WWTP handover point, or hold for characterisation.</desc>
+    <defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0L10 5L0 10z" fill="#536878"/></marker></defs>
+    <g font-family="DM Sans, system-ui, sans-serif" font-size="14" fill="#082D54">
+     <rect x="10" y="80" width="200" height="140" rx="6" fill="#fff" stroke="#D5DEE5"/><text x="26" y="110" font-weight="700">1 · Generate</text><text x="26" y="138" font-size="13" fill="#3D4E5C">CPL · CTCM · ECL</text><text x="26" y="158" font-size="13" fill="#3D4E5C">Q&amp;P · Finishing</text><text x="26" y="178" font-size="13" fill="#3D4E5C">Boilers · cooling towers</text>
+     <rect x="260" y="80" width="200" height="140" rx="6" fill="#fff" stroke="#D5DEE5"/><text x="276" y="110" font-weight="700">2 · Segregate</text><text x="276" y="138" font-size="13" fill="#3D4E5C">Acid apart from alkali</text><text x="276" y="158" font-size="13" fill="#3D4E5C">Oil residues apart</text><text x="276" y="178" font-size="13" fill="#3D4E5C">Scrap apart from cake</text><text x="276" y="198" font-size="13" fill="#3D4E5C">Rain apart from blowdown</text>
+     <rect x="510" y="80" width="200" height="140" rx="6" fill="#fff" stroke="#D5DEE5"/><text x="526" y="110" font-weight="700">3 · Store</text><text x="526" y="138" font-size="13" fill="#3D4E5C">Tanks TT-102…TT-116</text><text x="526" y="158" font-size="13" fill="#3D4E5C">Bins B-101, B-102</text><text x="526" y="178" font-size="13" fill="#3D4E5C">Bunded, impermeable floor</text><text x="526" y="198" font-size="13" fill="#3D4E5C">Weigh and log per batch</text>
+     <rect x="760" y="20" width="230" height="56" rx="6" fill="#E1F0EF" stroke="#006B70"/><text x="776" y="54">Steel recycling (scrap, scale)</text>
+     <rect x="760" y="88" width="230" height="56" rx="6" fill="#fff" stroke="#C47A10"/><text x="776" y="122">Licensed vendor*</text>
+     <rect x="760" y="156" width="230" height="56" rx="6" fill="#fff" stroke="#C47A10"/><text x="776" y="190">Estate WWTP handover*</text>
+     <rect x="760" y="224" width="230" height="56" rx="6" fill="#fff" stroke="#C47A10"/><text x="776" y="258">Hold and characterise*</text>
+    </g>
+    <g stroke="#536878" stroke-width="2" fill="none" marker-end="url(#ah)"><path d="M210 150 H255"/><path d="M460 150 H505"/><path d="M710 150 C735 150 735 48 755 48"/><path d="M710 150 C735 150 735 116 755 116"/><path d="M710 150 C735 150 735 184 755 184"/><path d="M710 150 C735 150 735 252 755 252"/></g>
+   </svg>
+   <figcaption>Design proposal. * Conditional routes: vendor licences, estate WWTP acceptance criteria and characterisation results are still to be confirmed.</figcaption>
+  </figure>
+ </div>
+</section>
+
+<section class="section" aria-labelledby="mit-title">
+ <div class="wrap">
+  <div class="section-head"><p class="eyebrow">Mitigation and monitoring</p><h2 id="mit-title">Environmental management plan</h2><p>Planned controls and monitoring parameters by activity. These are design proposals, not permit conditions.</p></div>
+  <div id="mitTable"></div>
+ </div>
+</section>

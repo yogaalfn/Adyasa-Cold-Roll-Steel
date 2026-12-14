@@ -1,0 +1,126 @@
+<section class="hero" aria-labelledby="hero-title">
+ <div class="wrap">
+  <div>
+   <span class="badge-academic">ITS academic plant design</span>
+   <h1 id="hero-title">From hot-rolled coil to QP980</h1>
+   <p class="lead">Explore an ITS conceptual plant design for advanced high-strength steel in Gresik, Indonesia. Follow a coil through five production lines and see the calculations behind the design.</p>
+   <div class="btn-row">
+    <a class="btn btn-primary" href="{{R}}pages/process.html#hrc">Explore the process <span aria-hidden="true">→</span></a>
+    <a class="btn btn-secondary" href="{{R}}pages/engineering.html">Engineering dashboard</a>
+   </div>
+   <p class="hero-note">A student design project of the Department of Materials and Metallurgical Engineering, Institut Teknologi Sepuluh Nopember. PT Adyasa Cold Roll Steel is a concept, not an operating company.</p>
+  </div>
+  <figure class="hero-visual">
+   <img src="{{R}}assets/images/hero-cold-mill.svg" alt="Concept illustration: a hot-rolled coil unwinds into a three-stand cold mill, passes through a Q&amp;P furnace at 835 °C and is recoiled as QP980." width="820" height="600">
+   <figcaption>Concept illustration</figcaption>
+  </figure>
+ </div>
+</section>
+
+<section class="kpi-strip" aria-label="Key design figures">
+ <div class="wrap">
+  <ul>
+   <li><span class="kpi-val">{{v:kpi.capacity.v|0}}<small>t/y</small></span><span class="kpi-label">Design output</span><span class="kpi-meta">{{chip:kpi.capacity}}</span></li>
+   <li><span class="kpi-val">{{v:kpi.hours.v|0}}<small>h/y</small></span><span class="kpi-label">Operating basis</span><span class="kpi-meta">{{chip:kpi.hours}}</span></li>
+   <li><span class="kpi-val">≥980<small>MPa</small></span><span class="kpi-label">Tensile strength target</span><span class="kpi-meta">{{chip:kpi.uts}}</span></li>
+   <li><span class="kpi-val">{{v:kpi.coil_mass.v|0}}<small>kg</small></span><span class="kpi-label">Oiled product coil</span><span class="kpi-meta">{{chip:kpi.coil_mass}}</span></li>
+  </ul>
+ </div>
+</section>
+
+<section class="section" aria-labelledby="profile-title">
+ <div class="wrap two-col">
+  <div>
+   <p class="eyebrow">Project profile</p>
+   <h2 id="profile-title">A cold-rolling plant concept for Gresik</h2>
+  </div>
+  <div>
+   <p class="lead">PT Adyasa Cold Roll Steel is a design study for a downstream steel plant in JIIPE, Manyar, Gresik. It converts imported hot-rolled coil into cold-rolled, heat-treated QP980 coil for automotive structures.</p>
+   <p>The plant is sized for {{v:kpi.capacity.v|0}} tonnes of product per year over {{v:kpi.hours.v|0}} operating hours. Each {{v:kpi.hrc_mass.v|0}} kg HRC coil becomes a {{v:kpi.coil_mass.v|0}} kg oiled QP980 coil, one coil every {{v:kpi.cycle.v|2}} hours.</p>
+   <a class="btn-ghost btn" href="{{R}}pages/about.html">About the project <span aria-hidden="true">→</span></a>
+  </div>
+ </div>
+</section>
+
+<section class="section section-field" aria-labelledby="qp-title">
+ <div class="wrap grid-12" style="align-items:center">
+  <div class="span-6">
+   <p class="eyebrow">Product</p>
+   <h2 id="qp-title">A coil designed for automotive structures</h2>
+   <p class="lead">Cold rolling and controlled heat treatment in Manyar, Gresik.</p>
+   <p>QP980 targets a minimum tensile strength of 980 MPa. Quenching and partitioning aims to combine high strength with the ability to form structural parts such as pillar reinforcements, door beams and battery enclosures.</p>
+   <ul class="pill-list" aria-label="Candidate applications">
+    <li>A/B-pillar reinforcement</li><li>Side-impact door beams</li><li>Bumper reinforcement</li><li>EV battery enclosures</li>
+   </ul>
+   <p class="small muted" style="margin-top:14px">Candidate applications. Component-level qualification is not yet available.</p>
+   <a class="btn btn-primary" href="{{R}}pages/product.html">Explore QP980 <span aria-hidden="true">→</span></a>
+  </div>
+  <div class="span-6">
+   <figure class="figure-svg">
+    <svg viewBox="0 0 560 330" role="img" aria-labelledby="coil-t coil-d">
+     <title id="coil-t">QP980 product coil design envelope</title>
+     <desc id="coil-d">Coil inner diameter 508 mm, outer diameter up to 2,000 mm, strip width 900 to 1,550 mm, thickness 0.7 to 2.0 mm, coil mass up to 23 tonnes.</desc>
+     <g transform="translate(150 165)">
+      <circle r="140" fill="#EDF2F4" stroke="#536878" stroke-width="1.5"/>
+      <g fill="none" stroke="#9FB0BE" stroke-width=".8"><circle r="125"/><circle r="110"/><circle r="95"/><circle r="80"/><circle r="65"/><circle r="52"/></g>
+      <circle r="36" fill="#fff" stroke="#082D54" stroke-width="2"/>
+      <path d="M-140 0 H140" stroke="#006B70" stroke-width="1.4" stroke-dasharray="4 4"/>
+      <path d="M-36 -10 H36" stroke="#B81925" stroke-width="1.4"/>
+      <text y="-16" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="12" fill="#B81925">ID 508</text>
+      <text y="20" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="12" fill="#006B70">OD ≤ 2,000 mm</text>
+     </g>
+     <g transform="translate(330 60)" font-family="IBM Plex Mono, monospace" font-size="13" fill="#082D54">
+      <rect width="200" height="210" fill="#fff" stroke="#D5DEE5"/>
+      <text x="16" y="34" fill="#536878" font-size="11">DESIGN ENVELOPE</text>
+      <text x="16" y="66">Width 900–1,550 mm</text>
+      <text x="16" y="96">Gauge 0.7–2.0 mm</text>
+      <text x="16" y="126">Mass ≤ 23 t</text>
+      <text x="16" y="156">Rm ≥ 980 MPa</text>
+      <text x="16" y="190" fill="#536878" font-size="11">Design targets · REP T2.3–2.4</text>
+     </g>
+    </svg>
+    <figcaption>Engineering diagram, not to scale. Dimensions are design targets from the group report.</figcaption>
+   </figure>
+  </div>
+ </div>
+</section>
+
+<section class="section" aria-labelledby="flow-title">
+ <div class="wrap">
+  <div class="section-head">
+   <p class="eyebrow">Manufacturing</p>
+   <h2 id="flow-title">Follow the strip</h2>
+   <p>Five process lines clean, reduce, heat-treat and finish the strip. Select a stage to open its process description.</p>
+  </div>
+  <ol class="flow" id="home-flow" aria-label="Process route from HRC to QP980"></ol>
+  <div class="grid-12" style="margin-top:48px">
+   <div class="span-7">
+    <h3>Electric heat at the centre of the line</h3>
+    <p>The Quenching &amp; Partitioning line heats the strip electrically to 835 °C, quenches it with recirculated nitrogen–hydrogen gas to 230 °C and reheats it by induction to 415 °C. It is the largest electrical load in the plant.</p>
+    <p class="small muted">Process electrical load by line, model estimate. Utility auxiliaries are reported separately on the dashboard.</p>
+    <a class="btn btn-ghost" href="{{R}}pages/process.html#qp">Open the Q&amp;P furnace panel <span aria-hidden="true">→</span></a>
+   </div>
+   <div class="span-5">
+    <div class="stats">
+     <div class="stat"><span class="k">Q&amp;P electrical load</span><span class="v">{{v:energy.by_line.3.kw|0}}<small>kW</small></span><span class="m">{{chip:energy.total_kw}}<span class="src">ENG · EB_REKAP!F8</span></span></div>
+     <div class="stat"><span class="k">Total process electrical load</span><span class="v">{{v:energy.total_kw.v|0}}<small>kW</small></span><span class="m">{{chip:energy.total_kw}}{{src:energy.total_kw}}</span></div>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="section section-field" aria-labelledby="eng-title">
+ <div class="wrap">
+  <div class="section-head">
+   <p class="eyebrow">Engineering</p>
+   <h2 id="eng-title">The calculations behind each coil</h2>
+   <p>Every plotted value carries its unit, calculation basis, data status and source cell.</p>
+  </div>
+  <div class="rows">
+   <a class="row-link" href="{{R}}pages/engineering.html"><span class="k">Dashboard</span><div><h3>Mass, energy, utilities and equipment</h3><p>From a {{v:kpi.hrc_mass.v|0}} kg HRC coil to {{v:kpi.coil_mass.v|0}} kg of oiled product: dry-steel yield {{pct:mass.dry_yield.v|2}}.</p></div><span class="go">Explore the mass balance <span aria-hidden="true">→</span></span></a>
+   <a class="row-link" href="{{R}}pages/sustainability.html"><span class="k">Sustainability</span><div><h3>Where materials, water and emissions go</h3><p>{{v:environment.liquids_total.kg_h|0}} kg/h of liquids at the point of generation, traced to three proposed handling routes.</p></div><span class="go">Trace the waste streams <span aria-hidden="true">→</span></span></a>
+   <a class="row-link" href="{{R}}pages/economics.html"><span class="k">Economics</span><div><h3>What makes the project viable?</h3><p>Preliminary feasibility around product price, feedstock cost and investment, with nine precomputed scenarios.</p></div><span class="go">Compare scenarios <span aria-hidden="true">→</span></span></a>
+  </div>
+ </div>
+</section>

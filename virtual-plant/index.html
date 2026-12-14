@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Virtual Plant — PT Adyasa Cold Roll Steel</title>
+<meta name="description" content="Walk the QP980 route in an interactive 2D process tour while the animated 3D plant is in development.">
+<meta name="theme-color" content="#082D54">
+<link rel="icon" href="../assets/images/favicon.png" type="image/png">
+<link rel="apple-touch-icon" href="../assets/images/apple-touch-icon.png">
+<link rel="stylesheet" href="../assets/css/fonts.css">
+<link rel="stylesheet" href="../assets/css/main.css">
+</head>
+<body data-page="tour">
+<a class="skip-link" href="#main">Skip to content</a>
+<div class="status-bar" role="note"><div class="wrap"><strong>ITS academic plant design</strong><span>Conceptual design study — not an operating company. Figures are design targets, assumptions and model estimates.</span></div></div>
+<header class="site-header">
+ <div class="wrap">
+  <a class="brand" href="../index.html" aria-label="PT Adyasa Cold Roll Steel — Home"><picture><source srcset="../assets/images/logo-adyasa.webp" type="image/webp"><img src="../assets/images/logo-adyasa.png" alt="PT Adyasa Cold Roll Steel" width="1029" height="240"></picture></a>
+  <button class="menu-btn" type="button" aria-expanded="false" aria-controls="site-nav"><span class="bars" aria-hidden="true"></span><span class="lbl">Menu</span></button>
+  <nav class="nav" id="site-nav" aria-label="Main">
+   <ul><li class="nav-item mobile-only"><a class="nav-link" href="../index.html">Home</a></li><li class="nav-item"><button class="nav-toggle" type="button" aria-expanded="false" aria-controls="dd-company">Company<svg class="chev" viewBox="0 0 10 10" aria-hidden="true"><path d="M1 3l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></button><ul class="dropdown" id="dd-company"><li><a href="../pages/about.html">About Us<span>Profile, location and design goals</span></a></li><li><a href="../pages/team.html">Our Team<span>The ITS design team</span></a></li></ul></li><li class="nav-item"><a class="nav-link" href="../pages/product.html">Product</a></li><li class="nav-item is-current"><button class="nav-toggle" type="button" aria-expanded="false" aria-controls="dd-manufacturing">Manufacturing<svg class="chev" viewBox="0 0 10 10" aria-hidden="true"><path d="M1 3l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></button><ul class="dropdown" id="dd-manufacturing"><li><a href="../pages/process.html">Process<span>HRC → QP980, line by line</span></a></li><li><a href="../pages/plant-design.html">Plant Design<span>Zoning and layout model</span></a></li><li><a href="../virtual-plant/index.html" aria-current="page">Virtual Plant<span>Interactive process tour</span></a></li></ul></li><li class="nav-item"><button class="nav-toggle" type="button" aria-expanded="false" aria-controls="dd-engineering">Engineering<svg class="chev" viewBox="0 0 10 10" aria-hidden="true"><path d="M1 3l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></button><ul class="dropdown" id="dd-engineering"><li><a href="../pages/engineering.html">Dashboard<span>Mass, energy, utilities, equipment</span></a></li><li><a href="../pages/sustainability.html">Sustainability<span>Waste, water and emissions</span></a></li><li><a href="../pages/economics.html">Economics<span>Investment, cash flow, scenarios</span></a></li></ul></li></ul>
+  </nav>
+ </div>
+</header>
+<main id="main" tabindex="-1">
+<section class="page-hero">
+ <div class="wrap">
+  <nav class="breadcrumb" aria-label="Breadcrumb"><a href="../index.html">Home</a> / Manufacturing / Virtual Plant</nav>
+  <p class="eyebrow">Virtual plant</p>
+  <h1>Walk the QP980 route</h1>
+  <p class="lead">Explore the process sequence while the animated plant tour is in development. Start at coil receiving and follow the strip to dispatch. Each stop links to the corresponding process description.</p>
+  <div class="btn-row"><a class="btn btn-primary" href="#tour">Follow the 2D route <span aria-hidden="true">→</span></a></div>
+ </div>
+</section>
+
+<section class="section-tight" aria-labelledby="viewer-title">
+ <div class="wrap">
+  <div class="note"><strong>Viewer status.</strong> <span id="viewerStatus">The 3D animated plant (Three.js) is in development. The interactive 2D tour below is the active version.</span></div>
+ </div>
+</section>
+
+<section class="section-tight" id="tour" aria-labelledby="tour-title">
+ <div class="wrap">
+  <h2 id="tour-title">2D process tour</h2>
+  <p class="muted">Use the buttons, select a stop, or press ← and → while the tour has focus. Fullscreen opens on request; press Esc to leave it.</p>
+  <div class="tour-stage" id="tourStage" tabindex="0" aria-roledescription="process tour" aria-label="2D process tour, use left and right arrow keys to move between stops">
+   <svg id="tourSvg" viewBox="0 0 1000 380" role="group" aria-label="Plant route with ten stops"></svg>
+   <div class="tour-bar">
+    <div class="btn-row">
+     <button class="icon-btn" type="button" id="tPrev" aria-label="Previous stop">← Prev</button>
+     <button class="icon-btn" type="button" id="tPlay" aria-pressed="false">▶ Play</button>
+     <button class="icon-btn" type="button" id="tNext" aria-label="Next stop">Next →</button>
+    </div>
+    <span class="progress" id="tProg" aria-live="polite"></span>
+    <button class="icon-btn" type="button" id="tFull">⛶ Fullscreen</button>
+   </div>
+  </div>
+  <div class="grid-12" style="margin-top:24px">
+   <div class="span-7 panel" id="tCaption" aria-live="polite"></div>
+   <div class="span-5">
+    <div class="placeholder" style="min-height:100%" id="webglSlot">
+     <strong>3D viewer placeholder</strong>
+     <p style="margin:8px 0 0;max-width:40ch">Reads <span class="mono">data/tour-stops.json</span> (camera position, look-at, model node per stop) once <span class="mono">models/plant-animated.glb</span> is available.</p>
+     <span class="tag" id="webglCheck"></span>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="section section-field" aria-labelledby="man-title">
+ <div class="wrap">
+  <div class="section-head"><p class="eyebrow">Integration manifest</p><h2 id="man-title">Tour stops</h2><p>The same stop list will drive the Three.js camera. Fields marked “pending” are filled when the model nodes are named.</p></div>
+  <div id="stopTable"></div>
+ </div>
+</section>
+
+</main>
+<footer class="site-footer">
+ <div class="wrap">
+  <div class="foot-grid">
+   <div class="foot-brand">
+    <a class="plate" href="../index.html"><img src="../assets/images/logo-adyasa.png" alt="PT Adyasa Cold Roll Steel" width="1029" height="240"></a>
+    <p>An academic conceptual plant design by students of the Department of Materials and Metallurgical Engineering, Institut Teknologi Sepuluh Nopember (ITS), Surabaya — Industrial Process Design course, 2026.</p>
+    <p class="small">PT Adyasa Cold Roll Steel is not an operating or commercial manufacturing company. No plant measurements exist; every figure is labelled with its data status and source.</p>
+   </div>
+   <div><h2>Company</h2><ul><li><a href="../index.html">Home</a></li><li><a href="../pages/about.html">About Us</a></li><li><a href="../pages/team.html">Our Team</a></li></ul></div>
+   <div><h2>Product</h2><ul><li><a href="../pages/product.html">QP980 coil</a></li></ul><h2 style="margin-top:22px">Manufacturing</h2><ul><li><a href="../pages/process.html">Process</a></li><li><a href="../pages/plant-design.html">Plant Design</a></li><li><a href="../virtual-plant/index.html">Virtual Plant</a></li></ul></div>
+   <div><h2>Engineering</h2><ul><li><a href="../pages/engineering.html">Dashboard</a></li><li><a href="../pages/sustainability.html">Sustainability</a></li><li><a href="../pages/economics.html">Economics</a></li></ul></div>
+   <div><h2>Credits</h2><ul><li>Logo: PT Adyasa design team</li><li>Illustrations: original SVG concept drawings</li><li>Fonts: DM Sans, IBM Plex Mono (SIL OFL)</li><li>Charts: Chart.js (MIT)</li></ul></div>
+  </div>
+  <div class="foot-bottom"><span>© <span id="year">2026</span> PT Adyasa design team · ITS Surabaya · Academic use</span><span>Dataset version 2026-12-14.phase1 · Workbook revision 14 Dec 2026</span></div>
+ </div>
+</footer>
+<script src="../assets/js/site.js"></script>
+<script src="../data/site-data.js"></script>
+<script src="../data/process.js"></script>
+<script src="../data/equipment.js"></script><script src="../data/tour-stops.js"></script>
+<script src="../assets/js/tour.js"></script>
+</body>
+</html>

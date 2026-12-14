@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Plant Design — PT Adyasa Cold Roll Steel</title>
+<meta name="description" content="Conceptual zoning of receiving, production, utilities and dispatch, prepared for a future SketchUp/GLB plant model.">
+<meta name="theme-color" content="#082D54">
+<link rel="icon" href="../assets/images/favicon.png" type="image/png">
+<link rel="apple-touch-icon" href="../assets/images/apple-touch-icon.png">
+<link rel="stylesheet" href="../assets/css/fonts.css">
+<link rel="stylesheet" href="../assets/css/main.css">
+</head>
+<body data-page="plant">
+<a class="skip-link" href="#main">Skip to content</a>
+<div class="status-bar" role="note"><div class="wrap"><strong>ITS academic plant design</strong><span>Conceptual design study — not an operating company. Figures are design targets, assumptions and model estimates.</span></div></div>
+<header class="site-header">
+ <div class="wrap">
+  <a class="brand" href="../index.html" aria-label="PT Adyasa Cold Roll Steel — Home"><picture><source srcset="../assets/images/logo-adyasa.webp" type="image/webp"><img src="../assets/images/logo-adyasa.png" alt="PT Adyasa Cold Roll Steel" width="1029" height="240"></picture></a>
+  <button class="menu-btn" type="button" aria-expanded="false" aria-controls="site-nav"><span class="bars" aria-hidden="true"></span><span class="lbl">Menu</span></button>
+  <nav class="nav" id="site-nav" aria-label="Main">
+   <ul><li class="nav-item mobile-only"><a class="nav-link" href="../index.html">Home</a></li><li class="nav-item"><button class="nav-toggle" type="button" aria-expanded="false" aria-controls="dd-company">Company<svg class="chev" viewBox="0 0 10 10" aria-hidden="true"><path d="M1 3l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></button><ul class="dropdown" id="dd-company"><li><a href="../pages/about.html">About Us<span>Profile, location and design goals</span></a></li><li><a href="../pages/team.html">Our Team<span>The ITS design team</span></a></li></ul></li><li class="nav-item"><a class="nav-link" href="../pages/product.html">Product</a></li><li class="nav-item is-current"><button class="nav-toggle" type="button" aria-expanded="false" aria-controls="dd-manufacturing">Manufacturing<svg class="chev" viewBox="0 0 10 10" aria-hidden="true"><path d="M1 3l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></button><ul class="dropdown" id="dd-manufacturing"><li><a href="../pages/process.html">Process<span>HRC → QP980, line by line</span></a></li><li><a href="../pages/plant-design.html" aria-current="page">Plant Design<span>Zoning and layout model</span></a></li><li><a href="../virtual-plant/index.html">Virtual Plant<span>Interactive process tour</span></a></li></ul></li><li class="nav-item"><button class="nav-toggle" type="button" aria-expanded="false" aria-controls="dd-engineering">Engineering<svg class="chev" viewBox="0 0 10 10" aria-hidden="true"><path d="M1 3l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></button><ul class="dropdown" id="dd-engineering"><li><a href="../pages/engineering.html">Dashboard<span>Mass, energy, utilities, equipment</span></a></li><li><a href="../pages/sustainability.html">Sustainability<span>Waste, water and emissions</span></a></li><li><a href="../pages/economics.html">Economics<span>Investment, cash flow, scenarios</span></a></li></ul></li></ul>
+  </nav>
+ </div>
+</header>
+<main id="main" tabindex="-1">
+<section class="page-hero">
+ <div class="wrap">
+  <nav class="breadcrumb" aria-label="Breadcrumb"><a href="../index.html">Home</a> / Manufacturing / Plant Design</nav>
+  <p class="eyebrow">Plant design</p>
+  <h1>How the plant fits together</h1>
+  <p class="lead">Explore the relationship between receiving, production, utilities and dispatch. The proposed layout links material handling to each process area. A scaled plan will add equipment locations and clearances.</p>
+  <div class="btn-row"><a class="btn btn-primary" href="#zoning">View the process areas <span aria-hidden="true">→</span></a></div>
+ </div>
+</section>
+
+<section class="section" id="zoning" aria-labelledby="zone-title">
+ <div class="wrap">
+  <div class="section-head"><p class="eyebrow">Conceptual zoning</p><h2 id="zone-title">Plant areas and material flow</h2>
+   <p>Select an area to see its function and equipment. This is a conceptual zoning diagram: it is not to scale, has no confirmed orientation and does not represent the final layout.</p></div>
+  <div class="dash">
+   <figure class="figure-svg" style="margin:0">
+    <svg id="zoneSvg" viewBox="0 0 960 560" role="group" aria-label="Conceptual plant zoning diagram">
+     <defs><marker id="za" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#B81925"/></marker>
+      <pattern id="hatch" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M0 0V8" stroke="#C5D0D9" stroke-width="2"/></pattern></defs>
+     <rect x="4" y="4" width="952" height="552" rx="8" fill="url(#hatch)" opacity=".35" stroke="#9FB0BE" stroke-dasharray="6 6"/>
+     <text x="20" y="28" font-family="IBM Plex Mono, monospace" font-size="12" fill="#536878">SITE BOUNDARY TO BE CONFIRMED · NOT TO SCALE</text>
+     <g font-family="DM Sans, system-ui, sans-serif" font-size="14" fill="#082D54">
+      <g class="zone" data-zone="utilities" tabindex="0" role="button" aria-pressed="false" aria-label="Utilities area"><rect x="190" y="48" width="580" height="92" rx="6" fill="#fff" stroke="#536878" stroke-width="1.5"/><text x="206" y="74" font-weight="700">Utilities</text><text x="206" y="96" font-size="12.5" fill="#3D4E5C">Boilers BLR-101/102 · cooling towers CT-101–103</text><text x="206" y="116" font-size="12.5" fill="#3D4E5C">N₂/H₂ storage · compressed air · substation</text></g>
+      <g class="zone" data-zone="hrc" tabindex="0" role="button" aria-pressed="false" aria-label="Coil receiving and HRC store"><rect x="24" y="170" width="140" height="230" rx="6" fill="#fff" stroke="#536878" stroke-width="1.5"/><text x="38" y="198" font-weight="700">Receiving</text><text x="38" y="218" font-size="12.5" fill="#3D4E5C">HRC store</text><text x="38" y="236" font-size="12.5" fill="#3D4E5C">ST-101 · CR-101</text></g>
+      <g class="zone" data-zone="cpl" tabindex="0" role="button" aria-pressed="false" aria-label="Pickling line CPL"><rect x="190" y="170" width="108" height="230" rx="6" fill="#fff" stroke="#082D54" stroke-width="1.5"/><text x="204" y="198" font-weight="700">CPL</text><text x="204" y="218" font-size="12.5" fill="#3D4E5C">Pickling</text></g>
+      <g class="zone" data-zone="ctcm" tabindex="0" role="button" aria-pressed="false" aria-label="Cold mill CTCM"><rect x="308" y="170" width="108" height="230" rx="6" fill="#fff" stroke="#082D54" stroke-width="1.5"/><text x="322" y="198" font-weight="700">CTCM</text><text x="322" y="218" font-size="12.5" fill="#3D4E5C">Cold rolling</text></g>
+      <g class="zone" data-zone="ecl" tabindex="0" role="button" aria-pressed="false" aria-label="Cleaning line ECL"><rect x="426" y="170" width="108" height="230" rx="6" fill="#fff" stroke="#082D54" stroke-width="1.5"/><text x="440" y="198" font-weight="700">ECL</text><text x="440" y="218" font-size="12.5" fill="#3D4E5C">Cleaning</text></g>
+      <g class="zone" data-zone="qp" tabindex="0" role="button" aria-pressed="false" aria-label="Quenching and partitioning line"><rect x="544" y="170" width="108" height="230" rx="6" fill="#fff" stroke="#082D54" stroke-width="1.5"/><text x="558" y="198" font-weight="700">Q&amp;P</text><text x="558" y="218" font-size="12.5" fill="#3D4E5C">Heat treatment</text></g>
+      <g class="zone" data-zone="fin" tabindex="0" role="button" aria-pressed="false" aria-label="Finishing line"><rect x="662" y="170" width="108" height="230" rx="6" fill="#fff" stroke="#082D54" stroke-width="1.5"/><text x="676" y="198" font-weight="700">Finishing</text><text x="676" y="218" font-size="12.5" fill="#3D4E5C">TPM · TL · OL</text></g>
+      <g class="zone" data-zone="dispatch" tabindex="0" role="button" aria-pressed="false" aria-label="Product store and dispatch"><rect x="796" y="170" width="140" height="230" rx="6" fill="#fff" stroke="#536878" stroke-width="1.5"/><text x="810" y="198" font-weight="700">Dispatch</text><text x="810" y="218" font-size="12.5" fill="#3D4E5C">Product store</text><text x="810" y="236" font-size="12.5" fill="#3D4E5C">TR-106</text></g>
+      <g class="zone" data-zone="waste" tabindex="0" role="button" aria-pressed="false" aria-label="Waste and chemical storage"><rect x="190" y="426" width="400" height="98" rx="6" fill="#fff" stroke="#C47A10" stroke-width="1.5"/><text x="206" y="452" font-weight="700">Waste &amp; chemical storage</text><text x="206" y="474" font-size="12.5" fill="#3D4E5C">Acid, alkali, emulsion, oil tanks · scrap and scale bins</text><text x="206" y="494" font-size="12.5" fill="#3D4E5C">Bunded, segregated, separate truck loading</text></g>
+      <g class="zone" data-zone="admin" tabindex="0" role="button" aria-pressed="false" aria-label="Administration, laboratory and gate"><rect x="616" y="426" width="320" height="98" rx="6" fill="#fff" stroke="#536878" stroke-width="1.5"/><text x="632" y="452" font-weight="700">Admin, laboratory &amp; gate</text><text x="632" y="474" font-size="12.5" fill="#3D4E5C">QA lab (XRD, tensile) · control · security</text></g>
+     </g>
+     <path d="M100 330 H880" stroke="#B81925" stroke-width="3" marker-end="url(#za)" opacity=".85"/>
+     <text x="380" y="352" font-family="IBM Plex Mono, monospace" font-size="12" fill="#B81925">main coil route →</text>
+     <text x="40" y="545" font-family="IBM Plex Mono, monospace" font-size="12" fill="#536878">← port side (JIIPE)</text>
+    </svg>
+    <figcaption>Conceptual zoning diagram based on the PFD sequence (REP §1.6; PFD p.1). Position, size and orientation of each area are illustrative.</figcaption>
+   </figure>
+   <aside class="side panel" id="zonePanel" aria-live="polite"><p class="sel-label">Select an area</p><p class="muted">Choose an area on the diagram to see its function, equipment and process link.</p></aside>
+  </div>
+ </div>
+</section>
+
+<section class="section section-field" aria-labelledby="lay-title">
+ <div class="wrap grid-12">
+  <div class="span-5">
+   <p class="eyebrow">Layout information</p>
+   <h2 id="lay-title">What is fixed and what is pending</h2>
+   <p>The layout will be drawn as a scaled plan with north arrow, site boundary, buildings, warehouses, utilities and logistics lanes before the SketchUp model is built.</p>
+  </div>
+  <div class="span-7"><div class="table-wrap"><table class="data"><thead><tr><th scope="col">Item</th><th scope="col">Current basis</th><th scope="col">Status</th></tr></thead><tbody>
+   <tr><th scope="row">Location</th><td>JIIPE, Manyar, Gresik (REP §1.6)</td><td><span class="cls" data-cls="design_basis">Design basis</span></td></tr>
+   <tr><th scope="row">Plot area</th><td>250,000 m² rental assumption used for costing (ECO Input_Basis!C70)</td><td><span class="cls" data-cls="scenario_assumption">Scenario assumption</span></td></tr>
+   <tr><th scope="row">Process sequence</th><td>Receiving → CPL → CTCM → ECL → Q&amp;P → Finishing → dispatch (PFD p.1)</td><td><span class="cls" data-cls="design_basis">Design basis</span></td></tr>
+   <tr><th scope="row">Scaled plan, north arrow, boundary</th><td>Not yet available</td><td><span class="cls" data-cls="pending">Pending decision</span></td></tr>
+   <tr><th scope="row">Equipment coordinates and clearances</th><td>Not yet available; tags ready in the equipment register</td><td><span class="cls" data-cls="pending">Pending decision</span></td></tr>
+   <tr><th scope="row">Model version / scale</th><td>To be recorded with each GLB export (unit: metre)</td><td><span class="cls" data-cls="pending">Pending decision</span></td></tr>
+  </tbody></table></div></div>
+ </div>
+</section>
+
+<section class="section" aria-labelledby="model-title">
+ <div class="wrap">
+  <div class="section-head"><p class="eyebrow">3D plant model</p><h2 id="model-title">SketchUp model viewer</h2>
+   <p>The static plant model will be exported from SketchUp to GLB and loaded here only when a visitor chooses to open it. A plan poster loads first.</p></div>
+  <div class="placeholder" id="glbSlot" style="min-height:380px" data-model="../models/plant-overview.glb" data-poster="../assets/images/plant-plan.webp">
+   <strong>3D model not yet available</strong>
+   <p style="max-width:52ch;margin:10px 0 0">Integration slot for <span class="mono">models/plant-overview.glb</span> with poster <span class="mono">assets/images/plant-plan.webp</span>. See <span class="mono">docs/INTEGRATION-3D.md</span>.</p>
+   <button class="btn btn-secondary" type="button" id="open3d" disabled style="margin-top:16px" aria-disabled="true">Open 3D model (available after export)</button>
+  </div>
+  <h3 style="margin-top:40px">Rendering slots</h3>
+  <div class="grid-12">
+   <div class="span-4 placeholder"><strong>Aerial view</strong><span class="tag">assets/images/render-aerial.webp</span></div>
+   <div class="span-4 placeholder"><strong>Production hall</strong><span class="tag">assets/images/render-hall.webp</span></div>
+   <div class="span-4 placeholder"><strong>Q&amp;P line</strong><span class="tag">assets/images/render-qp.webp</span></div>
+  </div>
+  <p class="small muted" style="margin-top:12px">Renders will carry the caption “Concept rendering” and the model version.</p>
+ </div>
+</section>
+
+</main>
+<footer class="site-footer">
+ <div class="wrap">
+  <div class="foot-grid">
+   <div class="foot-brand">
+    <a class="plate" href="../index.html"><img src="../assets/images/logo-adyasa.png" alt="PT Adyasa Cold Roll Steel" width="1029" height="240"></a>
+    <p>An academic conceptual plant design by students of the Department of Materials and Metallurgical Engineering, Institut Teknologi Sepuluh Nopember (ITS), Surabaya — Industrial Process Design course, 2026.</p>
+    <p class="small">PT Adyasa Cold Roll Steel is not an operating or commercial manufacturing company. No plant measurements exist; every figure is labelled with its data status and source.</p>
+   </div>
+   <div><h2>Company</h2><ul><li><a href="../index.html">Home</a></li><li><a href="../pages/about.html">About Us</a></li><li><a href="../pages/team.html">Our Team</a></li></ul></div>
+   <div><h2>Product</h2><ul><li><a href="../pages/product.html">QP980 coil</a></li></ul><h2 style="margin-top:22px">Manufacturing</h2><ul><li><a href="../pages/process.html">Process</a></li><li><a href="../pages/plant-design.html">Plant Design</a></li><li><a href="../virtual-plant/index.html">Virtual Plant</a></li></ul></div>
+   <div><h2>Engineering</h2><ul><li><a href="../pages/engineering.html">Dashboard</a></li><li><a href="../pages/sustainability.html">Sustainability</a></li><li><a href="../pages/economics.html">Economics</a></li></ul></div>
+   <div><h2>Credits</h2><ul><li>Logo: PT Adyasa design team</li><li>Illustrations: original SVG concept drawings</li><li>Fonts: DM Sans, IBM Plex Mono (SIL OFL)</li><li>Charts: Chart.js (MIT)</li></ul></div>
+  </div>
+  <div class="foot-bottom"><span>© <span id="year">2026</span> PT Adyasa design team · ITS Surabaya · Academic use</span><span>Dataset version 2026-12-14.phase1 · Workbook revision 14 Dec 2026</span></div>
+ </div>
+</footer>
+<script src="../assets/js/site.js"></script>
+<script src="../data/site-data.js"></script>
+<script src="../data/process.js"></script>
+<script src="../data/equipment.js"></script><script src="../data/tour-stops.js"></script>
+<script src="../assets/js/plant.js"></script>
+</body>
+</html>

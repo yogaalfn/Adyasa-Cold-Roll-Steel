@@ -1,0 +1,51 @@
+<section class="page-hero">
+ <div class="wrap">
+  <nav class="breadcrumb" aria-label="Breadcrumb"><a href="{{R}}index.html">Home</a> / Manufacturing / Virtual Plant</nav>
+  <p class="eyebrow">Virtual plant</p>
+  <h1>Walk the QP980 route</h1>
+  <p class="lead">Explore the process sequence while the animated plant tour is in development. Start at coil receiving and follow the strip to dispatch. Each stop links to the corresponding process description.</p>
+  <div class="btn-row"><a class="btn btn-primary" href="#tour">Follow the 2D route <span aria-hidden="true">→</span></a></div>
+ </div>
+</section>
+
+<section class="section-tight" aria-labelledby="viewer-title">
+ <div class="wrap">
+  <div class="note"><strong>Viewer status.</strong> <span id="viewerStatus">The 3D animated plant (Three.js) is in development. The interactive 2D tour below is the active version.</span></div>
+ </div>
+</section>
+
+<section class="section-tight" id="tour" aria-labelledby="tour-title">
+ <div class="wrap">
+  <h2 id="tour-title">2D process tour</h2>
+  <p class="muted">Use the buttons, select a stop, or press ← and → while the tour has focus. Fullscreen opens on request; press Esc to leave it.</p>
+  <div class="tour-stage" id="tourStage" tabindex="0" aria-roledescription="process tour" aria-label="2D process tour, use left and right arrow keys to move between stops">
+   <svg id="tourSvg" viewBox="0 0 1000 380" role="group" aria-label="Plant route with ten stops"></svg>
+   <div class="tour-bar">
+    <div class="btn-row">
+     <button class="icon-btn" type="button" id="tPrev" aria-label="Previous stop">← Prev</button>
+     <button class="icon-btn" type="button" id="tPlay" aria-pressed="false">▶ Play</button>
+     <button class="icon-btn" type="button" id="tNext" aria-label="Next stop">Next →</button>
+    </div>
+    <span class="progress" id="tProg" aria-live="polite"></span>
+    <button class="icon-btn" type="button" id="tFull">⛶ Fullscreen</button>
+   </div>
+  </div>
+  <div class="grid-12" style="margin-top:24px">
+   <div class="span-7 panel" id="tCaption" aria-live="polite"></div>
+   <div class="span-5">
+    <div class="placeholder" style="min-height:100%" id="webglSlot">
+     <strong>3D viewer placeholder</strong>
+     <p style="margin:8px 0 0;max-width:40ch">Reads <span class="mono">data/tour-stops.json</span> (camera position, look-at, model node per stop) once <span class="mono">models/plant-animated.glb</span> is available.</p>
+     <span class="tag" id="webglCheck"></span>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="section section-field" aria-labelledby="man-title">
+ <div class="wrap">
+  <div class="section-head"><p class="eyebrow">Integration manifest</p><h2 id="man-title">Tour stops</h2><p>The same stop list will drive the Three.js camera. Fields marked “pending” are filled when the model nodes are named.</p></div>
+  <div id="stopTable"></div>
+ </div>
+</section>

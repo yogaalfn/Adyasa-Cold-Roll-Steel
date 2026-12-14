@@ -1,0 +1,40 @@
+<section class="page-hero">
+ <div class="wrap">
+  <nav class="breadcrumb" aria-label="Breadcrumb"><a href="{{R}}index.html">Home</a> / Manufacturing / Process</nav>
+  <p class="eyebrow">Manufacturing process</p>
+  <h1>Follow the strip through the mill</h1>
+  <p class="lead">Five process lines clean, reduce, heat-treat and finish the strip. Select a line to see what changes in the steel, which equipment does the work and where the material flows next.</p>
+ </div>
+</section>
+
+<section class="section-tight">
+ <div class="wrap">
+  <h2 class="sr-only">Process route</h2>
+  <ol class="flow" id="flow" aria-label="Select a process stage"></ol>
+  <div id="stage" class="stage-panel" aria-live="polite"></div>
+ </div>
+</section>
+
+<section class="section section-field" id="qp-profile" aria-labelledby="qp-title">
+ <div class="wrap">
+  <div class="section-head">
+   <p class="eyebrow">Q&amp;P line · thermal route</p>
+   <h2 id="qp-title">What happens in quenching and partitioning?</h2>
+   <p>Strip temperature setpoint at each zone of the Q&amp;P line. The horizontal axis is a sequence of zones, not time: residence times and line quench rates are not yet fixed, so no cooling rate is drawn.</p>
+  </div>
+  <div class="dash">
+   <figure class="chart-card">
+    <header><h3>Strip temperature by Q&amp;P zone</h3><p>Setpoints from the energy-balance basis, °C.</p></header>
+    <div class="chart-box"><canvas id="qpChart" role="img" aria-label="Line chart of strip temperature by zone: entry 30 °C, heating and soaking 835 °C, partial quench 230 °C, reheat and partitioning 415 °C, final cooling 40 °C."></canvas></div>
+    <div id="qpMeta"></div>
+    <details class="tbl"><summary>Show data table</summary><div id="qpTable"></div></details>
+   </figure>
+   <aside class="side panel" aria-labelledby="qp-loads-t">
+    <p class="sel-label" id="qp-loads-t">Zone energy loads</p>
+    <div id="qpLoads"></div>
+    <p class="small muted" style="margin-top:14px">Holding losses and transformation enthalpies are set to zero in this model (ENG EB_BASIS!B78:B81).</p>
+   </aside>
+  </div>
+  <div class="note hold" style="margin-top:24px"><strong>Held for reconciliation.</strong> Exact phase fractions, retained-austenite content and line quench rate are not shown. The report's Ac3 estimate (≈826 °C) and soaking target are not yet consistent with the 835 °C setpoint, and the ≈820 °C/s rate comes from a coupon simulation.</div>
+ </div>
+</section>
