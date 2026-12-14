@@ -1,4 +1,4 @@
-@import url("https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap");
 /* ==========================================================================
 PT Adyasa Cold Roll Steel — design system
    Blueprint p.8: Industrial Navy, Steel Grey, Cool Field, White, Deep Teal, Logo Red.
@@ -26,8 +26,8 @@ PT Adyasa Cold Roll Steel — design system
   --line: #D5DEE5;
   --focus: #F2B400;
 
-  --font: "Poppins", Roboto, Arial, sans-serif;
-  --mono: "Poppins", Arial, sans-serif;
+  --font: "Inter", system-ui, Arial, sans-serif;
+  --mono: "IBM Plex Mono", ui-monospace, Consolas, monospace;
 
   --maxw: 1280px;
   --gutter: 24px;
