@@ -1,5 +1,6 @@
+@import url("https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap");
 /* ==========================================================================
-   PT Adyasa Cold Roll Steel — design system
+PT Adyasa Cold Roll Steel — design system
    Blueprint p.8: Industrial Navy, Steel Grey, Cool Field, White, Deep Teal, Logo Red.
    DM Sans (text) + IBM Plex Mono (tags, technical numbers), stored locally.
    ========================================================================== */
@@ -25,8 +26,8 @@
   --line: #D5DEE5;
   --focus: #F2B400;
 
-  --font: "DM Sans", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
-  --mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  --font: "Poppins", Roboto, Arial, sans-serif;
+  --mono: "Poppins", Arial, sans-serif;
 
   --maxw: 1280px;
   --gutter: 24px;
