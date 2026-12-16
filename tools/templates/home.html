@@ -6,7 +6,7 @@
    <p class="lead">Explore an ITS conceptual plant design for advanced high-strength steel in Gresik, Indonesia. Follow a coil through five production lines and see the calculations behind the design.</p>
    <div class="btn-row">
     <a class="btn btn-primary" href="{{R}}pages/process.html#hrc">Explore the process <span aria-hidden="true">→</span></a>
-    <a class="btn btn-secondary" href="{{R}}pages/engineering.html">Engineering dashboard</a>
+    <a class="btn btn-secondary" href="{{R}}virtual-plant/index.html#sim3d">▶ 3D plant tour</a>
    </div>
    <p class="hero-note">A student design project of the Department of Materials and Metallurgical Engineering, Institut Teknologi Sepuluh Nopember. PT Adyasa Cold Roll Steel is a concept, not an operating company.</p>
   </div>
@@ -25,6 +25,37 @@
    <li><span class="kpi-val">≥980<small>MPa</small></span><span class="kpi-label">Tensile strength target</span><span class="kpi-meta">{{chip:kpi.uts}}</span></li>
    <li><span class="kpi-val">{{v:kpi.coil_mass.v|0}}<small>kg</small></span><span class="kpi-label">Oiled product coil</span><span class="kpi-meta">{{chip:kpi.coil_mass}}</span></li>
   </ul>
+ </div>
+</section>
+
+
+<section class="section band-3d" aria-labelledby="sim-title">
+ <div class="wrap grid-12" style="align-items:center">
+  <div class="span-5">
+   <p class="eyebrow">Virtual plant · 3D</p>
+   <h2 id="sim-title">Walk the plant in 360°</h2>
+   <p class="lead">An animated 3D tour of the JIIPE site and every production line, from HRC receiving at the port to QP980 coils leaving the gate.</p>
+   <ul class="sim-points">
+    <li><b>12 stages</b><span>Site, CPL, CTCM, ECL, Q&amp;P, finishing, utilities, environment</span></li>
+    <li><b>PFD tags</b><span>Equipment labelled with its PFD tag, e.g. F-401, Q-401, TPM-501</span></li>
+    <li><b>Touch ready</b><span>Drag to orbit, pinch or scroll to zoom, auto or manual tour</span></li>
+   </ul>
+   <div class="btn-row">
+    <a class="btn btn-primary" href="{{R}}virtual-plant/index.html#sim3d">Start the 3D tour <span aria-hidden="true">→</span></a>
+    <a class="btn btn-outline-light" href="{{R}}virtual-plant/simulasi-3d.html" target="_blank" rel="noopener">Open full screen</a>
+   </div>
+  </div>
+  <div class="span-7">
+   <a class="sim-poster" href="{{R}}virtual-plant/index.html#sim3d" aria-label="Open the 3D plant tour">
+    <img src="{{R}}assets/images/sim-3d-site.webp" alt="3D view of the PT Adyasa plant on its JIIPE plot, with the port, roads and production halls" width="1600" height="900" loading="lazy">
+    <span class="play" aria-hidden="true">▶</span>
+    <span class="cap">Interactive 3D model · concept, not to scale</span>
+   </a>
+   <div class="sim-thumbs">
+    <img src="{{R}}assets/images/sim-3d-mill.webp" alt="3D view of the three-stand cold mill M-201 to M-203" width="1600" height="620" loading="lazy">
+    <img src="{{R}}assets/images/sim-3d-furnace.webp" alt="3D view of the Q&amp;P furnace line F-401 and F-402" width="1600" height="620" loading="lazy">
+   </div>
+  </div>
  </div>
 </section>
 
@@ -110,7 +141,30 @@
  </div>
 </section>
 
-<section class="section section-field" aria-labelledby="eng-title">
+
+<section class="section section-field" aria-labelledby="loc-home-title">
+ <div class="wrap grid-12" style="align-items:center">
+  <div class="span-5">
+   <p class="eyebrow">Location</p>
+   <h2 id="loc-home-title">JIIPE Special Economic Zone, Gresik</h2>
+   <p class="lead">The plant concept sits in the Java Integrated Industrial and Port Estate (KEK JIIPE), Manyar, Gresik, East Java, next to a deep-sea port for imported HRC and coil exports.</p>
+   <dl class="facts">
+    <div><dt>Estate</dt><dd>KEK JIIPE, Kec. Manyar, Kab. Gresik</dd></div>
+    <div><dt>Plot plan</dt><dd>25 ha incl. 5 ha expansion (REP Tabel 8.9)</dd></div>
+    <div><dt>Logistics</dt><dd>Port, toll road and estate utilities</dd></div>
+   </dl>
+   <div class="btn-row"><a class="btn btn-primary" href="https://www.google.com/maps/search/?api=1&amp;query=JIIPE%2C%20Manyar%2C%20Gresik%2C%20Jawa%20Timur" target="_blank" rel="noopener">Open in Google Maps <span aria-hidden="true">↗</span></a><a class="btn btn-ghost" href="{{R}}pages/about.html#loc-title">Why JIIPE <span aria-hidden="true">→</span></a></div>
+  </div>
+  <div class="span-7">
+   <figure class="map-card">
+    <iframe title="Google Maps: JIIPE, Manyar, Gresik" src="https://maps.google.com/maps?q=JIIPE%2C%20Manyar%2C%20Gresik%2C%20Jawa%20Timur&amp;t=k&amp;z=13&amp;ie=UTF8&amp;output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
+    <figcaption>Estate location from Google Maps. The plant plot inside the estate is not yet fixed.</figcaption>
+   </figure>
+  </div>
+ </div>
+</section>
+
+<section class="section" aria-labelledby="eng-title">
  <div class="wrap">
   <div class="section-head">
    <p class="eyebrow">Engineering</p>

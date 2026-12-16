@@ -16,6 +16,14 @@ Teknologi Sepuluh Nopember (ITS), for the Industrial Process Design course
   backend, no build step and no CDN. The site works offline and when opened straight
   from disk (`file://`).
 
+## 0. December 2026 update
+
+- **3D plant simulation.** `virtual-plant/simulasi-3d.html` is an animated 360° tour (12 stages, PFD equipment tags, auto/manual, drag to orbit, pinch or scroll to zoom). It is embedded on the Virtual Plant page and linked from Home. Three.js r128 is vendored at `assets/vendor/three.min.js` (MIT, licence alongside), with a CDN fallback.
+- **Latest PFD.** `assets/images/pfd-adyasa.webp` (full size) and `pfd-adyasa-preview.webp` are shown on the Process page (`#pfd`). Student and staff ID numbers in the title block are covered in the web image. `data/equipment.json` (+ `.js`) v1.1 now lists every item of the PFD legend (REP Tabel 4.4): 111 entries.
+- **Location map.** Home and About embed Google Maps for KEK JIIPE, Manyar, Gresik (needs an internet connection; everything else still works offline).
+- **Look.** Dark industrial heroes, floating KPI card, card shadows and a 3D-tour band, added at the end of `assets/css/main.css`.
+- `pages/team.html` is edited by hand and is newer than `tools/templates/team.html`. After running `build_pages.py`, restore it with `git checkout pages/team.html`.
+
 ## 1. Site structure
 
 | # | Page | File |
@@ -25,7 +33,7 @@ Teknologi Sepuluh Nopember (ITS), for the Industrial Process Design course
 | 3 | Our Product (QP980) | `pages/product.html` |
 | 4 | Manufacturing Process | `pages/process.html` |
 | 5 | Plant Design | `pages/plant-design.html` |
-| 6 | Virtual Plant | `virtual-plant/index.html` |
+| 6 | Virtual Plant (3D simulation + 2D route) | `virtual-plant/index.html`, `virtual-plant/simulasi-3d.html` |
 | 7 | Engineering Dashboard | `pages/engineering.html` |
 | 8 | Sustainability | `pages/sustainability.html` |
 | 9 | Economics | `pages/economics.html` |

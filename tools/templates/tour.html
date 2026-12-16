@@ -1,21 +1,32 @@
-<section class="page-hero">
+<section class="page-hero page-hero-dark">
  <div class="wrap">
   <nav class="breadcrumb" aria-label="Breadcrumb"><a href="{{R}}index.html">Home</a> / Manufacturing / Virtual Plant</nav>
   <p class="eyebrow">Virtual plant</p>
-  <h1>Walk the QP980 route</h1>
-  <p class="lead">Explore the process sequence while the animated plant tour is in development. Start at coil receiving and follow the strip to dispatch. Each stop links to the corresponding process description.</p>
-  <div class="btn-row"><a class="btn btn-primary" href="#tour">Follow the 2D route <span aria-hidden="true">→</span></a></div>
+  <h1>Walk the QP980 plant in 3D</h1>
+  <p class="lead">An animated 360° tour of the plant concept in KEK JIIPE, Gresik. Follow a coil from the port through pickling, cold rolling, cleaning, Q&amp;P heat treatment and finishing, then see the utilities, environmental controls and project summary.</p>
+  <div class="btn-row"><a class="btn btn-primary" href="#sim3d">Start the 3D tour <span aria-hidden="true">→</span></a><a class="btn btn-outline-light" href="#tour">2D process route</a></div>
  </div>
 </section>
 
-<section class="section-tight" aria-labelledby="viewer-title">
+<section class="section-tight sim-section" id="sim3d" aria-labelledby="sim3d-title">
  <div class="wrap">
-  <div class="note"><strong>Viewer status.</strong> <span id="viewerStatus">The 3D animated plant (Three.js) is in development. The interactive 2D tour below is the active version.</span></div>
+  <div class="sim-head">
+   <div>
+    <h2 id="sim3d-title">3D plant simulation</h2>
+    <p class="muted">Press <b>Automatic Tour</b> to watch all 12 stages, or <b>Manual Tour</b> to step through them. Drag to rotate 360°, pinch or scroll to zoom. The tour labels are in Bahasa Indonesia.</p>
+   </div>
+   <a class="btn btn-secondary" href="simulasi-3d.html" target="_blank" rel="noopener">⛶ Open full screen</a>
+  </div>
+  <div class="sim-frame">
+   <iframe id="simFrame" src="simulasi-3d.html" title="3D simulation of the PT Adyasa Cold Roll Steel plant" loading="lazy" allow="fullscreen" allowfullscreen></iframe>
+  </div>
+  <p class="small muted sim-note">Concept model built from the group report (REP Bab III, IV and VIII) and the latest PFD. Building sizes follow the plot plan (REP Tabel 8.9); equipment shapes are simplified and not to scale. <span id="webglCheck"></span></p>
  </div>
 </section>
 
 <section class="section-tight" id="tour" aria-labelledby="tour-title">
  <div class="wrap">
+  <p class="eyebrow">Process route</p>
   <h2 id="tour-title">2D process tour</h2>
   <p class="muted">Use the buttons, select a stop, or press ← and → while the tour has focus. Fullscreen opens on request; press Esc to leave it.</p>
   <div class="tour-stage" id="tourStage" tabindex="0" aria-roledescription="process tour" aria-label="2D process tour, use left and right arrow keys to move between stops">
@@ -33,11 +44,7 @@
   <div class="grid-12" style="margin-top:24px">
    <div class="span-7 panel" id="tCaption" aria-live="polite"></div>
    <div class="span-5">
-    <div class="placeholder" style="min-height:100%" id="webglSlot">
-     <strong>3D viewer placeholder</strong>
-     <p style="margin:8px 0 0;max-width:40ch">Reads <span class="mono">data/tour-stops.json</span> (camera position, look-at, model node per stop) once <span class="mono">models/plant-animated.glb</span> is available.</p>
-     <span class="tag" id="webglCheck"></span>
-    </div>
+    <a class="panel sim-mini" href="#sim3d"><img src="{{R}}assets/images/sim-3d-furnace.webp" alt="" width="1600" height="620" loading="lazy"><span><b>See this stop in 3D</b><br><span class="small muted">The 3D simulation above shows every line with its PFD equipment tags.</span></span></a>
    </div>
   </div>
  </div>
@@ -45,7 +52,7 @@
 
 <section class="section section-field" aria-labelledby="man-title">
  <div class="wrap">
-  <div class="section-head"><p class="eyebrow">Integration manifest</p><h2 id="man-title">Tour stops</h2><p>The same stop list will drive the Three.js camera. Fields marked “pending” are filled when the model nodes are named.</p></div>
+  <div class="section-head"><p class="eyebrow">Integration manifest</p><h2 id="man-title">Tour stops</h2><p>The ten stops of the 2D route and their equipment links. Fields marked “pending” are filled when a SketchUp/GLB model with named nodes replaces the concept model.</p></div>
   <div id="stopTable"></div>
  </div>
 </section>

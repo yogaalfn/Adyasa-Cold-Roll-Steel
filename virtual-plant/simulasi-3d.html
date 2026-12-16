@@ -1,0 +1,537 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Simulasi Pabrik · PT Adyasa Cold Roll Steel</title>
+<meta name="claude:search" content="Simulasi 3D 360 derajat pabrik baja canai dingin QP980 PT Adyasa Cold Roll Steel di KEK JIIPE Gresik: tampilan lokasi kawasan dan pelabuhan, gudang HRC, CPL, CTCM, ECL, QPL, finishing, gudang produk, utilitas dan lingkungan, dengan tag kode alat dari PFD, tur otomatis dan manual.">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--card:rgba(10,22,44,.92);--line:rgba(255,255,255,.14);--or:#ff8a1f;--yl:#ffb21f;--tx:#eef3fb;--mu:#a3b5d1;--sf:max(10px,env(safe-area-inset-bottom))}
+*{box-sizing:border-box;margin:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;overflow:hidden;background:#a9cbe6;color:var(--tx);font-family:Poppins,system-ui,sans-serif;overscroll-behavior:none}
+canvas{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+.vig{position:fixed;inset:0;pointer-events:none;background:radial-gradient(130% 90% at 50% 35%,transparent 60%,rgba(3,10,25,.35))}
+.top{position:fixed;left:0;right:0;top:0;display:flex;justify-content:space-between;align-items:center;gap:10px;padding:max(12px,env(safe-area-inset-top)) 14px 16px;background:linear-gradient(rgba(5,14,30,.88),rgba(5,14,30,0));z-index:5}
+.brand{display:flex;flex-direction:column;line-height:1.15;min-width:0}.brand b{font-size:14px;font-weight:700;white-space:nowrap}.brand small{font-size:11px;color:var(--mu);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.brand b::before{content:"";display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--or);margin-right:7px;box-shadow:0 0 10px var(--or)}
+.seg{display:flex;flex:none;background:rgba(255,255,255,.1);border:1px solid var(--line);border-radius:999px;padding:3px}
+.seg button{padding:6px 13px;border-radius:999px;font-size:12px;font-weight:600;color:var(--mu)}.seg button.on{background:var(--yl);color:#1a0d00}
+.hint{position:fixed;left:50%;top:calc(max(12px,env(safe-area-inset-top)) + 52px);transform:translateX(-50%);z-index:5;font-size:11px;font-weight:600;padding:6px 12px;border-radius:999px;background:rgba(10,22,44,.78);border:1px solid var(--line);white-space:nowrap;transition:opacity .6s;pointer-events:none}
+.hint.off{opacity:0}
+
+/* floating equipment tags */
+#labels{position:fixed;inset:0;pointer-events:none;z-index:3;overflow:hidden}
+.tg{position:absolute;left:0;top:0;display:none;flex-direction:column;align-items:center;will-change:transform}
+.tg .pl{display:flex;align-items:center;gap:6px;white-space:nowrap;font-size:11px;font-weight:600;padding:3px 9px 3px 3px;border-radius:7px;background:rgba(12,24,46,.9);border:1px solid rgba(255,255,255,.18);color:#fff;box-shadow:0 4px 12px rgba(0,0,0,.25)}
+.tg .pl b{font-size:10px;font-weight:800;padding:2px 6px;border-radius:5px;background:var(--yl);color:#1a0d00;letter-spacing:.02em}
+.tg .ln{width:1.5px;height:22px;background:rgba(255,255,255,.85)}
+.tg .dt{width:7px;height:7px;border-radius:50%;background:#fff;box-shadow:0 0 0 2px rgba(0,0,0,.25)}
+.tg.hot .pl{background:var(--yl);color:#1a0d00;border-color:#fff3d6;font-size:12px}
+.tg.hot .pl b{background:#1a1206;color:var(--yl)}
+.tg.hot .ln{height:34px;background:var(--yl)}.tg.hot .dt{background:var(--yl)}
+.tg.ar .pl{padding:4px 10px;background:rgba(255,255,255,.92);color:#10233f;font-weight:700}
+.tg.ar .ln{height:26px;background:rgba(255,255,255,.9)}
+.tg.ar.hot .pl{background:var(--yl)}
+
+.sheet{position:fixed;left:50%;bottom:var(--sf);transform:translateX(-50%);width:min(560px,calc(100% - 20px));z-index:6;background:var(--card);border:1px solid var(--line);border-radius:22px;padding:15px 16px 13px;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);box-shadow:0 18px 50px rgba(0,0,0,.45);transition:opacity .3s,transform .3s}
+.sheet.hide{opacity:0;pointer-events:none;transform:translateX(-50%) translateY(30px)}
+#intro h1{font-size:25px;line-height:1.12;font-weight:800;margin:4px 0 6px}#intro h1 em{font-style:normal;color:var(--yl)}
+#intro .sub{font-size:13px;color:var(--mu);margin-bottom:12px}
+.loc{display:inline-block;font-size:11px;font-weight:600;color:#9fe0ff;margin-bottom:6px;padding:3px 9px;border-radius:999px;background:rgba(80,180,255,.12);border:1px solid rgba(120,200,255,.3)}
+.stats{display:grid;grid-template-columns:1fr 1fr;border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin-bottom:12px}
+.stats div{padding:9px 4px;text-align:center}.stats div:nth-child(odd){border-right:1px solid var(--line)}.stats div:nth-child(-n+2){border-bottom:1px solid var(--line)}
+.stats b{display:block;font-size:19px;font-weight:700}.stats small{font-size:11px;color:var(--mu)}
+.btn{display:block;width:100%;padding:12px;border-radius:14px;font-weight:700;font-size:14px;text-align:center}
+.btn.p{background:linear-gradient(#ffc040,#ff9a1f);color:#1a0d00;margin-bottom:8px}.btn.s{border:1px solid var(--line);color:var(--tx)}
+
+.hd{display:flex;gap:12px;align-items:center;margin-bottom:6px}
+#num{font-size:30px;font-weight:800;color:var(--yl);line-height:1;min-width:44px}
+#ttl{font-size:16px;font-weight:700;line-height:1.2}#area{font-size:10.5px;color:var(--mu);letter-spacing:.05em;text-transform:uppercase;margin-top:2px}
+#desc{font-size:12.5px;line-height:1.5;color:#d3def0;min-height:38px}
+#desc b{color:#fff;font-weight:700}#desc i{font-style:normal;color:var(--yl);font-weight:600}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:9px 0 10px}.chips span{font-size:11px;font-weight:600;padding:3px 9px;border-radius:999px;background:rgba(255,178,31,.14);border:1px solid rgba(255,178,31,.42);color:#ffdca0}
+.bar{height:3px;background:rgba(255,255,255,.12);border-radius:3px;overflow:hidden;margin-bottom:10px}.bar i{display:block;height:100%;width:0;background:var(--yl)}
+.ctl{display:flex;align-items:center;justify-content:center;gap:10px;margin-bottom:10px}
+.ctl button{width:42px;height:36px;border-radius:12px;background:rgba(255,255,255,.08);border:1px solid var(--line);font-size:15px}
+.ctl #pp{width:52px;background:var(--yl);color:#1a0d00;font-weight:800}.ctl #sp{width:50px;font-size:12px;font-weight:700}.ctl #home{font-size:14px}
+.dots{display:flex;gap:4px;justify-content:center}.dots button{flex:1;max-width:34px;height:24px;border-radius:8px;font-size:10px;font-weight:700;color:var(--mu);background:rgba(255,255,255,.06)}
+.dots button.on{background:var(--yl);color:#1a0d00}.dots button.done{color:var(--tx);background:rgba(255,178,31,.24)}
+@media (max-width:420px){#intro h1{font-size:22px}.stats b{font-size:17px}#ttl{font-size:15px}#num{font-size:26px;min-width:38px}.ctl button{height:34px}}
+@media (max-height:640px){#intro .sub{display:none}.chips{margin:6px 0 8px}}
+</style>
+</head>
+<body>
+<canvas id="c"></canvas>
+<div class="vig"></div>
+<div id="labels"></div>
+<script>if(window.top===window)document.addEventListener("DOMContentLoaded",function(){var b=document.getElementById("back");if(b)b.hidden=false});</script>
+
+<header class="top">
+  <div class="brand"><b>PT Adyasa Cold Roll Steel</b><small>Simulasi pabrik QP980 · KEK JIIPE Gresik</small><a id="back" href="index.html" hidden style="display:inline-block;margin-top:4px;font-size:11px;color:#ffb21f;text-decoration:none">← Kembali ke situs</a></div>
+  <div class="seg"><button id="mAuto" class="on">▶ Auto</button><button id="mMan">Manual</button></div>
+</header>
+<div class="hint off" id="hint">Geser untuk memutar 360° · cubit atau scroll untuk zoom</div>
+
+<section id="intro" class="sheet">
+  <div class="loc">📍 KEK JIIPE · Kec. Manyar, Gresik, Jawa Timur</div>
+  <h1>Pabrik baja canai dingin, <em>dari coil HRC sampai QP980.</em></h1>
+  <p class="sub">Tur 3D 360° lewat 12 tahap: lokasi kawasan dan pelabuhan, lini CPL sampai finishing, utilitas, lingkungan, dan ringkasan ekonomi.</p>
+  <div class="stats">
+    <div><b>400.000</b><small>ton QP980 / tahun</small></div><div><b>97,76<span style="font-size:13px"> %</span></b><small>yield terhadap HRC</small></div>
+    <div><b>17.391</b><small>coil / tahun</small></div><div><b>378,5</b><small>kWh per ton (listrik + steam)</small></div>
+  </div>
+  <button class="btn p" id="bAuto">▶  Automatic Tour</button>
+  <button class="btn s" id="bMan">Manual Tour</button>
+</section>
+
+<section id="card" class="sheet hide">
+  <div class="hd"><div id="num">01</div><div><div id="ttl"></div><div id="area"></div></div></div>
+  <p id="desc"></p>
+  <div class="chips" id="chips"></div>
+  <div class="bar"><i id="prog"></i></div>
+  <div class="ctl"><button id="home" aria-label="Kembali ke awal">⌂</button><button id="prev" aria-label="Sebelumnya">◀◀</button><button id="pp" aria-label="Putar atau jeda">❚❚</button><button id="next" aria-label="Berikutnya">▶▶</button><button id="sp" aria-label="Kecepatan">1×</button></div>
+  <div class="dots" id="dots"></div>
+</section>
+
+<script src="../assets/vendor/three.min.js"></script>
+<script>window.THREE||document.write('<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"><\/script>')</script>
+<script>
+(function(){
+'use strict';
+const T=THREE, $=s=>document.querySelector(s), D2R=Math.PI/180;
+const MOBILE=matchMedia('(pointer:coarse)').matches||Math.min(innerWidth,innerHeight)<600;
+const canvas=$('#c');
+const renderer=new T.WebGLRenderer({canvas,antialias:!MOBILE||devicePixelRatio<2,powerPreference:'high-performance'});
+renderer.setPixelRatio(Math.min(devicePixelRatio||1,MOBILE?1.6:2));
+const SKY=0xb3d3ec;
+const scene=new T.Scene();scene.background=new T.Color(SKY);scene.fog=new T.Fog(SKY,260,900);
+const cam=new T.PerspectiveCamera(42,1,.5,2600);
+scene.add(new T.HemisphereLight(0xeaf4ff,0x5d7a45,.95));
+const sun=new T.DirectionalLight(0xfff4e0,.9);sun.position.set(-120,220,140);scene.add(sun);
+const fillL=new T.DirectionalLight(0xbcd6ff,.3);fillL.position.set(150,80,-120);scene.add(fillL);
+
+/* ---------- helpers ---------- */
+const MC={};
+function mat(c,o){if(!o){if(!MC[c])MC[c]=new T.MeshLambertMaterial({color:c});return MC[c]}return new T.MeshLambertMaterial(Object.assign({color:c},o))}
+const glow=(c,i)=>new T.MeshLambertMaterial({color:c,emissive:c,emissiveIntensity:i||1});
+const G={box:new T.BoxGeometry(1,1,1),cyl:new T.CylinderGeometry(1,1,1,18),cyl8:new T.CylinderGeometry(1,1,1,8)};
+function box(p,w,h,d,c,x,y,z){const m=new T.Mesh(G.box,typeof c==='object'?c:mat(c));m.scale.set(w,h,d);m.position.set(x,y,z);p.add(m);return m}
+function cyl(p,rt,rb,h,c,x,y,z,seg){const g=(rt===rb)?(seg===8?G.cyl8:G.cyl):new T.CylinderGeometry(rt,rb,1,seg||18);const m=new T.Mesh(g,typeof c==='object'?c:mat(c));if(rt===rb)m.scale.set(rt,h,rt);else m.scale.set(1,h,1);m.position.set(x,y,z);p.add(m);return m}
+function hcyl(p,r,len,c,x,y,z,axis){const m=cyl(p,r,r,len,c,x,y,z);if(axis==='x')m.rotation.z=Math.PI/2;else m.rotation.x=Math.PI/2;return m}
+const spinners=[];
+function roll(p,r,len,c,x,y,z,sp){const g=new T.Group();g.position.set(x,y,z);p.add(g);hcyl(g,r,len,c,0,0,0);if(sp){spinners.push({g,sp});g.userData.dyn=1}return g}
+function coil(p,r,w,c,x,y,z,sp,axisY){const g=new T.Group();g.position.set(x,y,z);p.add(g);
+  const a=cyl(g,r,r,w,c,0,0,0,24),h=cyl(g,r*.36,r*.36,w*1.02,0x1a2433,0,0,0,8);
+  if(!axisY){a.rotation.x=Math.PI/2;h.rotation.x=Math.PI/2}
+  if(sp){spinners.push({g,sp});g.userData.dyn=1}return g}
+function tank(p,w,h,d,c,liq,x,y,z){box(p,w,h,d,c,x,y,z);box(p,w-.4,.06,d-.4,glow(liq,.45),x,y+h/2+.02,z)}
+function frame(p,x0,x1,z0,z1,h,c){for(const x of [x0,x1])for(const z of [z0,z1])box(p,.35,h,.35,c,x,h/2,z);box(p,x1-x0+.35,.35,.35,c,(x0+x1)/2,h,z0);box(p,x1-x0+.35,.35,.35,c,(x0+x1)/2,h,z1);box(p,.35,.35,z1-z0,c,x0,h,(z0+z1)/2);box(p,.35,.35,z1-z0,c,x1,h,(z0+z1)/2)}
+function rnd(s){return function(){s=(s*16807)%2147483647;return (s-1)/2147483646}}
+const R=rnd(20261216);
+
+/* ---------- tags ---------- */
+const TAG={};
+function tag(k,code,name,x,y,z,ar){TAG[k]={code,name,p:new T.Vector3(x,y,z),ar:!!ar}}
+
+/* ---------- terrain, sea, port ---------- */
+const COAST=-150;
+const land=new T.Mesh(new T.PlaneGeometry(2400,1500,1,1),mat(0x86a95c));land.rotation.x=-Math.PI/2;land.position.set(0,-.05,COAST+750);scene.add(land);
+const sea=new T.Mesh(new T.PlaneGeometry(2400,1400),new T.MeshLambertMaterial({color:0x2e7fb8}));sea.rotation.x=-Math.PI/2;sea.position.set(0,-1.2,COAST-700);scene.add(sea);
+box(scene,2400,.9,10,0xd9c58f,0,-.75,COAST-3);
+const shoreGlints=[];for(let i=0;i<40;i++){const m=box(scene,6+R()*10,.05,.6,new T.MeshBasicMaterial({color:0xcfe9ff,transparent:true,opacity:.5}),-600+R()*1200,-1.1,COAST-20-R()*260);shoreGlints.push(m)}
+/* far island (Madura direction) */
+for(let i=0;i<6;i++){const c=cyl(scene,40+R()*60,80+R()*90,8+R()*12,0x7a9a62,-700+i*260,2,-1150-R()*60,7)}
+/* port JIIPE */
+box(scene,420,2,46,0xa9adb0,-150,0,COAST-23);
+box(scene,420,.3,2,0xffcf3a,-150,1.1,COAST-45.5);
+const ship=new T.Group();ship.position.set(-160,0,COAST-68);scene.add(ship);
+box(ship,96,7,17,0x1f3d66,0,1.2,0);box(ship,96,1.6,17.2,0xb3312b,0,-2.2,0);box(ship,10,8,15,0xf1f3f5,38,8,0);box(ship,6,3,13,0xf1f3f5,38,13.5,0);cyl(ship,1,1,5,0xe85a2a,38,17,0);
+for(let i=0;i<4;i++)box(ship,14,.4,13,0x2c4f80,-34+i*16,4.9,0);
+for(let i=0;i<10;i++)coil(ship,1.4,2,0x58616f,-38+i*5.5,6.5,(i%2?3:-3),0);
+const cranesP=[];for(let i=0;i<3;i++){const g=new T.Group();g.position.set(-215+i*45,1,COAST-38);scene.add(g);box(g,1.2,26,1.2,0x2b65b5,-4,13,-4);box(g,1.2,26,1.2,0x2b65b5,4,13,-4);box(g,1.2,26,1.2,0x2b65b5,-4,13,4);box(g,1.2,26,1.2,0x2b65b5,4,13,4);const jib=new T.Group();jib.userData.dyn=1;jib.position.y=26;g.add(jib);box(jib,10,2.4,40,0x2b65b5,0,0,-12);box(jib,4,4,6,0xffcf3a,0,2,6);cranesP.push(jib)}
+for(let r=0;r<3;r++)for(let c=0;c<9;c++)coil(scene,1.4,2,0x5a6472,-250+c*5,2.4,COAST-12+r*-5,0);
+box(scene,40,9,22,0xdfe3e8,-60,4.5,COAST-18);box(scene,40.6,.6,22.6,0x2f6fb3,-60,9.2,COAST-18);
+tag('port','PORT','Pelabuhan JIIPE',-180,30,COAST-34,1);
+tag('ship','KAPAL','Kapal HRC impor',-160,22,COAST-68);
+tag('qcrane','CR','Crane dermaga',-170,32,COAST-38);
+tag('portyard','HRC','Lapangan coil pelabuhan',-230,6,COAST-17);
+
+/* ---------- roads ---------- */
+const ROAD=0x4a4f57;
+function road(x0,z0,x1,z1,w){const L=Math.abs(x1-x0)+Math.abs(z1-z0);const m=box(scene,x0===x1?w:L+w,.12,x0===x1?L+w:w,ROAD,(x0+x1)/2,.06,(z0+z1)/2);
+  const n=Math.floor(L/14);for(let i=0;i<n;i++){const t=(i+.5)/n;const px=x0+(x1-x0)*t,pz=z0+(z1-z0)*t;if(Math.abs(px)>330||pz>200)continue;box(scene,x0===x1?.35:5,.04,x0===x1?5:.35,0xe8e8e0,x0+(x1-x0)*t,.15,z0+(z1-z0)*t)}return m}
+road(-900,92,900,92,14);road(-150,COAST-1,-150,92,14);road(150,COAST-1,150,92,14);road(-900,COAST+14,900,COAST+14,12);road(-150,22,-112,22,9);road(122,22,150,22,9);road(106,66,106,92,10);road(-420,92,-420,600,12);road(420,92,420,600,12);road(-900,320,900,320,12);
+tag('jalan','JALAN','Jalan kawasan JIIPE',0,6,92,1);
+
+/* ---------- plot ---------- */
+const PX0=-112,PX1=122,PZ0=-46,PZ1=66;
+box(scene,PX1-PX0,.2,PZ1-PZ0,0xbcbfb8,(PX0+PX1)/2,.08,(PZ0+PZ1)/2);
+road(PX0+4,22,PX1-4,22,8);road(-30,-36,-30,22,7);road(PX0+4,-36,PX1-4,-36,7);road(106,22,106,62,8);
+const fenceM=mat(0x8f9aa3);
+function fence(x0,z0,x1,z1){const L=Math.hypot(x1-x0,z1-z0);box(scene,x0===x1?.3:L,1.6,x0===x1?L:.3,fenceM,(x0+x1)/2,.8,(z0+z1)/2)}
+fence(PX0,PZ0,PX1,PZ0);fence(PX0,PZ1,100,PZ1);fence(112,PZ1,PX1,PZ1);fence(PX0,PZ0,PX0,17);fence(PX0,27,PX0,PZ1);fence(PX1,PZ0,PX1,17);fence(PX1,27,PX1,PZ1);
+/* gate & guard post */
+box(scene,4,4,4,0xf2f2ee,114,2,60);box(scene,4.6,.4,4.6,0x2f6fb3,114,4.2,60);const barrier=box(scene,10,.3,.3,0xe33b2b,106,1.6,PZ1);barrier.userData.dyn=1;
+tag('gate','POS','Pos jaga & gerbang',112,7,PZ1,1);
+
+/* ---------- buildings ---------- */
+const BLD={};
+function building(k,x0,x1,z0,z1,h,wallC,roofC){
+  const cx=(x0+x1)/2,cz=(z0+z1)/2,L=x1-x0,W=z1-z0,g=new T.Group();scene.add(g);
+  box(g,L,.25,W,0x8b939c,cx,.14,cz);
+  const lw=mat(0xc9ced4);box(g,L,1.2,.3,lw,cx,.6,z0);box(g,L,1.2,.3,lw,cx,.6,z1);box(g,.3,1.2,W,lw,x0,.6,cz);box(g,.3,1.2,W,lw,x1,.6,cz);
+  const n=Math.max(2,Math.round(L/7));for(let i=0;i<=n;i++){const x=x0+L*i/n;box(g,.45,h,.45,0x5e6c7d,x,h/2,z0);box(g,.45,h,.45,0x5e6c7d,x,h/2,z1);box(g,.35,.5,W,0x5e6c7d,x,h-.25,cz)}
+  box(g,L,.3,.3,0xffb21f,cx,h-1.6,z0+.2);box(g,L,.3,.3,0xffb21f,cx,h-1.6,z1-.2);box(g,L,.25,.25,0x6d7684,cx,h-1.6,cz);
+  const wm=new T.MeshLambertMaterial({color:wallC,transparent:true,opacity:1}),rm=new T.MeshLambertMaterial({color:roofC,transparent:true,opacity:1}),sm=new T.MeshLambertMaterial({color:0xe9eef3,transparent:true,opacity:1});
+  const fs=[];const uh=h-1.2;
+  fs.push(box(g,L,uh,.25,wm,cx,1.2+uh/2,z0),box(g,L,uh,.25,wm,cx,1.2+uh/2,z1),box(g,.25,uh,W,wm,x0,1.2+uh/2,cz),box(g,.25,uh,W,wm,x1,1.2+uh/2,cz));
+  const r1=box(g,L+.8,.35,W/2+.6,rm,cx,h+.7,z0+W/4-.3);r1.rotation.x=-.12;const r2=box(g,L+.8,.35,W/2+.6,rm,cx,h+.7,z1-W/4+.3);r2.rotation.x=.12;fs.push(r1,r2);
+  fs.push(box(g,L*.8,.5,1.6,sm,cx,h+1.5,cz));
+  for(let i=0;i<Math.floor(L/9);i++)fs.push(box(g,4,1.8,.1,sm,x0+4.5+i*9,h*.55,z1+.15));
+  BLD[k]={mats:[wm,rm,sm],fs,cur:1,tg:1};return g}
+building('A',-106,-80,-16,16,14,0xdfe4ea,0x3f72b3);
+building('B',-78,-42,-11,11,12,0xe5e9ee,0x2f6fb3);
+building('C',-40,-21,-12,12,15,0xdfe4ea,0x3f72b3);
+building('D',-19,3,-11,11,11,0xe5e9ee,0x2f6fb3);
+building('E',5,51,-12,12,17,0xdfe4ea,0x3f72b3);
+building('F',51.2,69,-11,11,11,0xe5e9ee,0x2f6fb3);
+building('G',71,96,-16,16,13,0xdfe4ea,0x3f72b3);
+tag('aA','A','Gudang HRC',-93,22,0,1);tag('aB','B','CPL · Pickling',-60,19,0,1);tag('aC','C','CTCM · Cold Rolling',-30.5,22,0,1);
+tag('aD','D','ECL · Cleaning',-8,18,0,1);tag('aE','E','QPL · Quench & Partitioning',28,24,0,1);tag('aF','F','Finishing',60,18,0,1);tag('aG','G','Gudang produk',83.5,20,0,1);
+
+/* ---------- strip lines ---------- */
+const SY=1.7,marks=[],sMats={};
+function strip(x0,x1,c,e){const m=e?glow(c,e):mat(c,{});const s=box(scene,x1-x0,.08,2.5,m,(x0+x1)/2,SY,0);return m}
+function markLine(x0,x1,sp){const n=Math.max(2,Math.floor((x1-x0)/2.4));for(let i=0;i<n;i++){const m=box(scene,.7,.1,1.8,new T.MeshBasicMaterial({color:0xffffff,transparent:true,opacity:.5}),x0+(x1-x0)*i/n,SY+.06,0);marks.push({m,x0,x1,sp})}}
+function stand(p,x,h,c){box(p,1,.4,6,0x4a5563,x,.35,0);for(const z of [-2.6,2.6])box(p,.7,h,.7,c,x-.5,h/2,z),box(p,.7,h,.7,c,x+.5,h/2,z);box(p,1.8,.7,6,c,x,h,0)}
+
+/* ===== A · Gudang HRC ===== */
+for(let r=0;r<3;r++)for(let c=0;c<5;c++){coil(scene,1.55,1.8,0x59636f,-101+c*4.6,1.6,-11+r*4.2,0,true)}
+for(let r=0;r<2;r++)for(let c=0;c<4;c++)coil(scene,1.55,1.8,0x6b7585,-98.7+c*4.6,3.4+0*r,-8.9+r*4.2,0,true);
+for(let c=0;c<5;c++)coil(scene,1.55,1.8,0x59636f,-101+c*4.6,1.6,8+0,0,true);
+box(scene,26,.6,.6,0xffb21f,-93,11,-14.5);box(scene,26,.6,.6,0xffb21f,-93,11,14.5);
+const craneA=new T.Group();craneA.userData.dyn=1;scene.add(craneA);box(craneA,1.2,1,30,0xff8a1f,0,11.5,0);const trolA=box(craneA,2,1.2,2,0x29313d,0,10.6,0);
+const hookA=coil(craneA,1.5,1.8,0x6b7585,0,5.6,0,0,true);box(hookA,.1,3.6,.1,0xdddddd,0,2.6,0);
+tag('ST101','ST-101','Gudang HRC',-96,6,-6);tag('CR101','CR-101','Crane penerimaan HRC',-93,13,0);tag('trkA','TR','Truk HRC',-91,6,20);
+
+/* ===== B · CPL ===== */
+coil(scene,1.7,2.6,0x59636f,-73.5,2.4,0,-.6);box(scene,2,1,3,0x3c4757,-73.5,.6,0);
+box(scene,2.2,2.6,4,0x46566c,-69.5,1.4,0);roll(scene,.4,3.6,0xc0cad8,-69.5,2.9,0,3);box(scene,2,1.2,2,0x6b7280,-69.5,.7,4.2);
+for(let i=0;i<3;i++){const x=-65+i*3.6;tank(scene,3.4,1.3,3.6,0x2f4f6e,0x9be15d,x,.75,0);box(scene,3.5,.5,3.8,0x9aa7b6,x,2.3,0);}
+box(scene,10.8,.5,.5,0x9aa7b6,-61.4,2.6,-2);cyl(scene,.5,.5,8,0xb8c2cf,-61.4,6.5,-3);box(scene,.9,.9,14,0xb8c2cf,-61.4,10.5,-9.5);
+hcyl(scene,.55,2.6,0xd0d6de,-61,1.2,-5.6,'x');box(scene,1.5,1.5,1.5,0x8b2f2f,-64,.9,-5.6);
+tank(scene,3.4,1.1,3.6,0x2f4f6e,0x6cc6ff,-54.5,.65,0);
+box(scene,2.6,2.8,4,0x8b9cb5,-50.8,1.5,0);cyl(scene,.4,.4,9,0xb8c2cf,-50.8,7,-2.5);
+box(scene,2,2,4.4,0x3c4757,-47.2,1.1,0);box(scene,.2,.9,.9,0xd6dfeb,-47.2,2.4,-1.5);box(scene,.2,.9,.9,0xd6dfeb,-47.2,2.4,1.5);box(scene,2,1.4,2,0x7a6a55,-47.2,.8,4.4);
+coil(scene,1.4,2.4,0xc9d3df,-44.3,2.2,0,.6);
+strip(-73.5,-63,0x3b4556);strip(-63,-44.3,0xc3cfde);markLine(-73.5,-44.3,3.5);
+/* scrubber & stacks outside north */
+cyl(scene,2,2,10,0x3f8f7d,-61.4,5,-19);cyl(scene,2.3,2.3,.6,0x2f6f60,-61.4,10.2,-19);box(scene,2,2,2,0x6b7280,-58,1,-19);cyl(scene,.8,.8,20,0xc8ced6,-56.5,10,-20.5);
+cyl(scene,.6,.6,16,0xc8ced6,-50.8,8,-15);
+tag('U101','U-101','Uncoiler',-73.5,4.6,0);tag('SB101','SB-101','Scale Breaker',-69.5,4,0);tag('B101','B-101','Bin Dry Scale',-69.5,1.6,4.2);
+tag('T101','T-101','Pickling Tank',-61.4,3,0);tag('HE101','HE-101','Heat Exchanger Pickling',-62.5,2.3,-5.6);
+tag('T102','T-102','Rinse Tank',-54.5,1.9,0);tag('D101','D-101','Strip Dryer',-50.8,3.2,0);tag('STR','ST-101','Side Trimmer',-47.2,2.4,0);tag('B102','B-102','Bin Edge Trim Scrap',-47.2,1.6,4.4);tag('R101','R-101','Recoiler',-44.3,3.8,0);
+tag('SC101','SC-101','Pickling Scrubber',-61.4,11,-19);tag('ES101','ES-101','Pickling Exhaust Stack',-56.5,20.5,-20.5);tag('ES102','ES-102','Dryer Exhaust Stack',-50.8,16.5,-15);
+
+/* ===== C · CTCM ===== */
+coil(scene,1.4,2.4,0xc9d3df,-37.6,2.2,0,-.6);
+box(scene,2.2,1.8,4.5,0x46566c,-34.4,1,0);roll(scene,.8,4,0xd6dfeb,-34.9,2.3,0,2);roll(scene,.8,4,0xd6dfeb,-33.9,2.3,0,-2);
+const MX=[-30.5,-27,-23.5];
+for(const x of MX){stand(scene,x,7,0x2f5ea8);roll(scene,.45,4.4,0xe3e9f1,x,SY+.5,0,4);roll(scene,.45,4.4,0xe3e9f1,x,SY-.5,0,-4);roll(scene,.95,4.4,0x8b9cb5,x,SY+1.95,0,-2);roll(scene,.95,4.4,0x8b9cb5,x,SY-1.95+.3,0,2);
+  box(scene,2.2,2,2.2,0x1d4ed8,x,1.1,-8.5);hcyl(scene,.25,4.5,0xaab6c8,x,1.1,-5.5,'z');for(const z of [-2,2])box(scene,.15,.15,1.5,0x37a2ff,x+.8,SY+.9,z*.6);}
+coil(scene,1.3,2.4,0xd7dfea,-21.9,2.1,0,.7);
+cyl(scene,1.5,1.5,3.4,0xd4d9df,-35,1.7,7.5);cyl(scene,1.5,1.5,3.4,0x9a8f7a,-31,1.7,7.5);cyl(scene,.8,.8,2,0xd4d9df,-27.6,1,7.5);box(scene,3,2.2,2.2,0x5c6b80,-24.3,1.1,7.5);box(scene,3,1.6,1.8,0x8d4fd1,-36,1,-7.8);
+box(scene,12,.25,.25,0x37a2ff,-28,3,3.2);
+strip(-37.6,-30.5,0xc3cfde);strip(-30.5,-21.9,0xdbe4ef);markLine(-37.6,-21.9,4.5);
+tag('U201','U-201','Uncoiler',-37.6,4.2,0);tag('EB201','EB-201','Entry Bridle',-34.4,3.6,0);
+tag('M201','M-201','Mill Stand 1',-30.5,7.6,0);tag('M202','M-202','Mill Stand 2',-27,7.6,0);tag('M203','M-203','Mill Stand 3',-23.5,7.6,0);tag('R201','R-201','Recoiler',-21.9,3.8,0);
+tag('TT107','TT-107','Clean Emulsion Tank',-35,3.6,7.5);tag('TT108E','TT-108','Dirty Emulsion Tank',-31,3.6,7.5);tag('MT101','MT-101','Mixing Tank',-27.6,2.2,7.5);tag('LF101','LF-101','Liquid Filter CTCM',-24.3,2.4,7.5);tag('HE103','HE-103','Heat Exchanger CTCM',-36,2,-7.8);tag('SP101','SP-101','Spray Header',-28,3.3,3.2);
+
+/* ===== D · ECL ===== */
+coil(scene,1.3,2.4,0xd7dfea,-16.6,2.1,0,-.7);
+tank(scene,3.6,1.3,3.6,0x40607f,0x8fd3ff,-12.8,.75,0);
+roll(scene,.55,3.4,0xff9a3a,-10.1,SY+.6,0,5);roll(scene,.55,3.4,0xff9a3a,-9.3,SY-.6,0,-5);
+tank(scene,3.8,1.3,3.6,0x40607f,0x7ee0c8,-6.3,.75,0);for(let i=0;i<4;i++)box(scene,.12,1.2,3.2,0xd09a5a,-7.8+i,1.4,0);box(scene,2,2.4,1.6,0x5e6c7d,-6.3,1.2,-5.8);
+tank(scene,1.6,1.1,3.6,0x40607f,0x6cc6ff,-3.4,.65,0);tank(scene,1.4,1.1,3.6,0x40607f,0xb8ecff,-1.6,.65,0);
+box(scene,1.8,2.6,4,0x8b9cb5,.3,1.4,0);coil(scene,1.3,2.4,0xe1e8f1,2.2,2.1,0,.7);
+box(scene,2,1.8,1.8,0x5c6b80,-6.3,.9,6.4);hcyl(scene,.45,2.4,0xd0d6de,-12.8,1,-5.6,'x');
+cyl(scene,.5,.5,13,0xc8ced6,.3,6.5,-14);
+strip(-16.6,2.2,0xe1e8f1);markLine(-16.6,2.2,5);
+tag('U301','U-301','Uncoiler',-16.6,4,0);tag('AC301','AC-301','Alkaline Cleaning',-12.8,2.2,0);tag('BS301','BS-301','Brush Scrubber',-9.7,3.2,0);
+tag('EC301','EC-301','Electrolytic Cleaning Tank',-6.3,2.6,0);tag('RECT','RECT','Rectifier ±400 kW',-6.3,2.6,-5.8);tag('LF103','LF-103','Liquid Filter Elektrolit',-6.3,2,6.4);tag('HE104','HE-104','HE Alkaline Cleaning',-12.8,1.8,-5.6);
+tag('RT301','RT-301','Rinse Tank',-3.4,1.6,0);tag('FR301','FR-301','Final Rinse',-1.6,1.6,0);tag('D301','D-301','Strip Dryer',.3,3,0);tag('R301','R-301','Recoiler',2.2,3.6,0);tag('ES103','ES-103','Exhaust Stack ECL',.3,13.4,-14);
+
+/* ===== E · QPL ===== */
+coil(scene,1.3,2.4,0xe1e8f1,7.2,2.1,0,-.7);
+function looper(x,h){frame(scene,x-1.6,x+1.6,-2,2,h,0x3a5a95);const st=[];for(let i=0;i<6;i++){const s=box(scene,.06,h-3,2.2,0xd7dfea,x-1.25+i*.5,(h-3)/2+1.6,0);s.userData.dyn=1;st.push(s)}roll(scene,.45,2.6,0xb8c2cf,x,h-.6,0,2);return st}
+const loopA=looper(10.6,13);
+const F1=new T.Group();scene.add(F1);
+box(F1,14,5,5,0x2b3548,20.5,2.8,0);box(F1,14.4,.6,5.4,0x1a2230,20.5,5.6,0);
+const heatM=glow(0xff5a0a,1.1);for(let i=0;i<6;i++){box(F1,1.6,.7,4.6,heatM,14.6+i*2.35,6.2,0);cyl(F1,.25,.25,1.6,0xb8c2cf,14.6+i*2.35,7.2,0)}
+const winM=glow(0xff7a1a,1.3);box(F1,12.6,1.1,.05,winM,20.5,2.2,2.53);box(F1,12.6,1.1,.05,winM,20.5,2.2,-2.53);
+box(F1,2,2,2,0x5e6c7d,25,7.6,0);cyl(F1,.7,.7,2.4,0x9aa7b6,25,9.2,0);
+box(scene,4.8,4.6,4.6,0x313c50,30,2.6,0);box(scene,4,.9,.05,glow(0xff8a2a,1),30,2.2,2.33);
+box(scene,2.8,4,4.6,0x2a5a85,33.9,2.3,0);const qM=glow(0x37d6ff,1.1);box(scene,2.4,1,.05,qM,33.9,2.2,2.33);for(let i=0;i<4;i++)cyl(scene,.15,.4,.9,qM,32.9+i*.65,4.8,0);
+const ringM=glow(0xff8a2b,1);for(let i=0;i<3;i++){const t=new T.Mesh(new T.TorusGeometry(1.35,.22,8,22),ringM);t.rotation.y=Math.PI/2;t.position.set(36.1+i*.7,SY,0);scene.add(t)}box(scene,2,1.6,1.6,0xc78a2a,36.8,.9,-3.6);
+box(scene,4.8,4.4,4.6,0x3a4458,40.6,2.5,0);box(scene,4,.9,.05,glow(0xff9a3a,.8),40.6,2.2,2.33);
+box(scene,3.4,3.6,4.4,0x2f6390,45.4,2,0);box(scene,3,.9,.05,glow(0x8fd0ff,.8),45.4,2.2,2.23);
+const loopB=looper(48.8,12);
+box(scene,3,2.4,2,0x5e6c7d,40.6,1.3,-7);hcyl(scene,.7,3,0xd0d6de,44.5,1.2,-7,'x');box(scene,26,.3,.3,0x9be15d,29,6.8,-3.2);box(scene,26,.3,.3,0x37d6ff,29,7.3,-3.2);
+const qLight=new T.PointLight(0xff6a1a,1.2,26);qLight.position.set(21,4,5);scene.add(qLight);
+strip(7.2,13.4,0xe1e8f1);sMats.hot=strip(13.4,32.4,0xff5a0a,1.2);sMats.q=strip(32.4,35.5,0xb8c8d8,.1);sMats.ih=strip(35.5,38.3,0xff7a1a,1);sMats.p=strip(38.3,43,0xff9a3a,.7);strip(43,69,0xe9f0f8);
+markLine(7.2,68.4,6);
+tag('U401','U-401','Uncoiler',7.2,4,0);tag('EL401','EL-401','Entry Looper',10.6,14,0);
+tag('F401','F-401','Austenitizing Furnace',20.5,10,0);tag('F106','F-106','Fan Resirkulasi Gas',25,10.6,0);tag('F402','F-402','Soaking Furnace',30,5.4,0);
+tag('Q401','Q-401','Partial Quench',33.9,5.6,0);tag('IH401','IH-401','Induction Reheat',36.8,3.4,0);tag('F403','F-403','Partitioning Furnace',40.6,5.2,0);
+tag('Q402','Q-402','Final Cooling',45.4,4.2,0);tag('LP402','LP-402','Exit Looper',48.8,13,0);tag('HE105','HE-105','HE Gas Q&P',44.5,2.4,-7);tag('F104','F-104','Fan Quench',40.6,2.8,-7);
+
+/* ===== F · Finishing ===== */
+stand(scene,54.5,6,0x2f5ea8);roll(scene,.5,4.2,0xe3e9f1,54.5,SY+.55,0,4);roll(scene,.5,4.2,0xe3e9f1,54.5,SY-.55,0,-4);roll(scene,.9,4.2,0x8b9cb5,54.5,SY+1.9,0,-2);
+for(let i=0;i<9;i++)roll(scene,.28,3.2,0xc0cad8,57.4+i*.5,i%2?SY-.35:SY+.35,0,i%2?3:-3);box(scene,5,.4,4,0x3c4757,59.4,.3,0);frame(scene,57,61.8,-2,2,4,0x3a5a95);
+box(scene,2.4,3,4.6,0x7fb4ff,64,1.7,0).material=new T.MeshLambertMaterial({color:0x7fb4ff,transparent:true,opacity:.35});box(scene,2.6,.25,4.8,0x1d4ed8,64,3.3,0);
+box(scene,1.4,1.6,3.8,0xff8a1f,66.1,1.7,0);coil(scene,1.75,2.4,0xeef3f9,68.4,2.6,0,.6);
+cyl(scene,1.2,1.2,2.4,0x8a7a55,63.5,1.2,-7);cyl(scene,1.2,1.2,2.4,0x5c4a35,66.5,1.2,-7);
+tag('TPM501','TPM-501','Temper Pass Mill',54.5,6.8,0);tag('TL501','TL-501','Tension Leveller',59.4,4.6,0);tag('INS501','INS-501','Final Inspection',64,3.8,0);
+tag('OL501','OL-501','Oiler',66.1,2.8,0);tag('R501','R-501','Final Recoiler',68.4,4.7,0);tag('TT115','TT-115','Oil Storage Finishing',63.5,2.8,-7);tag('TT116','TT-116','Oil Waste Storage',66.5,2.8,-7);
+
+/* ===== G · Gudang produk ===== */
+for(let r=0;r<3;r++)for(let c=0;c<5;c++)coil(scene,1.6,1.9,0xeef3f9,74.5+c*4.4,1.65,-11+r*4.4,0,true);
+for(let r=0;r<2;r++)for(let c=0;c<4;c++)coil(scene,1.6,1.9,0xe2eaf3,76.7+c*4.4,3.5,-8.8+r*4.4,0,true);
+for(let c=0;c<4;c++){const k=coil(scene,1.6,1.9,0xeef3f9,74.5+c*4.4,1.65,5,0,true);box(k,1,.05,.6,0xff8a1f,0,.96,1.2)}
+box(scene,25,.6,.6,0xffb21f,83.5,10,-14.5);box(scene,25,.6,.6,0xffb21f,83.5,10,14.5);
+const craneG=new T.Group();craneG.userData.dyn=1;scene.add(craneG);box(craneG,1.2,1,30,0xff8a1f,0,10.5,0);box(craneG,2,1.2,2,0x29313d,0,9.6,0);
+tag('coilP','QP980','Coil produk 23.000 kg',83,5,-5);tag('trkG','TR-106','Truk coil produk',86,6,20);tag('craneG','CRANE','Overhead crane produk',83.5,12,0);
+
+/* ===== K · tangki kimia & TPS B3 ===== */
+function vtank(x,z,r,h,c,lab){cyl(scene,r,r,h,c,x,h/2,z);cyl(scene,r*1.02,r*.6,.8,c,x,h+.4,z);box(scene,r*2+1.6,.3,r*2+1.6,0x9aa0a6,x,.15,z)}
+vtank(-102,34,2.6,6,0xe7e3d3);vtank(-95,34,2.2,5,0x8d6e4e);vtank(-88.5,34,2.2,5,0xc9d7e3);box(scene,16,.6,.3,0xd0c9b5,-95,.5,29.5);
+box(scene,10,4,7,0xe8d36a,-98,2,49);box(scene,10.6,.5,7.6,0x7a6a2a,-98,4.2,49);box(scene,6,2.6,4,0x9aa7b6,-86,1.3,50);
+tag('TT101','TT-101','HCl Storage Tank',-102,8.4,34);tag('TT102','TT-102','Spent Pickle Liquor Tank',-95,7,34);tag('TT104','TT-104','Air bilas bekas CPL',-88.5,7,34);
+tag('TPS','TPS','TPS limbah B3',-98,6,49);tag('TR101','TR-101','Truk tangki limbah CPL',-86,4,50);tag('aK','K','Tangki kimia & TPS B3',-95,16,42,1);
+
+/* ===== I · utilitas ===== */
+const fans=[],plumes=[];
+function boiler(x,z){hcyl(scene,2.2,8,0xc5482f,x,2.6,z,'x');box(scene,9,.6,5,0x8b939c,x,.3,z);box(scene,2.4,3,3,0x5e6c7d,x-5.4,1.5,z);cyl(scene,.55,.55,14,0xc8ced6,x+3.4,7,z-2.6);addPlume(x+3.4,14.5,z-2.6,0xf4f6f8)}
+function ctower(x,z,w,cells){box(scene,w,6,7,0x9fb7c9,x,3,z);box(scene,w+.4,.5,7.4,0x6c8798,x,6.2,z);for(let i=0;i<cells;i++){const cx=x-w/2+w*(i+.5)/cells;cyl(scene,1.5,1.5,1.2,0x5e7486,cx,7,z);const f=new T.Group();f.userData.dyn=1;f.position.set(cx,7.7,z);scene.add(f);box(f,2.6,.12,.4,0x2b3548,0,0,0);box(f,.4,.12,2.6,0x2b3548,0,0,0);fans.push(f);addPlume(cx,8.2,z,0xffffff)}}
+function addPlume(x,y,z,c){for(let k=0;k<3;k++){const s=new T.Mesh(new T.SphereGeometry(1,8,6),new T.MeshBasicMaterial({color:c,transparent:true,opacity:.3,depthWrite:false}));s.position.set(x,y,z);scene.add(s);plumes.push({s,k,x,y,z})}}
+boiler(-71,38);boiler(-59,38);
+ctower(-44,41,10,3);ctower(-15,41,12,3);ctower(-1,41,8,2);
+box(scene,8,4,6,0xd5dbe2,-32,2,38);box(scene,8.4,.4,6.4,0x2f6fb3,-32,4.2,38);
+cyl(scene,2.2,2.2,6,0xdfe7ef,-26,3,48);cyl(scene,1.6,1.6,5,0xdfe7ef,-21,2.5,49);box(scene,6,3,5,0xd5dbe2,-31,1.5,50);
+box(scene,80,.4,.4,0x37a2ff,-35,4.2,26);box(scene,80,.4,.4,0xff6a3a,-35,4.8,26.4);for(let x=-74;x<6;x+=8)box(scene,.3,4.8,.3,0x6d7684,x,2.4,26.2);
+tag('BLR101','BLR-101','Boiler CPL',-71,5.6,38);tag('BLR102','BLR-102','Boiler ECL',-59,5.6,38);
+tag('CT101','CT-101','Cooling Tower CTCM',-44,8.6,41);tag('CT102','CT-102','Cooling Tower Partial Quench',-15,8.6,41);tag('CT103','CT-103','Cooling Tower Final Cooling',-1,8.6,41);
+tag('KOMP','UDARA','Kompresor udara tekan',-32,5,38);tag('TT103','TT-103','Tangki air DI',-26,6.4,48);tag('aI','I','Area utilitas',-35,18,44,1);
+
+/* ===== J · gardu induk ===== */
+box(scene,24,.3,22,0x9da3a8,21,.15,44);
+for(let i=0;i<3;i++){const x=13+i*7;box(scene,4,3.4,3,0x6d7e8c,x,1.7,40);for(let k=0;k<3;k++)cyl(scene,.18,.18,2.2,0xd9cfa3,x-1.2+k*1.2,4.4,40);for(const dx of [-1.4,1.4])box(scene,.4,2.6,2.6,0x5e6c7d,x+dx*1.5,1.3,40)}
+for(const x of [12,30])for(const z of [36,52]){box(scene,.5,11,.5,0x8a96a3,x,5.5,z)}box(scene,18.5,.5,.5,0x8a96a3,21,11,36);box(scene,18.5,.5,.5,0x8a96a3,21,11,52);
+box(scene,6,3.6,6,0xe0e4ea,26,1.8,49);
+const tw=new T.Group();tw.position.set(21,0,78);scene.add(tw);for(const dx of [-1.5,1.5])for(const dz of [-1.5,1.5]){const l=box(tw,.35,24,.35,0x8a96a3,dx*.6,12,dz*.6)}box(tw,7,.35,.35,0x8a96a3,0,20,0);box(tw,5,.35,.35,0x8a96a3,0,23,0);
+for(const dx of [-3,0,3]){const L=Math.hypot(42-11,0);const w=box(scene,.08,.08,34,0x2a2f36,21+dx,15.5,61);w.rotation.x=-.27}
+tag('GI','GI','Gardu induk 150/20 kV',21,13,44);tag('TRF','TRAFO','Trafo daya',20,5,40);tag('aJ','J','Gardu induk',21,20,44,1);
+
+/* ===== H · stasiun gas ===== */
+box(scene,20,.3,22,0x9da3a8,47,.15,44);
+cyl(scene,2,2,12,0xf3f6f9,40.5,6,40);cyl(scene,2.05,1.2,1,0xf3f6f9,40.5,12.5,40);box(scene,3,1.8,3,0x9aa7b6,40.5,.9,46.5);
+for(let r=0;r<2;r++)for(let c=0;c<4;c++)hcyl(scene,.6,9,0xd8473b,49,1+r*1.3,34.6+c*1.3,'x');frame(scene,44.4,53.6,33.6,39.4,3,0x6d7684);
+vtank(50,45,1.8,5,0xe7edf2);vtank(50,51.5,1.8,5,0xe7edf2);box(scene,.6,.6,8,0xff6a3a,44,3,48);
+tag('TT118','TT-118','N₂ Tank',40.5,13.6,40);tag('TT117','TT-117','H₂ Tank',49,3.4,36.6);tag('TT119','TT-119','Mixing Gas 95/5 N₂/H₂',50,7,45);tag('TT120','TT-120','Mixing Gas 50/50 N₂/H₂',50,7,51.5);tag('aH','H','Stasiun gas N₂/H₂',47,20,44,1);
+
+/* ===== L/M · kantor, lab, parkir ===== */
+box(scene,18,8,11,0xf0f2f4,72,4,40);for(let i=0;i<2;i++)box(scene,17,1.3,.1,0x5f93c7,72,2.6+i*3.2,45.6);box(scene,18.6,.5,11.6,0x2f6fb3,72,8.2,40);
+box(scene,8,5,9,0xe6ebf0,86,2.5,38);box(scene,8.4,.4,9.4,0x3f72b3,86,5.2,38);box(scene,8,4,7,0xf1e9dc,72,2,54);box(scene,6,4,6,0xeef2f6,84,2,53);box(scene,2.8,.6,.2,0xe33b2b,84,3.2,56.1);box(scene,.6,2.8,.2,0xe33b2b,84,3.2,56.1);
+cyl(scene,.1,.1,8,0xdddddd,63,4,46);box(scene,2,1.2,.05,0xe33b2b,64,7.4,46);
+box(scene,16,.15,20,0x5b6068,104,.2,44);const carC=[0xd94a3a,0xf2f2f2,0x2b5fa8,0x333a44,0xc9cdd2,0x8a2f2f];for(let i=0;i<14;i++)box(scene,2,1.3,3.6,carC[i%6],98+(i%4)*3.6,.8,36+Math.floor(i/4)*5.5);
+tag('kantor','L','Kantor & lab QC',72,11,40,1);tag('kantin','L','Kantin',72,6,54);tag('klinik','L','Klinik',84,6,53);tag('parkir','M','Parkir',104,4,44,1);
+
+/* ===== N · area ekspansi ===== */
+box(scene,20,.1,48,0x9db86e,109,.18,-18);for(let i=0;i<6;i++)box(scene,.2,1,.2,0xffb21f,100+i*4,.5,-41);
+tag('aN','N','Area ekspansi 5 ha',109,4,-18,1);
+
+/* ===== kawasan: tetangga, IPAL, pohon ===== */
+const nb=[[200,-60,40,30],[260,-10,36,44],[210,40,50,26],[300,50,30,30],[-230,-60,46,34],[-300,0,40,40],[-220,40,36,28],[-60,140,60,40],[40,150,50,46],[130,140,46,30],[230,150,60,40],[-180,170,40,40],[320,210,50,40],[-320,210,40,40],[0,240,70,40],[-100,250,40,30],[160,250,40,40]];
+const roofs=[0x3f72b3,0xb9c2cc,0x7a8fa6,0x2f6fb3,0xd9dde2];
+for(const [x,z,w,d] of nb){box(scene,w+8,.2,d+8,0xb4b7b0,x,.1,z);const h=7+R()*9;box(scene,w,h,d,0xe3e6ea,x,h/2,z);box(scene,w+.6,.6,d+.6,roofs[Math.floor(R()*5)],x,h+.3,z);if(R()>.5){cyl(scene,1.4,1.4,6,0xdfe7ef,x+w/2+4,3,z)}}
+box(scene,46,.4,30,0x9aa0a6,-260,.2,150);box(scene,18,.3,12,0x3f8fae,-271,.35,145);box(scene,18,.3,12,0x4ea38b,-249,.35,145);box(scene,40,.3,8,0x5a8fb5,-260,.35,159);box(scene,8,4,6,0xe0e4ea,-238,2,140);
+tag('IPAL','IPAL','IPAL kawasan JIIPE',-260,7,150,1);
+(function trees(){const n=MOBILE?520:950;const geo=new T.IcosahedronGeometry(1,0),tr=new T.CylinderGeometry(.18,.25,1,5);
+  const im=new T.InstancedMesh(geo,new T.MeshLambertMaterial({color:0xffffff}),n),it=new T.InstancedMesh(tr,mat(0x6b4f35),n);
+  const o=new T.Object3D(),col=new T.Color(),greens=[0x4f8a3a,0x5e9b43,0x3f7a34,0x6aa84d,0x467f39];let i=0,guard=0;
+  function bad(x,z){if(z<COAST+6)return 1;if(x>PX0-4&&x<PX1+4&&z>PZ0-4&&z<PZ1+4)return 1;if(Math.abs(z-92)<10||Math.abs(z-(COAST+14))<9||Math.abs(z-320)<9)return 1;if((Math.abs(x+150)<10||Math.abs(x-150)<10)&&z<100)return 1;if(Math.abs(x+420)<9||Math.abs(x-420)<9)return 1;
+    for(const [bx,bz,w,d] of nb)if(Math.abs(x-bx)<w/2+6&&Math.abs(z-bz)<d/2+6)return 1;if(Math.abs(x+260)<28&&Math.abs(z-150)<20)return 1;if(Math.abs(x-21)<6&&Math.abs(z-78)<6)return 1;return 0}
+  function put(x,z,s){o.position.set(x,s*1.6+.6,z);o.scale.set(s*1.25,s*1.5,s*1.25);o.rotation.y=R()*6;o.updateMatrix();im.setMatrixAt(i,o.matrix);col.setHex(greens[Math.floor(R()*5)]);im.setColorAt(i,col);
+    o.position.set(x,.6*s,z);o.scale.set(s,1.4*s,s);o.updateMatrix();it.setMatrixAt(i,o.matrix);i++}
+  for(let x=PX0+3;x<PX1-3&&i<n;x+=5.5){put(x,PZ0+3,1.6+R()*.6);put(x,PZ1-2.5,1.5+R()*.6)}
+  while(i<n&&guard<20000){guard++;const a=R()*Math.PI*2,r=40+Math.pow(R(),.7)*520;const x=Math.cos(a)*r*1.3,z=40+Math.sin(a)*r*.75;if(bad(x,z))continue;put(x,z,1.4+R()*1.8)}
+  im.count=i;it.count=i;scene.add(im);scene.add(it)})();
+
+/* ---------- trucks ---------- */
+const trucks=[];
+function mkTruck(c,load){const g=new T.Group();box(g,2.6,2.4,2.4,c,2.6,1.5,0);box(g,.05,.9,2,0x9fd3ff,3.92,2,0);box(g,6,.4,2.4,0x2b3036,-1.2,.85,0);for(const x of [2.4,-.4,-2.8])for(const z of [-1.1,1.1]){hcyl(g,.5,.4,0x111418,x,.5,z,'z')}
+  if(load==='coil')coil(g,1.15,1.6,0x59636f,-1.2,2.2,0,0,true);if(load==='coilw')coil(g,1.15,1.6,0xeef3f9,-1.2,2.2,0,0,true);if(load==='tank')hcyl(g,1.1,5.4,0xd9dde2,-1.2,2.2,0,'x');
+  g.userData.dyn=1;scene.add(g);return g}
+function addTruck(pts,c,load,sp,ph){const P=pts.map(p=>new T.Vector3(p[0],0,p[1]));const seg=[];let L=0;for(let i=0;i<P.length-1;i++){const l=P[i].distanceTo(P[i+1]);seg.push(l);L+=l}trucks.push({g:mkTruck(c,load),P,seg,L,sp,t:ph*L*2})}
+const RT_HRC=[[-160,COAST+14],[-150,COAST+14],[-150,22],[-100,22],[-92,22],[-92,17]];
+const RT_PRD=[[86,17],[86,22],[106,22],[106,92],[150,92],[150,COAST+14],[60,COAST+14],[-60,COAST+14]];
+addTruck(RT_HRC,0x2f6fb3,'coil',14,0);addTruck(RT_HRC,0xe0e4ea,'coil',14,.45);addTruck(RT_PRD,0xe33b2b,'coilw',16,.1);addTruck(RT_PRD,0xff8a1f,'coilw',16,.6);
+addTruck([[-86,50],[-86,22],[-150,22],[-150,92],[-260,92],[-260,136]],0x7a8a3a,'tank',12,.3);
+for(let k=0;k<6;k++)addTruck([[-880,92+(k%2?-3:3)],[880,92+(k%2?-3:3)]],[0xf2f2f2,0x2b5fa8,0x333a44][k%3],'',22,k/6);
+function truckPos(tr,dt){tr.t=(tr.t+dt*tr.sp)%(tr.L*2);let d=tr.t,rev=false;if(d>tr.L){d=2*tr.L-d;rev=true}
+  let i=0;while(i<tr.seg.length-1&&d>tr.seg[i]){d-=tr.seg[i];i++}const a=tr.P[i],b=tr.P[i+1],f=Math.min(1,d/tr.seg[i]);
+  tr.g.position.set(a.x+(b.x-a.x)*f,0,a.z+(b.z-a.z)*f);let dx=b.x-a.x,dz=b.z-a.z;if(rev){dx=-dx;dz=-dz}tr.g.rotation.y=Math.atan2(-dz,dx)}
+
+/* ---------- labels DOM ---------- */
+const labWrap=$('#labels');
+for(const k in TAG){const t=TAG[k];const d=document.createElement('div');d.className='tg'+(t.ar?' ar':'');
+  d.innerHTML='<div class="pl">'+(t.ar?'':'<b>'+t.code+'</b>')+t.name+'</div><div class="ln"></div><div class="dt"></div>';labWrap.appendChild(d);t.el=d;t.on=false;t.hot=false}
+
+/* ---------- tour data ---------- */
+const AREAS=['aA','aB','aC','aD','aE','aF','aG','aI','aJ','aH','aK','kantor','parkir','gate','aN','port','IPAL','jalan'];
+const S=[
+{t:'Lokasi pabrik',a:'KEK JIIPE · Manyar, Gresik',sub:[
+ {n:'Lokasi pabrik',c:'SITE',d:'Lahan <b>25 ha</b> di KEK JIIPE. Lini proses memanjang dari gudang HRC ke gudang produk, utilitas dan gardu di sisi selatan, kantor dekat gerbang.',ch:['lahan 25 ha','400.000 t/tahun','340 karyawan'],cam:{t:[-20,0,20],th:-28,ph:40,d:420},tags:AREAS,f:'aE',roof:1},
+ {n:'Pelabuhan JIIPE',c:'PORT',d:'HRC impor dibongkar di pelabuhan laut dalam yang menyatu dengan kawasan (dermaga ±6.200 m, kedalaman −16 m LWS), lalu dibawa truk ke gudang HRC.',ch:['dermaga ±6.200 m','−16 m LWS','HRC impor'],cam:{t:[-150,0,COAST-20],th:-40,ph:28,d:200},tags:['port','ship','qcrane','portyard','jalan','aA'],f:'port',roof:1},
+ {n:'Tata letak pabrik',c:'PLOT PLAN',d:'Bangunan disusun <b>CPL → CTCM → ECL → QPL → finishing</b> agar jalur coil satu arah. Stasiun gas, gardu, dan utilitas dipisah dari kantor; 5 ha disisakan untuk ekspansi.',ch:['jalur coil satu arah','ekspansi 5 ha'],cam:{t:[0,0,10],th:4,ph:58,d:250,pm:1.05},tags:['aA','aB','aC','aD','aE','aF','aG','aI','aJ','aH','aK','kantor','parkir','aN'],f:'aD',roof:1}]},
+{t:'Gudang HRC',a:'Area A · 9.625 m²',sub:[
+ {n:'Gudang HRC',c:'ST-101',d:'Coil HRC 2,0 × 1.250 mm, <b>23.526 kg</b> per coil. Stok minimum 30 hari (±36.823 t) untuk kebutuhan 409.148 t/tahun.',ch:['23.526 kg/coil','stok 30 hari','409.148 t/tahun'],cam:{t:[-93,3,2],th:-35,ph:30,d:62},tags:['ST101','CR101','trkA','U101'],f:'ST101'},
+ {n:'Crane penerimaan HRC',c:'CR-101',d:'Overhead crane memindahkan coil dari truk ke tumpukan, lalu ke uncoiler CPL. Lini menelan <b>51.143 kg HRC per jam</b>.',ch:['51.143 kg/jam','0,46 jam/coil'],cam:{t:[-90,6,4],th:25,ph:22,d:50},tags:['CR101','ST101','trkA'],f:'CR101'}]},
+{t:'CPL · Pickling',a:'Area B · Continuous Pickling Line',sub:[
+ {n:'Scale Breaker',c:'SB-101',d:'Coil dibuka U-101, lalu scale breaker meretakkan mill scale. Scale kering <b>40,9 kg/jam</b> jatuh ke bin B-101.',ch:['±43 m/menit','elongasi 1–3%'],cam:{t:[-70,2,0],th:-30,ph:26,d:30},tags:['SB101','U101','B101','T101'],f:'SB101'},
+ {n:'Pickling Tank',c:'T-101',d:'HCl 18% pada <b>75 °C</b> melarutkan mill scale (94 kg per coil). Tiga seksi × 10 m, kontak ±40 s. HE-101 memanaskan larutan dengan steam.',ch:['HCl 18%','75 °C','kontak ±40 s'],cam:{t:[-61,2,0],th:-22,ph:30,d:34},tags:['T101','HE101','SB101','T102'],f:'T101'},
+ {n:'Pickling Scrubber',c:'SC-101',d:'Uap asam dari T-101 (±23.000 kg/jam gas) dicuci di scrubber lalu keluar lewat ES-101. Emisi HCl tersisa ±0,004 kg/jam.',ch:['HCl ±0,004 kg/jam','ES-101'],cam:{t:[-60,7,-14],th:-155,ph:18,d:52},tags:['SC101','ES101','ES102','T101'],f:'SC101',roof:1},
+ {n:'Side Trimmer',c:'ST-101',d:'Strip dibilas T-102, dikeringkan D-101 dengan udara 125 °C, tepinya dipotong (scrap <b>944 kg/jam</b> ke B-102), lalu digulung R-101.',ch:['scrap tepi 434 kg/coil','udara 125 °C'],cam:{t:[-49,2,0],th:-28,ph:26,d:32},tags:['STR','T102','D101','B102','R101'],f:'STR'}]},
+{t:'CTCM · Cold Rolling',a:'Area C · Continuous Tandem Cold Mill',sub:[
+ {n:'Mill Stand 1–3',c:'M-201 · M-202 · M-203',d:'Tiga stand 4-high mereduksi strip <b>2,0 → 1,2 mm</b> pada suhu ruang. EB-201 memberi tegangan masuk; strip jadi full hard karena strain hardening.',ch:['2,0 → 1,2 mm','3 × 1.500 kW','backup roll Ø 1.300 mm'],cam:{t:[-28,3,0],th:-30,ph:24,d:36},tags:['M201','M202','M203','EB201','U201','R201'],f:'M202'},
+ {n:'Sistem emulsi',c:'SP-101 · LF-101 · HE-103',d:'Emulsi oli <b>±223 t/jam</b> disemprot SP-101, disaring LF-101 (iron fines 11,5 kg/coil), lalu didinginkan HE-103 dengan air dari CT-101.',ch:['pendinginan 3.824 kW','iron fines 11,5 kg/coil'],cam:{t:[-30,2,4],th:28,ph:30,d:34},tags:['SP101','TT107','TT108E','MT101','LF101','HE103'],f:'LF101'}]},
+{t:'ECL · Cleaning',a:'Area D · Electrolytic Cleaning Line',sub:[
+ {n:'Alkaline Cleaning',c:'AC-301 · BS-301',d:'Larutan alkali <b>80 °C</b> melarutkan sisa emulsi, lalu dua pasang sikat nilon BS-301 melepas partikel yang masih menempel.',ch:['80 °C','tangki 10 m'],cam:{t:[-12,2,0],th:-28,ph:28,d:28},tags:['AC301','BS301','U301','HE104'],f:'AC301'},
+ {n:'Electrolytic Cleaning Tank',c:'EC-301',d:'Arus dari rectifier <b>±400 kW</b> mempercepat pembersihan di larutan elektrolit 80 °C. Elektrolit disaring LF-103.',ch:['12 m','rectifier ±400 kW'],cam:{t:[-6,2,0],th:30,ph:28,d:28},tags:['EC301','RECT','LF103','BS301'],f:'EC301'},
+ {n:'Rinse & Dryer',c:'FR-301 · D-301',d:'Dibilas RT-301 dan FR-301 (air bilas ke IPAL kawasan), dikeringkan D-301, lalu digulung R-301 sebagai strip full hard yang bersih.',ch:['udara 125 °C','ECL 500 kW'],cam:{t:[-1,2,0],th:-25,ph:26,d:28},tags:['RT301','FR301','D301','R301','ES103'],f:'D301'}]},
+{t:'QPL · Pemanasan',a:'Area E · Quenching & Partitioning Line',sub:[
+ {n:'Entry Looper',c:'EL-401',d:'Menyimpan <b>±600 m</b> strip (±8 menit pada 71 m/menit) agar furnace tetap berjalan saat coil berikutnya disambung di U-401.',ch:['±600 m','71 m/menit'],cam:{t:[9,6,0],th:-35,ph:22,d:40},tags:['EL401','U401','F401'],f:'EL401'},
+ {n:'Austenitizing Furnace',c:'F-401',d:'Radiant tube listrik memanaskan strip ke <b>835 °C</b> dalam atmosfer 95% N₂ + 5% H₂. Sekitar 90 m strip ada di dalam, waktu tinggal ±75 s.',ch:['835 °C','8.758 kW','95/5 N₂/H₂'],cam:{t:[20,3,0],th:-22,ph:24,d:46},tags:['F401','F106','EL401','F402'],f:'F401'},
+ {n:'Soaking Furnace',c:'F-402',d:'Strip ditahan pada <b>835 °C ±60 s</b> di daerah dua fasa (interkritis) agar fraksi austenit yang dibutuhkan terbentuk.',ch:['835 °C','±60 s'],cam:{t:[30,2,0],th:-30,ph:24,d:30},tags:['F402','F401','Q401'],f:'F402'}]},
+{t:'QPL · Quench & Partitioning',a:'Area E · inti proses QP980',sub:[
+ {n:'Partial Quench',c:'Q-401',d:'Jet gas <b>50% N₂ + 50% H₂</b> mendinginkan strip ke <b>230 °C</b> (40–50 °C/s, ±13 s). Sebagian austenit berubah jadi martensit.',ch:['230 °C','40–50 °C/s','fan F-104 400 kW'],cam:{t:[34,2,0],th:-25,ph:22,d:26},tags:['Q401','F402','IH401','F104'],f:'Q401'},
+ {n:'Induction Reheat',c:'IH-401 · F-403',d:'Induksi <b>1.779 kW</b> memanaskan ulang ke <b>415 °C</b>, lalu F-403 menahan 30–60 s agar karbon berpindah dari martensit ke austenit sisa.',ch:['415 °C','1.779 kW','30–60 s'],cam:{t:[38.5,2,0],th:28,ph:24,d:28},tags:['IH401','F403','Q401'],f:'IH401'},
+ {n:'Final Cooling',c:'Q-402',d:'Jet gas mendinginkan strip ke <b>40 °C</b> (±30 s). Panas gas dibuang HE-105 ke CT-102 dan CT-103; LP-402 menyangga strip sebelum finishing.',ch:['40 °C','Q&P 11.289 kW'],cam:{t:[45,3,-1],th:-30,ph:26,d:34},tags:['Q402','LP402','HE105','F403'],f:'Q402'}]},
+{t:'Finishing',a:'Area F · temper, leveller, inspeksi',sub:[
+ {n:'Temper Pass Mill',c:'TPM-501',d:'Elongasi kecil <b>0,3–1,0%</b> memperbaiki kerataan dan tekstur tanpa menghabiskan retained austenite yang memberi efek TRIP.',ch:['0,3–1,0%','2-high/4-high'],cam:{t:[55,3,0],th:-30,ph:24,d:26},tags:['TPM501','TL501','LP402'],f:'TPM501'},
+ {n:'Tension Leveller & Inspeksi',c:'TL-501 · INS-501',d:'Leveller 2 × 23 roll meluruskan strip, lalu tebal, lebar, kerataan, dan cacat permukaan diperiksa online; sampel coil diuji tarik.',ch:['2 × 23 roll','inspeksi online'],cam:{t:[61,2,0],th:25,ph:26,d:26},tags:['TL501','INS501','TPM501'],f:'INS501'},
+ {n:'Oiler & Final Recoiler',c:'OL-501 · R-501',d:'Oiler elektrostatik melapisi oli anti karat, lalu R-501 menggulung coil <b>23,0 t</b> (ID 508 mm, OD 2.000 mm).',ch:['23.000 kg/coil','finishing 750 kW'],cam:{t:[66.5,2,0],th:-28,ph:24,d:26},tags:['OL501','R501','TT115','TT116','INS501'],f:'R501'}]},
+{t:'Gudang produk',a:'Area G · 4.950 m²',sub:[
+ {n:'Coil QP980',c:'QP980',d:'YS ≥ 550 MPa, UTS ≥ 980 MPa, elongasi ≥ 13%, retained austenite 8–12 vol%. Yield produk terhadap HRC <b>97,76%</b>.',ch:['UTS ≥ 980 MPa','elongasi ≥ 13%','yield 97,76%'],cam:{t:[83,3,-2],th:-30,ph:30,d:56},tags:['coilP','craneG','trkG'],f:'coilP'},
+ {n:'Truk coil produk',c:'TR-106',d:'Coil dikirim lewat gerbang dan jalan kawasan JIIPE ke pelanggan, terutama industri otomotif.',ch:['50 t/jam produk','17.391 coil/tahun'],cam:{t:[100,2,40],th:50,ph:26,d:90},tags:['trkG','gate','jalan','aG'],f:'trkG',roof:1}]},
+{t:'Utilitas',a:'Area I · J · H · pendukung',sub:[
+ {n:'Gardu induk 150/20 kV',c:'GI',d:'Listrik operasi <b>17.680 kW</b> (desain 19.448 kW), setara 353,6 kWh per ton. Q&P memakai 65% listrik proses.',ch:['17.680 kW','desain 19.448 kW'],cam:{t:[21,4,48],th:20,ph:30,d:62},tags:['GI','TRF','aH','aI'],f:'GI',roof:1},
+ {n:'Boiler CPL & ECL',c:'BLR-101 · BLR-102',d:'Boiler gas alam membuat steam LP <b>2.802 kg/jam</b> (143,6 °C) untuk pemanas larutan dan dryer di CPL dan ECL.',ch:['2.802 kg/jam','gas 193,35 Nm³/jam'],cam:{t:[-62,4,38],th:20,ph:26,d:52},tags:['BLR101','BLR102','KOMP','TT103'],f:'BLR101',roof:1},
+ {n:'Cooling Tower',c:'CT-101 · CT-102 · CT-103',d:'Air pendingin <b>1.146 m³/jam</b> membuang 13.311 kW panas dari CTCM dan Q&P. Make-up air 26,6 m³/jam.',ch:['1.146 m³/jam','13.311 kW'],cam:{t:[-22,4,41],th:15,ph:28,d:72},tags:['CT101','CT102','CT103','KOMP'],f:'CT102',roof:1},
+ {n:'Stasiun gas N₂/H₂',c:'TT-117 · TT-120',d:'N₂ cair dan H₂ bertekanan dicampur jadi 95/5 dan 50/50 untuk atmosfer QPL. Make-up N₂ <b>3.947</b> dan H₂ <b>2.029 Nm³/jam</b>.',ch:['N₂ 3.947 Nm³/jam','H₂ 2.029 Nm³/jam'],cam:{t:[46,4,43],th:30,ph:28,d:46},tags:['TT118','TT117','TT119','TT120'],f:'TT119',roof:1}]},
+{t:'Lingkungan',a:'Area K · emisi & limbah',sub:[
+ {n:'Emisi udara',c:'SC-101 · ES',d:'Emisi HCl ±0,004 kg/jam setelah SC-101. CO₂ langsung hanya ±3.107 t/tahun dari boiler, karena furnace QPL memakai listrik.',ch:['HCl ±0,004 kg/jam','CO₂ 3.107 t/tahun'],cam:{t:[-60,8,-14],th:-140,ph:24,d:90},tags:['SC101','ES101','ES102','ES103'],f:'ES101',roof:1},
+ {n:'Limbah cair & B3',c:'TT-102 · TPS',d:'Asam bekas <b>1.257 kg/jam</b> ditampung TT-102 dan diangkut TR-101 ke vendor berizin. Air bilas ECL 1.076 kg/jam dialirkan ke IPAL kawasan.',ch:['asam bekas 1.257 kg/jam','ke IPAL 1.076 kg/jam'],cam:{t:[-175,3,95],th:-20,ph:34,d:230},tags:['TT101','TT102','TT104','TPS','TR101','IPAL'],f:'TT102',roof:1}]},
+{t:'Ringkasan pabrik',a:'400.000 ton/tahun · KEK JIIPE Gresik',sub:[
+ {n:'Ringkasan pabrik',c:'PT ADYASA',d:'Investasi <b>USD 385,6 juta</b>. NPV 20 tahun USD 48,3 juta dan IRR <b>11,8%</b> di atas WACC 9,8%; balik modal tahun ke-9,2 dari awal proyek.',ch:['400.000 t/tahun','378,5 kWh/t','IRR 11,8%'],cam:{t:[-10,0,10],th:18,ph:34,d:330},tags:['aA','aB','aC','aD','aE','aF','aG','aI','aJ','aH','aK','port','IPAL'],f:'aE',roof:1}]}
+];
+const N=S.length;
+
+/* ---------- state & UI ---------- */
+let si=-1,ui=0,playing=false,speed=1,elapsed=0;const DUR=7.5,SPD=[1,1.5,2];let spi=0;
+let dth=0,dph=0,zoom=1;const camPos=new T.Vector3(-260,200,380),camTar=new T.Vector3(0,0,0);
+const dots=$('#dots');for(let i=0;i<N;i++){const b=document.createElement('button');b.textContent=i+1;b.onclick=()=>{go(i,0)};dots.appendChild(b)}
+function setPlaying(v){playing=v;$('#pp').textContent=v?'❚❚':'▶';$('#mAuto').classList.toggle('on',v);$('#mMan').classList.toggle('on',!v)}
+function showTags(list,f){for(const k in TAG){TAG[k].on=false;TAG[k].hot=false}for(const k of list){if(TAG[k])TAG[k].on=true}if(TAG[f])TAG[f].hot=true;for(const k in TAG){TAG[k].el.classList.toggle('hot',TAG[k].hot)}}
+function go(i,u){si=(i+N)%N;const st=S[si];ui=Math.max(0,Math.min(st.sub.length-1,u||0));elapsed=0;dth=0;dph=0;zoom=1;
+  const s=st.sub[ui],n=st.sub.length;
+  $('#num').textContent=String(si+1).padStart(2,'0');$('#ttl').textContent=s.n;$('#area').textContent=st.a;
+  $('#desc').innerHTML='<i>'+s.c+'</i> · '+s.d+(n>1?' <span style="color:#8fa3c2">('+(ui+1)+'/'+n+')</span>':'');
+  $('#chips').innerHTML=s.ch.map(x=>'<span>'+x+'</span>').join('');
+  [...dots.children].forEach((b,k)=>{b.classList.toggle('on',k===si);b.classList.toggle('done',k<si)});
+  $('#intro').classList.add('hide');$('#card').classList.remove('hide');
+  showTags(s.tags,s.f);for(const k in BLD)BLD[k].tg=s.roof?1:0.0}
+function step(d){if(si<0){go(0,0);return}const n=S[si].sub.length;let u=ui+d;if(u>=n)go(si+1,0);else if(u<0){const p=(si-1+N)%N;go(p,S[p].sub.length-1)}else go(si,u)}
+function home(){si=-1;setPlaying(false);$('#card').classList.add('hide');$('#intro').classList.remove('hide');showTags(AREAS,null);for(const k in BLD)BLD[k].tg=1;dth=dph=0;zoom=1}
+$('#bAuto').onclick=()=>{go(0,0);setPlaying(true);hint()};$('#bMan').onclick=()=>{go(0,0);setPlaying(false);hint()};
+$('#next').onclick=()=>step(1);$('#prev').onclick=()=>step(-1);$('#home').onclick=home;
+$('#pp').onclick=()=>setPlaying(!playing);
+$('#mAuto').onclick=()=>{if(si<0)go(0,0);setPlaying(true)};$('#mMan').onclick=()=>{if(si<0)go(0,0);setPlaying(false)};
+$('#sp').onclick=()=>{spi=(spi+1)%3;speed=SPD[spi];$('#sp').textContent=speed+'×'};
+addEventListener('keydown',e=>{if(si<0)return;if(e.key==='ArrowRight')step(1);if(e.key==='ArrowLeft')step(-1);if(e.key===' '){e.preventDefault();setPlaying(!playing)}});
+let hintT=0;function hint(){const h=$('#hint');h.classList.remove('off');clearTimeout(hintT);hintT=setTimeout(()=>h.classList.add('off'),4500)}
+
+/* ---------- 360 orbit + pinch zoom ---------- */
+const ptr=new Map();let pinch0=0,zoom0=1,lastTouch=0;
+const pd=()=>{const a=[...ptr.values()];return Math.hypot(a[0].x-a[1].x,a[0].y-a[1].y)};
+canvas.addEventListener('pointerdown',e=>{ptr.set(e.pointerId,{x:e.clientX,y:e.clientY});try{canvas.setPointerCapture(e.pointerId)}catch(_){}if(ptr.size===2){pinch0=pd();zoom0=zoom}lastTouch=performance.now()});
+canvas.addEventListener('pointermove',e=>{const p=ptr.get(e.pointerId);if(!p)return;const dx=e.clientX-p.x,dy=e.clientY-p.y;p.x=e.clientX;p.y=e.clientY;lastTouch=performance.now();
+  if(ptr.size===1){dth-=dx*.0065;dph=Math.max(-1.2,Math.min(1.2,dph+dy*.0045))}else if(ptr.size===2){zoom=Math.max(.22,Math.min(3,zoom0*pinch0/Math.max(10,pd())))}});
+const up=e=>{ptr.delete(e.pointerId);if(ptr.size===1){}};canvas.addEventListener('pointerup',up);canvas.addEventListener('pointercancel',up);canvas.addEventListener('lostpointercapture',up);
+canvas.addEventListener('wheel',e=>{e.preventDefault();zoom=Math.max(.22,Math.min(3,zoom*Math.exp(e.deltaY*.0012)));lastTouch=performance.now()},{passive:false});
+document.addEventListener('gesturestart',e=>e.preventDefault());
+
+/* ---------- loop ---------- */
+let W=1,H=1;function resize(){W=innerWidth;H=innerHeight;renderer.setSize(W,H,false);cam.aspect=W/H;cam.updateProjectionMatrix()}addEventListener('resize',resize);resize();
+const dp=new T.Vector3(),dtg=new T.Vector3(),v=new T.Vector3();
+let last=performance.now(),clock=0;
+function frameLoop(now){
+  const dt=Math.min(.05,(now-last)/1000);last=now;clock+=dt;
+  const busy=ptr.size>0||now-lastTouch<1500;
+  if(playing&&si>=0&&!busy){elapsed+=dt*speed;if(elapsed>=DUR)step(1)}
+  $('#prog').style.width=(si>=0?Math.min(100,elapsed/DUR*100):0)+'%';
+  const asp=W/H,kk=Math.max(1,Math.min(2.1,.75/asp));
+  let th,ph,d;
+  if(si<0){const c={t:[-20,0,20],th:-28,ph:38,d:440};dtg.set(c.t[0],c.t[1],c.t[2]);th=c.th*D2R+clock*.05+dth;ph=c.ph*D2R+dph;d=c.d*kk*zoom}
+  else{const c=S[si].sub[ui].cam;dtg.set(c.t[0],c.t[1],c.t[2]);const sway=playing&&!busy?Math.sin(clock*.3)*.06:0;th=c.th*D2R+dth+sway;ph=c.ph*D2R+dph;d=c.d*(c.pm?Math.max(1,Math.min(2.6,c.pm/asp)):kk)*zoom}
+  ph=Math.max(.06,Math.min(1.45,ph));scene.fog.near=Math.max(160,d*.75);scene.fog.far=Math.max(900,d*2.4);
+  dp.set(dtg.x+d*Math.cos(ph)*Math.sin(th),dtg.y+d*Math.sin(ph),dtg.z+d*Math.cos(ph)*Math.cos(th));if(dp.y<2)dp.y=2;
+  const f=1-Math.exp(-dt*(si<0?1.4:2.4));camPos.lerp(dp,f);camTar.lerp(dtg,f);cam.position.copy(camPos);cam.lookAt(camTar);
+  /* keep focus above the bottom card */
+  const card=si<0?$('#intro'):$('#card');const ch=card.offsetHeight||0;const off=Math.min(H*.3,ch*.42);cam.setViewOffset(W,H,0,off,W,H);
+  /* buildings fade */
+  for(const k in BLD){const b=BLD[k];b.cur+=(b.tg-b.cur)*Math.min(1,dt*4);const o=b.cur;for(const m of b.mats){m.opacity=o;m.depthWrite=o>.95}for(const m of b.fs)m.visible=o>.03}
+  /* animation */
+  const sp=speed;
+  for(const s of spinners)s.g.rotation.z+=s.sp*dt*sp;
+  for(const m of marks){let x=m.m.position.x+dt*m.sp*sp;if(x>m.x1)x-=(m.x1-m.x0);m.m.position.x=x}
+  craneA.position.x=-93+Math.sin(clock*.25)*9;trolA.position.z=Math.sin(clock*.4)*10;hookA.position.z=trolA.position.z;
+  craneG.position.x=83.5+Math.sin(clock*.22+1)*9;
+  heatM.emissiveIntensity=1+Math.sin(clock*2.6)*.25;winM.emissiveIntensity=1.2+Math.sin(clock*3.1)*.25;qLight.intensity=1.1+Math.sin(clock*2)*.3;
+  qM.emissiveIntensity=.8+Math.abs(Math.sin(clock*6))*.6;ringM.emissiveIntensity=.8+Math.sin(clock*5)*.35;sMats.hot.emissiveIntensity=1+Math.sin(clock*2.2)*.2;
+  for(let i=0;i<loopA.length;i++){loopA[i].scale.y=1+Math.sin(clock*.7+i)*.04;loopB[i].scale.y=1+Math.sin(clock*.8+i)*.04}
+  for(const f2 of fans)f2.rotation.y+=dt*4*sp;
+  for(const p of plumes){const t=((clock*.22+p.k*.33)%1);p.s.position.set(p.x+Math.sin(clock*.6+p.k)*.5+t*2,p.y+t*7,p.z);p.s.material.opacity=.32*(1-t);p.s.scale.setScalar(.8+t*1.8)}
+  for(const c of cranesP)c.rotation.y=Math.sin(clock*.15+c.parent.position.x)*.35;
+  for(const tr of trucks)truckPos(tr,dt*sp);
+  barrier.rotation.z=Math.max(0,Math.sin(clock*.3))*1.2;
+  for(const g of shoreGlints)g.material.opacity=.25+Math.sin(clock*1.3+g.position.x)*.2;
+  /* labels */
+  cam.updateMatrixWorld();
+  for(const k in TAG){const l=TAG[k];
+    if(!l.on){if(l.vis){l.el.style.display='none';l.vis=false}continue}
+    v.copy(l.p).project(cam);
+    if(v.z>1||v.x<-1.15||v.x>1.15||v.y<-1.2||v.y>1.1){if(l.vis){l.el.style.display='none';l.vis=false}continue}
+    if(!l.vis){l.el.style.display='flex';l.vis=true}
+    l.el.style.transform='translate('+((v.x*.5+.5)*W).toFixed(1)+'px,'+((-v.y*.5+.5)*H).toFixed(1)+'px) translate(-50%,-100%)';
+    l.el.style.zIndex=l.hot?5:(l.ar?1:2);
+  }
+  renderer.render(scene,cam);requestAnimationFrame(frameLoop);
+}
+/* merge static meshes per material: far fewer draw calls on phones */
+(function mergeStatic(){scene.updateMatrixWorld(true);const mc=new Set(Object.values(MC)),bk=new Map(),rm=[];
+  scene.traverse(o=>{if(!o.isMesh||o.isInstancedMesh||!mc.has(o.material))return;for(let p=o;p;p=p.parent)if(p.userData.dyn)return;let b=bk.get(o.material);if(!b){b=[];bk.set(o.material,b)}b.push(o);rm.push(o)});
+  for(const [m,list] of bk){let n=0;const gs=list.map(o=>{const g=o.geometry.index?o.geometry.toNonIndexed():o.geometry.clone();g.applyMatrix4(o.matrixWorld);n+=g.attributes.position.count;return g});
+    const pos=new Float32Array(n*3),nor=new Float32Array(n*3);let off=0;for(const g of gs){pos.set(g.attributes.position.array,off*3);nor.set(g.attributes.normal.array,off*3);off+=g.attributes.position.count;g.dispose()}
+    const bg=new T.BufferGeometry();bg.setAttribute('position',new T.BufferAttribute(pos,3));bg.setAttribute('normal',new T.BufferAttribute(nor,3));const mm=new T.Mesh(bg,m);mm.matrixAutoUpdate=false;scene.add(mm)}
+  for(const o of rm)o.parent.remove(o)})();
+showTags(AREAS,null);
+requestAnimationFrame(frameLoop);
+})();
+</script>
+</body>
+</html>

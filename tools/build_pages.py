@@ -30,7 +30,7 @@ CLS = {
 }
 
 # (key, output path, title, description, nav group, scripts)
-SEARCH_META = '\n<meta name="claude:search" content="Multi-page corporate website for PT Adyasa Cold Roll Steel, an academic conceptual cold-rolling and Q&amp;P plant design for QP980 automotive steel. Visitors browse the product, the manufacturing process, an engineering dashboard with charts, sustainability, economics and a 2D virtual plant tour. Navy and teal industrial engineering style with data-status labels on every figure.">'
+SEARCH_META = '\n<meta name="claude:search" content="Multi-page corporate website for PT Adyasa Cold Roll Steel, an academic conceptual cold-rolling and Q&amp;P plant design for QP980 automotive steel. Visitors browse the product, the manufacturing process, an engineering dashboard with charts, sustainability, economics an animated 3D virtual plant tour and a Google Maps location. Navy and teal industrial engineering style with data-status labels on every figure.">'
 PAGES = [
     ("home", "index.html", "PT Adyasa Cold Roll Steel — From hot-rolled coil to QP980",
      "An ITS academic conceptual plant design for cold-rolled QP980 advanced high-strength steel in JIIPE, Gresik, Indonesia.",
@@ -48,7 +48,7 @@ PAGES = [
      "Conceptual zoning of receiving, production, utilities and dispatch, prepared for a future SketchUp/GLB plant model.",
      "manufacturing", ["plant.js"]),
     ("tour", "virtual-plant/index.html", "Virtual Plant — PT Adyasa Cold Roll Steel",
-     "Walk the QP980 route in an interactive 2D process tour while the animated 3D plant is in development.",
+     "Walk the QP980 plant in an animated 360° 3D simulation, with a 2D process route and equipment tags from the PFD.",
      "manufacturing", ["tour.js"]),
     ("engineering", "pages/engineering.html", "Engineering Dashboard — PT Adyasa Cold Roll Steel",
      "Design basis, mass balance, energy, utilities and equipment behind each QP980 coil, with sources for every value.",
@@ -70,7 +70,7 @@ NAV = [
     ("product", "Product", "pages/product.html"),
     ("manufacturing", "Manufacturing", [("process", "pages/process.html", "Process", "HRC → QP980, line by line"),
                                         ("plant", "pages/plant-design.html", "Plant Design", "Zoning and layout model"),
-                                        ("tour", "virtual-plant/index.html", "Virtual Plant", "Interactive process tour")]),
+                                        ("tour", "virtual-plant/index.html", "Virtual Plant", "3D plant tour, 360°")]),
     ("engineering", "Engineering", [("engineering", "pages/engineering.html", "Dashboard", "Mass, energy, utilities, equipment"),
                                     ("sustainability", "pages/sustainability.html", "Sustainability", "Waste, water and emissions"),
                                     ("economics", "pages/economics.html", "Economics", "Investment, cash flow, scenarios")]),
