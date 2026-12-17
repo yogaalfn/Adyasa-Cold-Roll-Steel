@@ -170,11 +170,141 @@
     return { select: select, buttons: btns };
   }
 
+
+  /* ---------------- Visual polish (Dec 2026) ---------------- */
+  var REDUCED = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  function initChrome() {
+    var header = document.querySelector(".site-header");
+    var bar = null;
+    if (header) {
+      bar = document.createElement("div");
+      bar.className = "scroll-progress";
+      bar.setAttribute("aria-hidden", "true");
+      header.appendChild(bar);
+    }
+    var top = document.createElement("a");
+    top.href = "#main";
+    top.className = "to-top";
+    top.setAttribute("aria-label", "Back to top");
+    top.innerHTML = '<span aria-hidden="true">↑</span>';
+    top.addEventListener("click", function (e) { e.preventDefault(); window.scrollTo({ top: 0, behavior: REDUCED ? "auto" : "smooth" }); });
+    document.body.appendChild(top);
+    var ticking = false;
+    function update() {
+      ticking = false;
+      var y = window.pageYOffset || document.documentElement.scrollTop;
+      var h = document.documentElement.scrollHeight - window.innerHeight;
+      if (header) header.classList.toggle("is-scrolled", y > 8);
+      if (bar) bar.style.transform = "scaleX(" + (h > 0 ? Math.min(1, y / h) : 0) + ")";
+      top.classList.toggle("show", y > 700);
+    }
+    window.addEventListener("scroll", function () { if (!ticking) { ticking = true; requestAnimationFrame(update); } }, { passive: true });
+    window.addEventListener("resize", update);
+    update();
+  }
+
+  function initReveal() {
+    if (REDUCED || !("IntersectionObserver" in window)) return;
+    var sel = ".section .section-head, .section .two-col > *, .section .grid-12 > *, .section .rows, .section .stats, .section .vplayer, .section .map-card, .section .pfd-viewer, .section .dash, .cta-band .cta-copy, .cta-band .cta-card, .section-tight .feature-link";
+    var els = Array.prototype.slice.call(document.querySelectorAll(sel));
+    var vh = window.innerHeight;
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        if (en.isIntersecting) { en.target.classList.add("in"); io.unobserve(en.target); }
+      });
+    }, { rootMargin: "0px 0px -8% 0px", threshold: 0.08 });
+    els.forEach(function (el, i) {
+      if (el.getBoundingClientRect().top < vh * 0.92) return; // already on screen: never hide
+      el.classList.add("rv");
+      var sib = el.parentNode ? Array.prototype.indexOf.call(el.parentNode.children, el) : 0;
+      el.style.transitionDelay = Math.min(sib, 3) * 80 + "ms";
+      io.observe(el);
+    });
+    // safety net: never leave content hidden
+    setTimeout(function () { els.forEach(function (el) { el.classList.add("in"); }); }, 6000);
+  }
+
+  function initCountUp() {
+    if (REDUCED || !("IntersectionObserver" in window)) return;
+    var vals = Array.prototype.slice.call(document.querySelectorAll(".kpi-val, .stat .v"));
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        if (!en.isIntersecting) return;
+        io.unobserve(en.target);
+        var node = en.target.firstChild;
+        if (!node || node.nodeType !== 3) return;
+        var orig = node.nodeValue;
+        var m = orig.match(/^(\D*)([\d,]+(?:\.\d+)?)(.*)$/);
+        if (!m) return;
+        var target = parseFloat(m[2].replace(/,/g, ""));
+        if (!isFinite(target) || target < 10) return;
+        var dec = (m[2].split(".")[1] || "").length;
+        var t0 = null, dur = 1100;
+        function step(ts) {
+          if (t0 === null) t0 = ts;
+          var p = Math.min(1, (ts - t0) / dur), e = 1 - Math.pow(1 - p, 3);
+          node.nodeValue = p < 1 ? m[1] + (target * e).toLocaleString("en-US", { minimumFractionDigits: dec, maximumFractionDigits: dec }) + m[3] : orig;
+          if (p < 1) requestAnimationFrame(step);
+        }
+        requestAnimationFrame(step);
+      });
+    }, { threshold: 0.5 });
+    vals.forEach(function (v) { io.observe(v); });
+  }
+
+  /* Video player with chapter buttons */
+  function initVideos() {
+    Array.prototype.slice.call(document.querySelectorAll("[data-vplayer]")).forEach(function (root) {
+      var v = root.querySelector("video");
+      var chaps = Array.prototype.slice.call(root.querySelectorAll(".vchap"));
+      if (!v) return;
+      var starts = chaps.map(function (b) { return parseFloat(b.getAttribute("data-t")) || 0; });
+      function seek(t) {
+        try { v.currentTime = t; } catch (e) {}
+        var p = v.play(); if (p && p.catch) p.catch(function () {});
+      }
+      chaps.forEach(function (b, i) { b.addEventListener("click", function () { userPaused = false; seek(starts[i]); }); });
+      function mark() {
+        var t = v.currentTime, dur = v.duration || 55, cur = -1;
+        starts.forEach(function (s, i) { if (t >= s) cur = i; });
+        chaps.forEach(function (b, i) {
+          var on = i === cur;
+          if (on) b.setAttribute("aria-current", "true"); else b.removeAttribute("aria-current");
+          var end = i + 1 < starts.length ? starts[i + 1] : dur;
+          var p = on ? Math.max(0, Math.min(1, (t - starts[i]) / (end - starts[i]))) : (i < cur ? 1 : 0);
+          b.style.setProperty("--p", p.toFixed(3));
+        });
+        root.classList.toggle("is-playing", !v.paused);
+      }
+      v.addEventListener("timeupdate", mark);
+      v.addEventListener("play", mark);
+      v.addEventListener("pause", mark);
+      // Autoplay (muted) only while on screen, and never against the visitor's choice
+      var userPaused = false, autoPausing = false;
+      v.addEventListener("pause", function () { if (!autoPausing) userPaused = true; autoPausing = false; });
+      v.addEventListener("play", function () { userPaused = false; });
+      if (root.hasAttribute("data-autoplay") && !REDUCED && "IntersectionObserver" in window) {
+        new IntersectionObserver(function (entries) {
+          entries.forEach(function (en) {
+            if (en.isIntersecting && en.intersectionRatio >= 0.5) {
+              if (v.paused && !userPaused) { v.muted = true; var p = v.play(); if (p && p.catch) p.catch(function () {}); }
+            } else if (!v.paused) { autoPausing = true; v.pause(); }
+          });
+        }, { threshold: [0, 0.5] }).observe(v);
+      }
+    });
+  }
+
   window.AD = { num: num, pct: pct, esc: esc, chip: chip, src: src, get: get, table: table, chartMeta: chartMeta, C: C, tabs: tabs, CLS_LABEL: CLS_LABEL };
 
   document.addEventListener("DOMContentLoaded", function () {
     initNav();
     chartDefaults();
+    initChrome();
+    initVideos();
+    initReveal();
+    initCountUp();
     var y = document.getElementById("year"); if (y) y.textContent = new Date().getFullYear();
   });
 })();

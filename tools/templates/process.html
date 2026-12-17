@@ -4,6 +4,7 @@
   <p class="eyebrow">Manufacturing process</p>
   <h1>Follow the strip through the mill</h1>
   <p class="lead">Five process lines clean, reduce, heat-treat and finish the strip. Select a line to see what changes in the steel, which equipment does the work and where the material flows next.</p>
+  <div class="btn-row"><a class="btn btn-primary" href="#thermal-sim">▶ Thermal simulation</a><a class="btn btn-secondary" href="#pfd">Latest PFD</a></div>
  </div>
 </section>
 
@@ -35,6 +36,39 @@
    <div class="btn-row" style="margin-top:20px"><a class="btn btn-primary" href="{{R}}assets/images/pfd-adyasa.webp" target="_blank" rel="noopener">Open full-size PFD <span aria-hidden="true">↗</span></a><a class="btn btn-secondary" href="{{R}}pages/engineering.html#equipment">Equipment register</a></div>
    <p class="small muted" style="margin-top:14px">Some printed tags repeat on this revision (ST-101, TT-108, HE-105) and some stream numbers appear twice; the report flags both for the next PFD revision (REP §4.3–4.4).</p>
   </div>
+ </div>
+</section>
+
+<section class="section thermal-section" id="thermal-sim" aria-labelledby="thermal-sim-title">
+ <div class="wrap">
+  <div class="section-head section-head-split">
+   <div>
+    <p class="eyebrow">Q&amp;P line · Ansys simulation</p>
+    <h2 id="thermal-sim-title">Thermal simulation of the QPL</h2>
+   </div>
+   <p class="lead">Strip temperature along the Quenching &amp; Partitioning line, zone by zone: heating to 835 °C, soaking, partial quench to ≈230 °C, induction reheat to 415 °C, partitioning and final cooling.</p>
+  </div>
+  <div class="vplayer" data-vplayer>
+   <div class="vplayer-screen">
+    <video id="qplVideo" controls muted playsinline preload="metadata" poster="{{R}}assets/images/qpl-thermal-poster.webp" width="1302" height="674" aria-describedby="qplVideo-desc">
+     <source src="{{R}}assets/video/qpl-thermal-simulation.mp4" type="video/mp4">
+     Your browser cannot play this video. <a href="{{R}}assets/video/qpl-thermal-simulation.mp4">Download the MP4</a>.
+    </video>
+    <span class="vbadge" aria-hidden="true"><i></i>Ansys transient thermal</span>
+   </div>
+   <div class="vside">
+    <p class="vside-h">Chapters <span>55 s · no sound</span></p>
+    <ol class="vchapters" aria-label="Video chapters">
+     <li><button type="button" class="vchap" data-t="4" aria-label="Play from F-401 Heating &amp; austenitising at 0:04"><img src="{{R}}assets/images/qpl-th-f401.webp" alt="" width="480" height="173" loading="lazy"><span class="vt">0:04</span><span class="vtxt"><b>F-401 · Heating &amp; austenitising</b><span>30 → 835 °C · 84 m · 71 s</span></span><i class="vbar" aria-hidden="true"></i></button></li>
+     <li><button type="button" class="vchap" data-t="17" aria-label="Play from F-402 Soaking at 0:17"><img src="{{R}}assets/images/qpl-th-f402.webp" alt="" width="480" height="173" loading="lazy"><span class="vt">0:17</span><span class="vtxt"><b>F-402 · Soaking</b><span>Held at 835 °C · 72 m · 61 s</span></span><i class="vbar" aria-hidden="true"></i></button></li>
+     <li><button type="button" class="vchap" data-t="28" aria-label="Play from Q-401 Partial quench at 0:28"><img src="{{R}}assets/images/qpl-th-q401.webp" alt="" width="480" height="173" loading="lazy"><span class="vt">0:28</span><span class="vtxt"><b>Q-401 · Partial quench</b><span>835 → ≈230 °C, part martensite</span></span><i class="vbar" aria-hidden="true"></i></button></li>
+     <li><button type="button" class="vchap" data-t="32" aria-label="Play from IH-401 Induction reheat at 0:32"><img src="{{R}}assets/images/qpl-th-ih401.webp" alt="" width="480" height="173" loading="lazy"><span class="vt">0:32</span><span class="vtxt"><b>IH-401 · Induction reheat</b><span>230 → 415 °C in 2 s · 4 × 500 kW</span></span><i class="vbar" aria-hidden="true"></i></button></li>
+     <li><button type="button" class="vchap" data-t="35" aria-label="Play from F-403 Partitioning at 0:35"><img src="{{R}}assets/images/qpl-th-f403.webp" alt="" width="480" height="173" loading="lazy"><span class="vt">0:35</span><span class="vtxt"><b>F-403 · Partitioning</b><span>Held at 415 °C · 72 m · 61 s</span></span><i class="vbar" aria-hidden="true"></i></button></li>
+     <li><button type="button" class="vchap" data-t="46" aria-label="Play from Q-402 Final cooling at 0:46"><img src="{{R}}assets/images/qpl-th-q402.webp" alt="" width="480" height="173" loading="lazy"><span class="vt">0:46</span><span class="vtxt"><b>Q-402 · Final cooling</b><span>Below 40 °C, QP980 coil ready</span></span><i class="vbar" aria-hidden="true"></i></button></li>
+    </ol>
+   </div>
+  </div>
+  <p class="small muted vnote" id="qplVideo-desc">Transient thermal simulation of the whole QPL strip, run by the design team in Ansys 2026 R1 (student licence). About 270 s of line time is compressed into 55 s; the colour scale runs from 30 °C (blue) to 842 °C (red). <span class="cls" data-cls="model_estimate">Model estimate</span> Not a plant measurement.</p>
  </div>
 </section>
 

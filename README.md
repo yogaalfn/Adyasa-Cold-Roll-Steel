@@ -16,6 +16,12 @@ Teknologi Sepuluh Nopember (ITS), for the Industrial Process Design course
   backend, no build step and no CDN. The site works offline and when opened straight
   from disk (`file://`).
 
+## 0a. December 2026 update (2): thermal video and visual polish
+
+- **Thermal simulation video**: `assets/video/qpl-thermal-simulation.mp4` (Ansys transient thermal run of the QPL, 55 s, no audio, H.264 with fast start). Shown on Home (`#thermal`, plays muted while on screen) and on Process (`pages/process.html#thermal-sim`) with chapter buttons for F-401, F-402, Q-401, IH-401, F-403 and Q-402. Poster and chapter thumbnails: `assets/images/qpl-thermal-poster.webp`, `qpl-th-*.webp`.
+- **Polish v2** (end of `assets/css/main.css`, behaviour in `assets/js/site.js`): glass header with scroll progress bar, back-to-top button, reveal-on-scroll and KPI count-up (both off with reduced motion), CTA band above the footer (in `tools/build_pages.py`), refined buttons, tables and cards.
+- `pages/team.html` is still hand-maintained: the CTA band was pasted in by hand after the build.
+
 ## 0. December 2026 update
 
 - **3D plant simulation.** `virtual-plant/simulasi-3d.html` is an animated 360° tour (12 stages, PFD equipment tags, auto/manual, drag to orbit, pinch or scroll to zoom). It is embedded on the Virtual Plant page and linked from Home. Three.js r128 is vendored at `assets/vendor/three.min.js` (MIT, licence alongside), with a CDN fallback.

@@ -146,7 +146,21 @@ def footer(R):
     def ul(group):
         g = next(x for x in NAV if x[0] == group)
         return "".join(f'<li><a href="{R}{h}">{n}</a></li>' for _, h, n, _ in g[2])
-    return f'''<footer class="site-footer">
+    return f'''<section class="cta-band" aria-labelledby="cta-title">
+ <div class="wrap">
+  <div class="cta-copy">
+   <p class="eyebrow">Explore the plant</p>
+   <h2 id="cta-title">See QP980 take shape, coil by coil</h2>
+   <p>Walk the plant in 3D, watch the Q&amp;P line heat up in simulation, or read the full process flow diagram.</p>
+  </div>
+  <div class="cta-actions">
+   <a class="cta-card" href="{R}virtual-plant/index.html#sim3d"><span class="cta-ic" aria-hidden="true">◈</span><span><b>3D plant tour</b><span>12 stages, 360°</span></span></a>
+   <a class="cta-card" href="{R}pages/process.html#thermal-sim"><span class="cta-ic" aria-hidden="true">▶</span><span><b>Thermal simulation</b><span>Q&amp;P line, 55 s video</span></span></a>
+   <a class="cta-card" href="{R}pages/process.html#pfd"><span class="cta-ic" aria-hidden="true">⌗</span><span><b>Process flow diagram</b><span>Latest revision</span></span></a>
+  </div>
+ </div>
+</section>
+<footer class="site-footer">
  <div class="wrap">
   <div class="foot-grid">
    <div class="foot-brand">
